@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="6" fill="#102322"/>
+  <rect x="4" y="4" width="56" height="56" rx="3" stroke="#F8F6F0" stroke-opacity="0.22" stroke-width="1.5"/>
+  <text x="11" y="40" fill="#F8F6F0" font-size="22" font-weight="600" font-family="system-ui, -apple-system, sans-serif" letter-spacing="-0.5">R</text>
+  <line x1="28" y1="46" x2="38" y2="18" stroke="#BA3E0D" stroke-width="2.8"/>
+  <text x="39" y="40" fill="#F8F6F0" font-size="22" font-weight="600" font-family="system-ui, -apple-system, sans-serif" letter-spacing="-0.5">P</text>
+</svg>

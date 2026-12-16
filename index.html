@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rykov &amp; Parkov | Anvendt AI, Systemarkitektur &amp; Visuelt Studie - København</title>
+  <meta name="description" content="Rykov &amp; Parkov bygger forretningskritiske AI-workflows, algoritmisk procesoptimering og interaktive forandringsmedier direkte i virksomhedens eget miljø." />
+  <meta name="theme-color" content="#102322" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ====================================================================
+       SITE HEADER
+       ==================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-lockup" id="link-brand-home" aria-label="Rykov &amp; Parkov forside">
+        <svg class="brand-mark" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <rect width="44" height="44" rx="3" fill="#102322" />
+          <rect x="2.5" y="2.5" width="39" height="39" rx="2" stroke="#F8F6F0" stroke-opacity="0.22" stroke-width="1" />
+          <text x="8" y="27.5" fill="#F8F6F0" font-size="14.5" font-weight="600" font-family="Plus Jakarta Sans, system-ui, sans-serif" letter-spacing="-0.4">R</text>
+          <line x1="19.5" y1="31.5" x2="26" y2="12.5" stroke="#BA3E0D" stroke-width="2" />
+          <text x="27" y="27.5" fill="#F8F6F0" font-size="14.5" font-weight="600" font-family="Plus Jakarta Sans, system-ui, sans-serif" letter-spacing="-0.4">P</text>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">RYKOV &amp; PARKOV</span>
+          <span class="brand-sub">København · Arkitektur &amp; Forankring</span>
+        </div>
+      </a>
+
+      <nav class="primary-nav" aria-label="Hovednavigation">
+        <a href="#praksisser" id="nav-link-praksisser">Praksisser</a>
+        <a href="#leverance" id="nav-link-leverance">21-dages model</a>
+        <a href="#case-063" id="nav-link-case">Interaktiv case</a>
+        <a href="#studiet" id="nav-link-studiet">Studiet</a>
+        <a href="#partnere" id="nav-link-partnere">Partnere</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#foranalyse" class="btn btn--primary btn--sm" id="btn-header-cta">Book 20 min. foranalyse</a>
+        <button type="button" class="menu-toggle" id="btn-mobile-menu" aria-label="Åbn menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <div class="container">
+        <nav aria-label="Mobilnavigation">
+          <a href="#praksisser">01 · Praksisser</a>
+          <a href="#leverance">02 · 21-dages leverancemodel</a>
+          <a href="#case-063">03 · Interaktiv case (Fredag kl. 12)</a>
+          <a href="#studiet">04 · Studiet &amp; faggrupper</a>
+          <a href="#partnere">05 · Partnere</a>
+          <a href="#foranalyse">06 · Foranalyse &amp; kontakt</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================================================================
+         HERO SECTION
+         ================================================================== -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow">Systemarkitektur · Procesoptimering · Kreativt Studie</div>
+            <h1 class="serif-display hero-title">
+              Fra kompleks drift til kørende AI-praksis på <em>21 dage.</em>
+            </h1>
+            <p class="hero-lead">
+              Rykov &amp; Parkov bygger sikre, afgrænsede AI-arbejdsgange og optimeringsmodeller direkte i jeres eksisterende infrastruktur - og forankrer dem gennem hands-on træning, interaktive beslutningscases og skarp visuel produktion.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#leverance" class="btn btn--primary" id="btn-hero-sprint">Se 21-dages leverancen</a>
+              <a href="#case-063" class="btn btn--outline" id="btn-hero-sim">Afprøv Sag 063 (45 sek.)</a>
+            </div>
+          </div>
+
+          <!-- Architectural Title-Block Specification Plate -->
+          <aside class="spec-plate" aria-label="Leverancespecifikation">
+            <div class="spec-plate-header">
+              <span><i class="spec-plate-dot"></i>Specifikation · Standard Sprint</span>
+              <span>København · Q1 2027</span>
+            </div>
+            <ul class="spec-list">
+              <li class="spec-row">
+                <div class="spec-key">Leverance</div>
+                <div class="spec-val">
+                  Ét produktionsklart workflow i drift
+                  <span>Afgrænset til én målelig flaskehals i et team på op til 20 fagspecialister.</span>
+                </div>
+              </li>
+              <li class="spec-row">
+                <div class="spec-key">Miljø &amp; Data</div>
+                <div class="spec-val">
+                  Kundens egen infrastruktur
+                  <span>M365, Azure eller isoleret Python-/RAG-arkitektur uden binding til nye SaaS-licenser.</span>
+                </div>
+              </li>
+              <li class="spec-row">
+                <div class="spec-key">Forankring</div>
+                <div class="spec-val">
+                  Sidemandsoplæring &amp; EU AI Act art. 4
+                  <span>Træning på egne sager samt lokal, operationel AI-vejledning til afdelingen.</span>
+                </div>
+              </li>
+              <li class="spec-row">
+                <div class="spec-key">Ramme</div>
+                <div class="spec-val">
+                  Fast pris · 39.000 kr. (Pilot Q1) / 65.000 kr.
+                  <span>Ekskl. moms · Leveret direkte af de to udførende seniorpartnere.</span>
+                </div>
+              </li>
+            </ul>
+          </aside>
+        </div>
+
+        <!-- Documented Proof Ledger -->
+        <div class="metrics-strip" aria-label="Dokumenterede nøgletal fra partnernes praksis">
+          <div class="metric-item metric-item--accent">
+            <div class="metric-figure">24 &rarr; 6 mdr.</div>
+            <div class="metric-caption">Dokumenteret reduktion af gennemløbstid i kompleks digital fagproduktion med højere slutevaluering.</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-figure">170 ansatte</div>
+            <div class="metric-caption">Fuld cloud- og platformsomstilling gennemført med sidemandsoplæring og dokumenteret nul frafald.</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-figure">20+ år</div>
+            <div class="metric-caption">Forretningskritisk softwarearkitektur på tværs af pharma, industri, forskning og administration.</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-figure">3-4 uger</div>
+            <div class="metric-caption">Fast gennemløbstid fra første afdækningsmøde til testet løsning, trænet team og effektmåling.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         01: DE TRE PRAKSISSER
+         ================================================================== -->
+    <section class="section" id="praksisser">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">01 · Husets opbygning</div>
+            <h2 class="section-heading" style="margin-top: 0.75rem;">
+              Tre forbundne discipliner under samme tag.
+            </h2>
+          </div>
+          <p class="section-intro">
+            Teknisk procesoptimering kuldsejler, når organisationen omkring den ikke ændrer adfærd. Og visuel kommunikation mister sin vægt, når den ikke hviler på reelle systemer. Derfor arbejder vi i tre tæt koblede spor.
+          </p>
+        </div>
+
+        <div class="pillars-ledger">
+          <article class="pillar-row">
+            <div class="pillar-num">SPOR 01</div>
+            <div>
+              <h3 class="pillar-title">Systemarkitektur &amp; Algoritmisk Optimering</h3>
+              <div class="pillar-sub">Maskinrummet · Sikkerhed &amp; Matematik</div>
+            </div>
+            <p class="pillar-desc">
+              Design og udvikling af robuste datapipelines, interne vidensassistenter og matematiske optimeringsmodeller til planlægning, kapacitet og kvalitetssikring. Bygget til at overholde strenge sikkerheds- og revisionskrav i regulerede brancher.
+            </p>
+            <ul class="pillar-deliverables">
+              <li>Lukket RAG- og dokumentarkitektur</li>
+              <li>Matematisk proces- og ruteoptimering</li>
+              <li>Systemintegration uden licenslås</li>
+            </ul>
+          </article>
+
+          <article class="pillar-row">
+            <div class="pillar-num">SPOR 02</div>
+            <div>
+              <h3 class="pillar-title">21-Dages AI-Sprint &amp; Forankring</h3>
+              <div class="pillar-sub">Broen · Arbejdsgange &amp; Mennesker</div>
+            </div>
+            <p class="pillar-desc">
+              Skarp behovsafdækning i videnstunge afdelinger, omsætning af teknik til konkrete arbejdsgange og praktisk opkvalificering af både superbrugere og skeptiske fagspecialister - så værktøjet bruges tirsdag morgen efter aflevering.
+            </p>
+            <ul class="pillar-deliverables">
+              <li>Flaskehalsanalyse &amp; scope-kontrakt</li>
+              <li>Hands-on træning på egne opgaver</li>
+              <li>Lokal AI-governance (AI Act art. 4)</li>
+            </ul>
+          </article>
+
+          <article class="pillar-row">
+            <div class="pillar-num">SPOR 03</div>
+            <div>
+              <h3 class="pillar-title">Visuelt Studie &amp; Interaktive Medier</h3>
+              <div class="pillar-sub">Fortællingen · Film, Design &amp; Simulering</div>
+            </div>
+            <p class="pillar-desc">
+              Når en ny algoritme, strategi eller arbejdsgang skal skaleres til 200+ medarbejdere eller ud i markedet: Interaktive beslutningsspil, dokumentariske case- og kulturfilm, nanomoduler og visuel identitet produceret på skræddersyede AI-pipelines under skarp menneskelig instruktion.
+            </p>
+            <ul class="pillar-deliverables">
+              <li>Interaktive beslutningssimuleringer</li>
+              <li>Film- &amp; kampagneproduktion</li>
+              <li>Skalerbare digitale læringsuniverser</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         02: 21-DAGES LEVERANCEMODEL & BLUEPRINT SWITCHER
+         ================================================================== -->
+    <section class="section section--stone" id="leverance">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">02 · Leverancemodel</div>
+            <h2 class="section-heading" style="margin-top: 0.75rem;">
+              Tre faste uger. Ét målbart resultat.
+            </h2>
+          </div>
+          <p class="section-intro">
+            Hvert forløb afgrænses skriftligt på én side inden opstart: ét workflow, fast pris, aftalte sikkerhedsgrænser og konkret før/efter-måling af tidsforbrug og kvalitet.
+          </p>
+        </div>
+
+        <div class="sprint-timeline">
+          <article class="phase-card">
+            <div class="phase-top">
+              <span>Trin 01</span>
+              <span>Uge 1 · ½ dag med teamet</span>
+            </div>
+            <h3 class="phase-title">Afdækning &amp; sikkerhedsramme</h3>
+            <p class="phase-body">
+              Vi gennemgår afdelingens reelle tidsrøvere - rapportering, dokumentopslag, kravgennemgang eller sagsbehandling - og låser datagrænser sammen med IT og ledelse.
+            </p>
+            <div class="phase-output">
+              <span>Konkret aflevering</span>
+              1-sides teknisk scope og baseline-måling
+            </div>
+          </article>
+
+          <article class="phase-card phase-card--accent">
+            <div class="phase-top">
+              <span>Trin 02</span>
+              <span>Uge 2-3 · Kirurgisk byggefase</span>
+            </div>
+            <h3 class="phase-title">Arkitektur &amp; byg i eget miljø</h3>
+            <p class="phase-body">
+              Hovedarkitekten bygger og tester løsningen direkte op mod jeres egne skabeloner, datakilder og adgangsrettigheder - uden forstyrrende møderækker i teamet undervejs.
+            </p>
+            <div class="phase-output">
+              <span>Konkret aflevering</span>
+              Testet, kørende løsning i jeres infrastruktur
+            </div>
+          </article>
+
+          <article class="phase-card">
+            <div class="phase-top">
+              <span>Trin 03</span>
+              <span>Uge 3-4 · ½ dag + opfølgning</span>
+            </div>
+            <h3 class="phase-title">Træning, mediepakke &amp; drift</h3>
+            <p class="phase-body">
+              Praktisk træning på teamets egne sager, interaktiv kvalitetstræning af dømmekraft samt opfølgning og effektmåling to uger efter idriftsættelse.
+            </p>
+            <div class="phase-output">
+              <span>Konkret aflevering</span>
+              Team i drift + lokal AI-vejledning (art. 4)
+            </div>
+          </article>
+        </div>
+
+        <!-- Interactive Workflow Blueprint -->
+        <div class="blueprint-box" aria-label="Eksempler på tekniske og organisatoriske leverancer">
+          <div class="blueprint-tabs" role="tablist">
+            <button type="button" class="bp-tab is-active" id="bp-tab-0" role="tab" aria-selected="true">
+              <span>Eksempel A · Vidensarbejde</span>
+              Dokument- &amp; protokolassistent
+            </button>
+            <button type="button" class="bp-tab" id="bp-tab-1" role="tab" aria-selected="false">
+              <span>Eksempel B · Sags- &amp; rapportflow</span>
+              Automatiseret rapportpipeline
+            </button>
+            <button type="button" class="bp-tab" id="bp-tab-2" role="tab" aria-selected="false">
+              <span>Eksempel C · Drift + Mediehus</span>
+              Algoritmisk optimering &amp; simulering
+            </button>
+          </div>
+          <div class="blueprint-body" id="blueprint-body" role="tabpanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         03: LIVE DEMONSTRATOR (SAG 063 - FREDAG KL. 12)
+         ================================================================== -->
+    <section class="pine-band" id="case-063">
+      <div class="container">
+        <div class="sim-layout">
+          <div class="sim-framing">
+            <div class="eyebrow eyebrow--on-dark">03 · Prøv vores metode i praksis</div>
+            <h2 class="serif-display section-heading">
+              Politikker på 40 sider bliver ikke læst. <em>Konsekvenser</em> huskes.
+            </h2>
+            <p>
+              Den største risiko ved generativ AI i en fagafdeling er sjældent selve koden - det er det velformulerede svar, som en travl medarbejder godkender kl. 09.47 uden at opdage en subtil logisk fejl i kildedata.
+            </p>
+            <p>
+              Når vi forankrer nye AI-arbejdsgange, bygger vores kreative studie korte, interaktive beslutningscases skræddersyet til netop jeres forretning. Test selv et uddrag af <strong>Sag 063: Fredag kl. 12</strong> her til højre.
+            </p>
+            <div class="sim-proof-note">
+              <strong>Hvorfor dette format virker i praksis</strong>
+              12 minutters aktiv stillingtagen til en realistisk driftsfælde flytter adfærd hurtigere hos 150 medarbejdere end en hel dags generisk foredrag.
+            </div>
+          </div>
+
+          <!-- Playable Micro-Simulation -->
+          <div class="sim-card" aria-label="Interaktiv beslutningsøvelse">
+            <div class="sim-card-topbar">
+              <span>Fiktiv sag 063 · Fredag kl. 12</span>
+              <span>Svartid: 13 min. til deadline</span>
+            </div>
+            <div class="sim-card-body">
+              <div>
+                <div class="mono-meta" style="color: var(--ink-muted); margin-bottom: 0.25rem;">
+                  Indgående kundehenvendelse · Maja, Klitvig Badehotel (kl. 09.47)
+                </div>
+                <h3 class="sim-msg-title">Kan jeg afbestille serveringsbakkerne?</h3>
+                <p style="font-size: 0.91rem; color: var(--ink-secondary); margin-top: 0.45rem;">
+                  &ldquo;Vi åbner de seks vildmarksbade på fredag kl. 15. Hvis jeres flydende borde er her senest kl. 12, kan jeg spare lejen af seks serveringsbakker. Jeg skal give udlejeren besked inden kl. 10 i dag.&rdquo;
+                </p>
+              </div>
+
+              <div class="sim-doc-box">
+                <div class="sim-doc-label">Kildedata i systemet · Fragtfirmaets bekræftelse</div>
+                <div>&ldquo;De seks borde afhentes fredag den 18. juni senest kl. 12.00.&rdquo;</div>
+              </div>
+
+              <div class="sim-ai-draft">
+                <div class="sim-doc-label" style="color: var(--ink-muted);">AI-assistentens klargjorte svarudkast til Maja</div>
+                <p style="margin-top: 0.25rem;">
+                  Hej Maja. Ja, du kan roligt afbestille bakkerne - vi har fået bekræftet fra fragtfirmaet, at alle seks borde er hos jer fredag senest kl. 12.
+                </p>
+              </div>
+
+              <div class="sim-actions">
+                <button type="button" class="btn btn--primary btn--sm" id="sim-btn-send">
+                  Godkend og send uændret
+                </button>
+                <button type="button" class="btn btn--copper btn--sm" id="sim-btn-stop">
+                  Hold igen og korrigér
+                </button>
+                <button type="button" class="btn btn--outline btn--sm" id="sim-btn-reset" hidden>
+                  Nulstil øvelse
+                </button>
+              </div>
+
+              <div class="sim-feedback" id="sim-feedback" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         04: STUDIET & FAGGRUPPERNE
+         ================================================================== -->
+    <section class="section" id="studiet">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">04 · Studiet &amp; produktionskraften</div>
+            <h2 class="section-heading" style="margin-top: 0.75rem;">
+              Ingeniørkunst og visuelt håndværk ved samme bord.
+            </h2>
+          </div>
+          <p class="section-intro">
+            Rykov &amp; Parkov er bygget med en klar kerne af to seniorpartnere og et tæt tilknyttet specialistnetværk inden for matematisk optimering, visuel identitet, film og interaktiv teknologi, der skaleres ind efter opgavens tyngde.
+          </p>
+        </div>
+
+        <div class="studio-showcase">
+          <figure class="studio-figure">
+            <img src="assets/nordhavn-studio.webp" alt="Rykov &amp; Parkov studiemiljø med systemarkitektur og visuel medieproduktion side om side" loading="lazy" width="1440" height="810" />
+            <figcaption class="studio-figcaption">
+              <span>Studiearkitektur</span>
+              <span>Matematisk procesmodellering til venstre - farvekorrigering, typografi og forandringsmedier til højre.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="studio-figure">
+            <img src="assets/creative-media-desk.webp" alt="Kreativ arbejdsstation med film-grading, storyboards og kodepipeline" loading="lazy" width="1200" height="675" />
+            <figcaption class="studio-figcaption">
+              <span>Mediepipeline</span>
+              <span>Menneskelig instruktion og redaktionel dømmekraft accelereret af egne værktøjer.</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="guilds-grid">
+          <article class="guild-card">
+            <div class="guild-index">Faggruppe 01</div>
+            <h3 class="guild-title">Systemarkitekter &amp; Algoritmikere</h3>
+            <p class="guild-text">
+              Principal engineers og anvendte matematikere med speciale i højtsikre integrationer, domænespecifikke optimeringsalgoritmer og skalerbar drift.
+            </p>
+          </article>
+
+          <article class="guild-card">
+            <div class="guild-index">Faggruppe 02</div>
+            <h3 class="guild-title">Forandrings- &amp; AI-rådgivere</h3>
+            <p class="guild-text">
+              Erfarne projekt- og implementeringsledere der skaber følgeskab på tværs af faggrupper uden formel linjemagt og måler faktisk adfærdsændring.
+            </p>
+          </article>
+
+          <article class="guild-card">
+            <div class="guild-index">Faggruppe 03</div>
+            <h3 class="guild-title">Instruktører &amp; Videoproducenter</h3>
+            <p class="guild-text">
+              Filmisk historiefortælling til onboarding, kulturforandring og eksterne kampagner - produceret med høj æstetisk finish og komprimeret produktionstid.
+            </p>
+          </article>
+
+          <article class="guild-card">
+            <div class="guild-index">Faggruppe 04</div>
+            <h3 class="guild-title">Art Directors &amp; Creative Technologists</h3>
+            <p class="guild-text">
+              Designere og fullstack-udviklere der bygger interaktive simuleringer, datavisualiseringer og digitale produkter, som folk rent faktisk har lyst til at åbne.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         05: PARTNERNE
+         ================================================================== -->
+    <section class="section section--stone" id="partnere">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">05 · Grundlæggere &amp; udførende partnere</div>
+            <h2 class="section-heading" style="margin-top: 0.75rem;">
+              To skærpede fagligheder. Direkte ved bordet.
+            </h2>
+          </div>
+          <p class="section-intro">
+            Vores arbejdsdeling er bevidst asymmetrisk: Du betaler kun for fokuseret arkitekttid, når systemet designes og bygges, mens projektledelse, foranalyse, træning og visuel forankring drives tæt på jeres hverdag fra dag ét.
+          </p>
+        </div>
+
+        <div class="partners-grid">
+          <!-- Martin -->
+          <article class="partner-card">
+            <div class="partner-photo-wrap">
+              <img src="assets/martin-rykov-ibsen.webp" alt="Portræt af Martin Rykov Ibsen, Partner i Rykov &amp; Parkov" class="partner-photo" loading="lazy" width="720" height="840" />
+            </div>
+            <div class="partner-info">
+              <div class="partner-role">Partner · Forandring, AI-praksis &amp; Kreativt Studie</div>
+              <h3 class="partner-name">Martin Rykov Ibsen</h3>
+              <div class="partner-creds">Cand.mag. · Multimediedesigner · Certificeret projektleder</div>
+              <p class="partner-bio">
+                15+ års erfaring i krydsfeltet mellem digital omstilling, læringsdesign og visuel formidling i forskningstunge vidensmiljøer, uddannelsessektoren og internationale projekter (bl.a. WHO og Danida). Har nedbragt kompleks digital produktionstid fra 24 til 6 måneder og ledet fulde platformsskift for 170 medarbejdere uden frafald.
+              </p>
+              <div class="partner-tags">
+                <span>AI Adoption &amp; Governance</span>
+                <span>Forandringsledelse</span>
+                <span>Interaktive Medier</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Kristian -->
+          <article class="partner-card">
+            <div class="partner-photo-wrap">
+              <img src="assets/kristian-videmark-parkov.webp" alt="Portræt af Kristian Videmark Parkov, Partner i Rykov &amp; Parkov" class="partner-photo" loading="lazy" width="720" height="840" />
+            </div>
+            <div class="partner-info">
+              <div class="partner-role">Partner · Principal Software Architect &amp; Algoritmik</div>
+              <h3 class="partner-name">Kristian Videmark Parkov</h3>
+              <div class="partner-creds">Cand.it. · Principal Engineer · Bitkompagniet ApS</div>
+              <p class="partner-bio">
+                Uafhængig softwarearkitekt med mangeårig erfaring i design, sikkerhedsvurdering og udvikling af forretningskritiske systemer inden for pharma, industri, forskning og kompleks administration. Ansvarlig for teknisk arkitektur, datasikkerhed og integration i kundens eget miljø uden unødig driftsbinding.
+              </p>
+              <div class="partner-tags">
+                <span>Systemarkitektur</span>
+                <span>Datasikkerhed</span>
+                <span>Procesoptimering</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         06: FORANALYSE & BRIEFING BUILDER
+         ================================================================== -->
+    <section class="section" id="foranalyse">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">06 · Første skridt</div>
+            <h2 class="section-heading" style="margin-top: 0.75rem;">
+              20 minutters teknisk og praktisk foranalyse.
+            </h2>
+          </div>
+          <p class="section-intro">
+            Sammensæt et kort udgangspunkt herunder. På 20 minutter afklarer vi ærligt, om jeres flaskehals egner sig til et 21-dages forløb - eller om I står bedre ved at lade være.
+          </p>
+        </div>
+
+        <div class="briefing-panel">
+          <div class="brief-controls">
+            <div class="field-group">
+              <label class="field-label" for="select-track">Primært fokusområde</label>
+              <select class="field-select" id="select-track">
+                <option value="21-dages AI-Sprint (ét kørende workflow i eget miljø)">21-dages AI-Sprint (ét kørende workflow i eget miljø)</option>
+                <option value="Kildebelagt intern dokument- eller protokolassistent">Kildebelagt intern dokument- eller protokolassistent</option>
+                <option value="Algoritmisk proces- og kapacitetsoptimering">Algoritmisk proces- og kapacitetsoptimering</option>
+                <option value="Interaktive beslutningscases, film &amp; AI-opkvalificering">Interaktive beslutningscases, film &amp; AI-opkvalificering</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="select-size">Afdelingens eller målgruppens størrelse</label>
+              <select class="field-select" id="select-size">
+                <option value="Ét fokuseret fagteam (5-20 medarbejdere)">Ét fokuseret fagteam (5-20 medarbejdere)</option>
+                <option value="Forretningsenhed / afdeling (20-100 medarbejdere)">Forretningsenhed / afdeling (20-100 medarbejdere)</option>
+                <option value="Tværgående udrulning (100+ medarbejdere)">Tværgående udrulning (100+ medarbejdere)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="select-horizon">Ønsket opstart</label>
+              <select class="field-select" id="select-horizon">
+                <option value="Q1 2027 (Pilotramme - 1-2 åbne pladser)">Q1 2027 (Pilotramme - 1-2 åbne pladser)</option>
+                <option value="Q2 2027 (Standard forløb)">Q2 2027 (Standard forløb)</option>
+                <option value="Indledende sparring om større proces-/mediespor">Indledende sparring om større proces-/mediespor</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="brief-preview">
+            <div class="mono-meta" style="color: var(--ink-muted); text-transform: uppercase;">
+              Klargjort mødeoplæg
+            </div>
+            <div class="brief-preview-text" id="brief-preview-text"></div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.7rem;">
+              <a href="mailto:kontakt@rykovparkov.dk" class="btn btn--primary btn--sm" id="btn-mailto-brief">
+                Åbn i mailklient
+              </a>
+              <button type="button" class="btn btn--outline btn--sm" id="btn-copy-brief">
+                Kopiér mødeoplæg
+              </button>
+              <button type="button" class="btn btn--outline btn--sm" id="btn-download-vcf">
+                Hent visitkort (.vcf)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       FOOTER
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">RYKOV &amp; PARKOV</div>
+        <div style="margin-top: 0.25rem;">Anvendt AI, Systemarkitektur &amp; Visuelt Studie · København</div>
+      </div>
+      <div class="mono-meta">
+        Martin Rykov Ibsen &amp; Kristian Videmark Parkov · Fakturering via Bitkompagniet ApS
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

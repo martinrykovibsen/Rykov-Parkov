@@ -1,223 +1,207 @@
 /* ==========================================================================
-   RYKOV & PARKOV - Interactive Blueprint, Live Case & Briefing Engine
+   RYKOV & PARKOV - CV Slide-Over Drawer, Interactive Sample & vCard
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  // 1. Mobile Navigation Drawer
-  const menuBtn = document.getElementById('btn-mobile-menu');
-  const drawer = document.getElementById('mobile-drawer');
+  const PROFILES = {
+    martin: {
+      label: 'Partnerprofil & CV',
+      name: 'Martin Rykov Ibsen',
+      degree: 'Cand.mag. · Multimediedesigner · Certificeret projektleder',
+      photo: 'assets/martin-rykov-ibsen.webp',
+      summary:
+        'Arbejder i skæringspunktet mellem teknologisk omstilling, menneskelig adfærd og visuel fortælling. Bygger bro mellem komplekse systemer og de faggrupper, der skal bruge dem i praksis.',
+      highlights: [
+        {
+          title: 'Skalering af digital produktion',
+          text: 'Projektleder på omlægning af videnstunge fagforløb i sundhedsvidenskabeligt miljø - gennemløbstiden reduceret fra 24 til 6 måneder med højere slutevaluering.'
+        },
+        {
+          title: 'Generativ AI & governance',
+          text: 'Udvikling af institutionelle AI-retningslinjer, agentiske arbejdsgange og praktiske opkvalificeringsforløb for forskere, specialister og ledelse.'
+        },
+        {
+          title: 'Forandringsledelse i fuld skala',
+          text: 'Ledet komplet sky- og platformsomstilling for ca. 170 medarbejdere gennem sidemandsoplæring og modstandshåndtering uden frafald.'
+        },
+        {
+          title: 'Visuel & interaktiv produktion',
+          text: 'Baggrund i multimediedesign, web, filmiske formater og internationale kapacitetsprojekter (bl.a. med WHO og Danida).'
+        }
+      ],
+      education: [
+        'Cand.mag. i historie og engelsk (speciale i narrativ og digital formidling)',
+        'Multimediedesigner, KEA (interaktionsdesign, datalogi og visuel kommunikation)',
+        'Projektlederuddannelse, Syddansk Universitet + Pædagogikum'
+      ]
+    },
+    kristian: {
+      label: 'Partnerprofil & CV',
+      name: 'Kristian Videmark Parkov',
+      degree: 'Cand.it. · Principal Software Architect · Bitkompagniet ApS',
+      photo: 'assets/kristian-videmark-parkov.webp',
+      summary:
+        'Uafhængig softwarearkitekt og principal engineer med speciale i forretningskritiske systemer, datasikkerhed og matematisk procesoptimering i regulerede og datatunge miljøer.',
+      highlights: [
+        {
+          title: 'Forretningskritisk systemarkitektur',
+          text: 'Mangeårig hovedarkitekt på driftssikre softwareløsninger på tværs af pharma, industri, forskning og kompleks administration.'
+        },
+        {
+          title: 'Sikker AI-integration i eksisterende miljøer',
+          text: 'Design af lukkede datapipelines og interne vidensværktøjer med streng adgangsstyring, sporbarhed og respekt for kundens egen infrastruktur.'
+        },
+        {
+          title: 'Algoritmisk procesoptimering',
+          text: 'Udvikling af specialiserede beregnings- og optimeringsmodeller til planlægning, kapacitet og ressourceudnyttelse.'
+        }
+      ],
+      education: [
+        'Cand.it. (Softwareudvikling og systemarkitektur)',
+        'Stifter og Principal Architect, Bitkompagniet ApS'
+      ]
+    }
+  };
 
-  if (menuBtn && drawer) {
-    menuBtn.addEventListener('click', function () {
-      const isOpen = drawer.classList.toggle('is-open');
-      menuBtn.setAttribute('aria-expanded', String(isOpen));
-    });
+  const backdrop = document.getElementById('drawer-backdrop');
+  const drawer = document.getElementById('side-drawer');
+  const drawerLabel = document.getElementById('drawer-label');
+  const drawerBody = document.getElementById('drawer-body');
+  const btnClose = document.getElementById('btn-drawer-close');
 
-    drawer.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        drawer.classList.remove('is-open');
-        menuBtn.setAttribute('aria-expanded', 'false');
-      });
-    });
+  function openDrawer(labelText, htmlContent) {
+    if (!drawer || !backdrop || !drawerBody) return;
+    drawerLabel.textContent = labelText;
+    drawerBody.innerHTML = htmlContent;
+    backdrop.classList.add('is-open');
+    drawer.classList.add('is-open');
+    drawer.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('drawer-open');
   }
 
-  // 2. 21-Day Workflow Blueprint Switcher
-  const BLUEPRINTS = [
-    {
-      archLabel: '01 · Teknisk Arkitektur',
-      archTitle: 'Lukket dokument- & protokolassistent',
-      archText:
-        'Indeksering af jeres egne SOP-manualer, kontrakter, tekniske specifikationer eller kvalitetsprocedurer i jeres eksisterende cloud-miljø (Azure / M365 eller isoleret Python-service) med kildehenvisning på hvert svar.',
-      archTag: 'Ingen træning på kundedata · Fuld adgangsstyring',
-      humanLabel: '02 · Forankring & Governance',
-      humanTitle: 'Præcisionspraksis for fagspecialister',
-      humanText:
-        'Praktisk træning på teamets egne sager, klare verifikationsvaner for kildekontrol samt en kort, operationel AI-vejledning tilpasset afdelingens risikoprofil og EU AI Act art. 4.',
-      effectLabel: '03 · Målbar Effekt & Grænse',
-      effectTitle: 'Fra 40 minutters opslag til 90 sekunder',
-      effectText:
-        'Før/efter-måling på udvalgte opslags- og sagsgange. Vi fravælger bevidst ustrukturerede personfølsomme fritekstarkiver i et 21-dages sprint, så løsningen går sikkert i drift til aftalt tid.'
-    },
-    {
-      archLabel: '01 · Teknisk Arkitektur',
-      archTitle: 'Automatiseret rapport- & kravpipeline',
-      archText:
-        'Struktureret pipeline der omsætter rå mødereferater, tilsynsnoter, udbudsmateriale eller datatræk til kvalitetstjekkede førsteudkast i virksomhedens faste skabeloner med markering af mangler og afvigelser.',
-      archTag: ' Deterministiske tjek + sprogmodel i fast skabelon',
-      humanLabel: '02 · Forankring & Governance',
-      humanTitle: 'Fagpersonen flyttes fra indtastning til vurdering',
-      humanText:
-        'Sidemandsoplæring med både superbrugere og skeptikere, så teamet ved præcis, hvor maskinen stopper, og hvor det faglige skøn tager over.',
-      effectLabel: '03 · Målbar Effekt & Grænse',
-      effectTitle: '50-70 % kortere vej til godkendt udkast',
-      effectText:
-        'Frigør tung specialisttid fra gentaget skrivebordsarbejde. Leveres uden binding til nye proprietære SaaS-licenser - I ejer selv koden og opsætningen efter aflevering.'
-    },
-    {
-      archLabel: '01 · Teknisk Arkitektur',
-      archTitle: 'Matematisk procesoptimering & regelmotor',
-      archText:
-        'Når flaskehalsen ikke kan løses med en sprogmodel alene: Detailspecifik algoritmisk optimering af ruter, kapacitet, batch-planlægning eller ressourceallokering kombineret med et forståeligt beslutningsinterface.',
-      archTag: 'Algoritmisk præcision + menneskelig kontrolflade',
-      humanLabel: '02 · Visuelt Studie & Forankring',
-      humanTitle: 'Interaktiv simulering & visuel udrulning',
-      humanText:
-        'Vi omsætter komplekse optimeringsregler til korte film og interaktive beslutningscases bygget over jeres egne hverdagsfejl, så drift og ledelse forstår og bruger modellen fra dag ét.',
-      effectLabel: '03 · Målbar Effekt & Grænse',
-      effectTitle: 'Dokumenteret kapacitetsløft uden modstand på gulvet',
-      effectText:
-        'Starter med en afgrænset foranalyse på historiske driftsdata, før I beslutter fuld produktionsintegration og udrulningspakke.'
-    }
-  ];
+  function closeDrawer() {
+    if (!drawer || !backdrop) return;
+    backdrop.classList.remove('is-open');
+    drawer.classList.remove('is-open');
+    drawer.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('drawer-open');
+  }
 
-  const bpContainer = document.getElementById('blueprint-body');
-  const bpTabs = [
-    document.getElementById('bp-tab-0'),
-    document.getElementById('bp-tab-1'),
-    document.getElementById('bp-tab-2')
-  ];
+  if (btnClose) btnClose.addEventListener('click', closeDrawer);
+  if (backdrop) backdrop.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeDrawer();
+  });
 
-  function renderBlueprint(index) {
-    if (!bpContainer) return;
-    const item = BLUEPRINTS[index];
-    bpTabs.forEach(function (tab, i) {
-      if (!tab) return;
-      tab.classList.toggle('is-active', i === index);
-      tab.setAttribute('aria-selected', String(i === index));
-    });
+  function openProfile(key) {
+    const p = PROFILES[key];
+    if (!p) return;
 
-    bpContainer.innerHTML =
+    // Resolve asset path whether running from root or /antigravity/
+    const prefix = window.RYKOV_ASSET_PREFIX || '';
+    const items = p.highlights
+      .map(function (h) {
+        return '<li><strong>' + h.title + '</strong>' + h.text + '</li>';
+      })
+      .join('');
+    const edu = p.education
+      .map(function (e) {
+        return '<li>' + e + '</li>';
+      })
+      .join('');
+
+    const html =
+      '<div class="cv-header">' +
+        '<img class="cv-avatar" src="' + prefix + p.photo + '" alt="' + p.name + '" />' +
+        '<div>' +
+          '<h3 class="cv-name">' + p.name + '</h3>' +
+          '<div class="cv-degree">' + p.degree + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<p class="cv-summary">' + p.summary + '</p>' +
       '<div>' +
-        '<div class="bp-col-label">' + item.archLabel + '</div>' +
-        '<h3 class="bp-col-title">' + item.archTitle + '</h3>' +
-        '<p class="bp-col-text">' + item.archText + '</p>' +
-        '<span class="bp-meta-tag">' + item.archTag + '</span>' +
+        '<div class="cv-block-title">Udvalgt praksis</div>' +
+        '<ul class="cv-list">' + items + '</ul>' +
       '</div>' +
       '<div>' +
-        '<div class="bp-col-label">' + item.humanLabel + '</div>' +
-        '<h3 class="bp-col-title">' + item.humanTitle + '</h3>' +
-        '<p class="bp-col-text">' + item.humanText + '</p>' +
-      '</div>' +
-      '<div>' +
-        '<div class="bp-col-label">' + item.effectLabel + '</div>' +
-        '<h3 class="bp-col-title">' + item.effectTitle + '</h3>' +
-        '<p class="bp-col-text">' + item.effectText + '</p>' +
+        '<div class="cv-block-title">Baggrund</div>' +
+        '<ul class="cv-list">' + edu + '</ul>' +
       '</div>';
+
+    openDrawer(p.label, html);
   }
 
-  bpTabs.forEach(function (tab, idx) {
-    if (tab) {
-      tab.addEventListener('click', function () {
-        renderBlueprint(idx);
+  function openCaseSample() {
+    const html =
+      '<div style="display:flex;flex-direction:column;gap:1.1rem;">' +
+        '<h3 class="cv-name">Sag 063 · Fredag kl. 12</h3>' +
+        '<p class="cv-summary">Eksempel på vores interaktive beslutningsformat til træning af kritisk AI-dømmekraft. Maja fra Klitvig Badehotel spørger kl. 09.47, om hun trygt kan afbestille seks serveringsbakker før åbningen fredag kl. 15 - hvis jeres borde er hos hende senest kl. 12.</p>' +
+        '<div class="sim-box">' +
+          '<div class="cv-block-title" style="margin-bottom:0.25rem;">Fragtfirmaets bekræftelse i systemet</div>' +
+          '&ldquo;De seks borde afhentes fredag den 18. juni senest kl. 12.00.&rdquo;' +
+        '</div>' +
+        '<div class="sim-box" style="background:#fff;">' +
+          '<div class="cv-block-title" style="margin-bottom:0.25rem;">AI-assistentens udkast</div>' +
+          '&ldquo;Hej Maja. Ja, du kan roligt afbestille bakkerne - vi har fået bekræftet, at alle seks borde er hos jer fredag senest kl. 12.&rdquo;' +
+        '</div>' +
+        '<div class="sim-btns">' +
+          '<button type="button" class="sim-btn-solid" id="modal-sim-send">Send uændret</button>' +
+          '<button type="button" class="sim-btn-copper" id="modal-sim-hold">Hold igen</button>' +
+        '</div>' +
+        '<div id="modal-sim-out" aria-live="polite"></div>' +
+      '</div>';
+
+    openDrawer('Interaktiv prøve · Visuelt Studie', html);
+
+    const sBtn = document.getElementById('modal-sim-send');
+    const hBtn = document.getElementById('modal-sim-hold');
+    const out = document.getElementById('modal-sim-out');
+
+    if (sBtn) {
+      sBtn.addEventListener('click', function () {
+        out.innerHTML =
+          '<div class="sim-result"><strong>Fælden klappede.</strong> Bordene <em>afhentes på lageret</em> senest kl. 12 - AI-udkastet lovede, at de <em>er fremme hos kunden</em> kl. 12. Velformuleret tekst skjulte en dyr logisk fejl.</div>';
       });
     }
-  });
-  renderBlueprint(0);
-
-  // 3. Playable Executive Micro-Case (Sag 063: Fredag kl. 12)
-  const btnSend = document.getElementById('sim-btn-send');
-  const btnStop = document.getElementById('sim-btn-stop');
-  const btnReset = document.getElementById('sim-btn-reset');
-  const feedbackEl = document.getElementById('sim-feedback');
-
-  function showSimResult(caught) {
-    if (!feedbackEl) return;
-    feedbackEl.classList.remove('sim-feedback--caught', 'sim-feedback--missed');
-    feedbackEl.classList.add('is-visible');
-
-    if (caught) {
-      feedbackEl.classList.add('sim-feedback--caught');
-      feedbackEl.innerHTML =
-        '<strong>Korrekt bremset.</strong> Fragtfirmaet bekræfter kun, at bordene <em>afhentes på lageret</em> fredag senest kl. 12 - ikke at de er <em>leveret hos Klitvig Badehotel</em> kl. 12. AI-udkastet forveksler afhentning med levering, og Maja ville stå uden både borde og bakker til åbningen kl. 15. Præcis denne type domænespecifikke mikro-cases bygger vi til jeres teams, så kritisk dømmekraft sidder i hænderne.';
-    } else {
-      feedbackEl.classList.add('sim-feedback--missed');
-      feedbackEl.innerHTML =
-        '<strong>Fælden klappede.</strong> Læs fragtbekræftelsen igen: Bordene <em>afhentes</em> fredag senest kl. 12 - AI-udkastet lovede Maja, at de <em>er fremme hos hende</em> senest kl. 12. Sprogmodellen skrev velformuleret og selvsikkert, men kostede netop en nøglekunde åbningsdagen. Sådan træner vi 200 medarbejdere på 12 minutter i stedet for at sende en 40-siders AI-politik.';
-    }
-    if (btnReset) btnReset.hidden = false;
-  }
-
-  if (btnSend) {
-    btnSend.addEventListener('click', function () {
-      showSimResult(false);
-    });
-  }
-  if (btnStop) {
-    btnStop.addEventListener('click', function () {
-      showSimResult(true);
-    });
-  }
-  if (btnReset) {
-    btnReset.addEventListener('click', function () {
-      feedbackEl.classList.remove('is-visible', 'sim-feedback--caught', 'sim-feedback--missed');
-      feedbackEl.innerHTML = '';
-      btnReset.hidden = true;
-    });
-  }
-
-  // 4. Interactive 20-Minute Briefing Builder
-  const selTrack = document.getElementById('select-track');
-  const selSize = document.getElementById('select-size');
-  const selHorizon = document.getElementById('select-horizon');
-  const previewEl = document.getElementById('brief-preview-text');
-  const btnCopyBrief = document.getElementById('btn-copy-brief');
-  const btnMailBrief = document.getElementById('btn-mailto-brief');
-  const btnVcf = document.getElementById('btn-download-vcf');
-
-  function updateBriefPreview() {
-    if (!selTrack || !selSize || !selHorizon || !previewEl) return;
-    const track = selTrack.value;
-    const size = selSize.value;
-    const horizon = selHorizon.value;
-
-    const text =
-      'EMNE: 20-minutters foranalyse - Rykov & Parkov\n\n' +
-      '1. Primært spor: ' + track + '\n' +
-      '2. Omfang: ' + size + '\n' +
-      '3. Tidshorisont: ' + horizon + '\n' +
-      '4. Agenda (20 min.): Konkret flaskehals, datagrænser i eget miljø og vurdering af om opgaven egner sig til et fastgrænset 21-dages forløb.';
-
-    previewEl.textContent = text;
-    if (btnMailBrief) {
-      const subject = encodeURIComponent('Foranalyse (20 min.) - ' + track);
-      const body = encodeURIComponent(text + '\n\nBedste hilsner\n[Navn / Virksomhed]');
-      btnMailBrief.setAttribute('href', 'mailto:kontakt@rykovparkov.dk?subject=' + subject + '&body=' + body);
+    if (hBtn) {
+      hBtn.addEventListener('click', function () {
+        out.innerHTML =
+          '<div class="sim-result"><strong>Præcis fanget.</strong> Fragtfirmaet bekræfter kun <em>afhentning</em> kl. 12 - ikke levering hos kunden. Én oplevet fejl i en 10-minutters simulering flytter adfærd bedre end en 40-siders politik.</div>';
+      });
     }
   }
 
-  [selTrack, selSize, selHorizon].forEach(function (el) {
-    if (el) el.addEventListener('change', updateBriefPreview);
-  });
-  updateBriefPreview();
-
-  if (btnCopyBrief) {
-    btnCopyBrief.addEventListener('click', function () {
-      if (!previewEl) return;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(previewEl.textContent);
+  document.querySelectorAll('[data-cv]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      openProfile(el.getAttribute('data-cv'));
+    });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openProfile(el.getAttribute('data-cv'));
       }
-      const orig = btnCopyBrief.textContent;
-      btnCopyBrief.textContent = 'Mødeoplæg kopieret';
-      setTimeout(function () {
-        btnCopyBrief.textContent = orig;
-      }, 2000);
     });
+  });
+
+  const sampleTrigger = document.getElementById('btn-open-sample');
+  if (sampleTrigger) {
+    sampleTrigger.addEventListener('click', openCaseSample);
   }
 
-  if (btnVcf) {
-    btnVcf.addEventListener('click', function () {
+  const vcfBtn = document.getElementById('btn-vcf');
+  if (vcfBtn) {
+    vcfBtn.addEventListener('click', function () {
       const vcf = [
         'BEGIN:VCARD',
         'VERSION:3.0',
         'N:Parkov & Rykov;;;;',
-        'FN:Rykov & Parkov - København',
+        'FN:Rykov & Parkov',
         'ORG:Rykov & Parkov',
-        'TITLE:Anvendt AI, Systemarkitektur & Kreativt Studie',
+        'TITLE:Systemarkitektur, Forankring & Visuelt Studie',
         'EMAIL;TYPE=INTERNET:kontakt@rykovparkov.dk',
         'URL:https://martinrykovibsen.github.io/Rykov-Parkov/',
-        'NOTE:Martin Rykov Ibsen & Kristian Videmark Parkov - København.',
         'END:VCARD'
       ].join('\r\n');
       const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });

@@ -1,14 +1,14 @@
-# Rykov & Parkov
+# Rykov & Parkov - Design-Arena
 
-**Anvendt AI · Systemarkitektur · Visuelt Studie - København**
+**Systemarkitektur · Praksis & Forankring · Visuelt Studie - København**
 
-Live site: https://martinrykovibsen.github.io/Rykov-Parkov/
+Ét samlet GitHub Pages-repository med separate mapper, så tre AI-modeller kan levere hvert sit uafhængige designbud side om side uden at overskrive hinanden:
 
-Statisk frontend for **Rykov & Parkov** (Martin Rykov Ibsen & Kristian Videmark Parkov).
+- **Hovedside (aktuelt v2-bud):** https://martinrykovibsen.github.io/Rykov-Parkov/
+- **01 · Antigravity:** https://martinrykovibsen.github.io/Rykov-Parkov/antigravity/
+- **02 · Astra 6.3:** https://martinrykovibsen.github.io/Rykov-Parkov/astra-6.3/
+- **03 · Claude Opus 5.5:** https://martinrykovibsen.github.io/Rykov-Parkov/claude-opus-5.5/
 
-## Indhold
+## Instruks til Astra 6.3 og Claude Opus 5.5
 
-- `index.html` - Hovedside med leverancespecifikation, de tre praksisser, 21-dages model, interaktiv beslutningscase (*Sag 063: Fredag kl. 12*), studieoversigt, partnerprofiler og foranalyse-generator.
-- `styles.css` - Skandinavisk designsystem i ren CSS.
-- `app.js` - Interaktiv workflow-konfigurator, spilbar beslutningscase, mødeoplæg-generator og `.vcf`-visitkort.
-- `assets/` - Optimerede WebP-portrætter og studiefotos.
+Læs [BRIEF.md](BRIEF.md) før du bygger. Skriv kun filer i din egen mappe (`astra-6.3/` eller `claude-opus-5.5/`), og brug gerne de fælles portrætter og fotos i `assets/` via `../assets/`.

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rykov &amp; Parkov - København</title>
+  <meta name="description" content="Rykov &amp; Parkov - Københavnsk partnerskab inden for systemarkitektur, algoritmisk procesoptimering, forankring og visuel produktion." />
+  <meta name="theme-color" content="#102322" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#top" class="brand" id="link-home">
+        <svg class="brand-mark" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <rect width="44" height="44" rx="3" fill="#102322" />
+          <rect x="2.5" y="2.5" width="39" height="39" rx="2" stroke="#F8F6F0" stroke-opacity="0.22" stroke-width="1" />
+          <text x="8" y="27.5" fill="#F8F6F0" font-size="14.5" font-weight="600" font-family="Plus Jakarta Sans, system-ui, sans-serif" letter-spacing="-0.4">R</text>
+          <line x1="19.5" y1="31.5" x2="26" y2="12.5" stroke="#BA3E0D" stroke-width="2" />
+          <text x="27" y="27.5" fill="#F8F6F0" font-size="14.5" font-weight="600" font-family="Plus Jakarta Sans, system-ui, sans-serif" letter-spacing="-0.4">P</text>
+        </svg>
+        <span class="brand-title">RYKOV &amp; PARKOV</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation">
+        <a href="#felter">Felter</a>
+        <a href="#studie">Studie</a>
+        <a href="#partnere">Partnere</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-head">
+          <h1>Systemarkitektur, algoritmer og <em>levende fortællinger.</em></h1>
+          <p class="hero-sub">
+            Et københavnsk partnerskab mellem teknisk præcision, menneskelig forankring og visuel produktion.
+          </p>
+        </div>
+
+        <figure class="hero-frame">
+          <img src="../assets/hero-copenhagen.webp" alt="Rykov &amp; Parkov - arbejdsbord med udsigt over Københavns havn" width="1600" height="900" />
+        </figure>
+      </div>
+    </section>
+
+    <!-- DE TRE FELTER -->
+    <section class="fields" id="felter">
+      <div class="wrap fields-grid">
+        <article class="field-item">
+          <span class="field-num">01</span>
+          <h2 class="field-title">System &amp; Algoritme</h2>
+          <p class="field-line">Forretningskritisk arkitektur, datasikkerhed og matematisk procesoptimering.</p>
+        </article>
+
+        <article class="field-item">
+          <span class="field-num">02</span>
+          <h2 class="field-title">Praksis &amp; Forankring</h2>
+          <p class="field-line">Ny teknologi omsat til dømmekraft, vaner og ro i komplekse organisationer.</p>
+        </article>
+
+        <article class="field-item">
+          <span class="field-num">03</span>
+          <h2 class="field-title">Film &amp; Visuelt Studie</h2>
+          <p class="field-line">Levende billeder, interaktive formater og design båret af menneskelig instruktion.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- STUDIE-DIPTYKON -->
+    <section class="studio" id="studie">
+      <div class="wrap diptych">
+        <figure class="photo-card">
+          <div class="photo-wrap photo-wrap--tall">
+            <img src="../assets/nordhavn-studio.webp" alt="Ingeniører og visuelle producenter i samme studierum" loading="lazy" width="1440" height="810" />
+          </div>
+          <figcaption class="photo-caption">
+            <span class="idx">Maskinrum &amp; Studie · København</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card">
+          <div class="photo-wrap photo-wrap--side">
+            <img src="../assets/creative-media-desk.webp" alt="Kreativ arbejdsstation med filmgrading, storyboards og kode" loading="lazy" width="1200" height="675" />
+          </div>
+          <figcaption class="photo-caption">
+            <span class="idx">Interaktiv formidling</span>
+            <button type="button" class="ghost-trigger" id="btn-open-sample">
+              Prøv Sag 063 &rarr;
+            </button>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- PARTNERE (ABSTRAKT OVERFLADE - KLIKBART CV) -->
+    <section class="partners" id="partnere">
+      <div class="wrap">
+        <div class="partners-head">
+          <h2>Partnere</h2>
+          <span>To fagligheder · Ét bord</span>
+        </div>
+
+        <div class="portrait-grid">
+          <article class="portrait-item">
+            <div class="portrait-frame" data-cv="martin" role="button" tabindex="0" aria-label="Åbn profil og CV for Martin Rykov Ibsen">
+              <img src="../assets/martin-rykov-ibsen.webp" alt="Martin Rykov Ibsen" loading="lazy" width="720" height="840" />
+            </div>
+            <div class="portrait-meta">
+              <div>
+                <h3 class="portrait-name">Martin Rykov Ibsen</h3>
+                <p class="portrait-role">Forandring, læring &amp; kreativ instruktion</p>
+              </div>
+              <button type="button" class="ghost-trigger" id="btn-cv-martin" data-cv="martin">
+                Profil &amp; CV &rarr;
+              </button>
+            </div>
+          </article>
+
+          <article class="portrait-item">
+            <div class="portrait-frame" data-cv="kristian" role="button" tabindex="0" aria-label="Åbn profil og CV for Kristian Videmark Parkov">
+              <img src="../assets/kristian-videmark-parkov.webp" alt="Kristian Videmark Parkov" loading="lazy" width="720" height="840" />
+            </div>
+            <div class="portrait-meta">
+              <div>
+                <h3 class="portrait-name">Kristian Videmark Parkov</h3>
+                <p class="portrait-role">Systemarkitektur &amp; algoritmik</p>
+              </div>
+              <button type="button" class="ghost-trigger" id="btn-cv-kristian" data-cv="kristian">
+                Profil &amp; CV &rarr;
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section class="contact" id="kontakt">
+      <div class="wrap contact-inner">
+        <h2>Lad os starte med en kop kaffe.</h2>
+        <div class="contact-actions">
+          <a href="mailto:kontakt@rykovparkov.dk" class="mail-link" id="btn-contact-mail">kontakt@rykovparkov.dk</a>
+          <button type="button" class="ghost-trigger" id="btn-vcf">Hent visitkort (.vcf)</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER MED MODEL-ARENA -->
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>RYKOV &amp; PARKOV · KØBENHAVN</span>
+      <div class="arena-links" aria-label="Design-bud i dette repository">
+        <span>Design-arena:</span>
+        <a href="../antigravity/" class="is-current">01 · Antigravity</a>
+        <a href="../astra-6.3/">02 · Astra 6.3</a>
+        <a href="../claude-opus-5.5/">03 · Claude Opus 5.5</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SLIDE-OVER DRAWER (CV & INTERAKTIV PRØVE) -->
+  <div class="backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="side-drawer" aria-hidden="true" aria-labelledby="drawer-label">
+    <div class="drawer-top">
+      <span class="drawer-label" id="drawer-label">Profil</span>
+      <button type="button" class="close-btn" id="btn-drawer-close">Luk</button>
+    </div>
+    <div id="drawer-body" style="display:flex;flex-direction:column;gap:1.4rem;"></div>
+  </aside>
+
+  <script>window.RYKOV_ASSET_PREFIX="../";</script>
+  <script src="app.js"></script>
+</body>
+</html>

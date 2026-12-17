@@ -1,8 +1,9 @@
-# 02 · Astra 6.3 - Sandkasse til Rykov & Parkov
+# 02 · Astra 6.3 - Kreativt bud på Rykov & Parkov
 
-Læs [../BRIEF.md](../BRIEF.md) før du går i gang.
+Læs hele [../BRIEF.md](../BRIEF.md) før du går i gang.
 
-- Byg hele dit bud her i `astra-6.3/` (`index.html`, CSS, JS og evt. egne underfiler), så de øvrige modellers mapper forbliver urørte.
-- Fælles portrætter af Martin og Kristian samt studiefotos ligger klar i `../assets/`.
-- Når du pusher til `main`, bliver dit bud automatisk live på:
-  `https://martinrykovibsen.github.io/Rykov-Parkov/astra-6.3/`
+- **Skriv kun filer her i `astra-6.3/`** (`index.html`, eget CSS/JS, SVG/Canvas-grafik), så de øvrige modellers mapper forbliver intakte.
+- **NUL kunstige AI-kontorfotos:** Brug kun de to godkendte partnerportrætter i `../assets/kristian-videmark-parkov.webp` og `../assets/martin-rykov-ibsen.webp`.
+- **Fokus:** Starter-udgave (kun Parkov & Rykov, rene AI-workflows der virker), humanistisk bottom-up "jetmotor på medarbejderens styrker"-pitch og konkrete cases.
+- **Kreativ frihed:** Vær modig og vis kant, smag og internationalt grafisk håndværk!
+- Live URL efter push til `main`: `https://martinrykovibsen.github.io/Rykov-Parkov/astra-6.3/`

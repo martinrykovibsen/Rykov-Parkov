@@ -1,7 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" fill="#141618"/>
-  <rect x="3" y="3" width="58" height="58" stroke="#F2EFE8" stroke-opacity="0.25" stroke-width="1.5"/>
-  <polygon points="0,64 20,64 38,0 24,0" fill="#D9381E"/>
-  <text x="8" y="41" fill="#F2EFE8" font-size="22" font-weight="700" font-family="system-ui, sans-serif">R</text>
-  <text x="38" y="41" fill="#F2EFE8" font-size="22" font-weight="700" font-family="system-ui, sans-serif">P</text>
+  <rect width="64" height="64" rx="10" fill="#0B0E12"/>
+  <!-- Left Harness Exoskeleton Bracket -->
+  <path d="M23 14 H14 V50 H23" stroke="#F4F6F8" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- Right Harness Exoskeleton Bracket -->
+  <path d="M41 14 H50 V50 H41" stroke="#F4F6F8" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- Human / Power Core -->
+  <circle cx="32" cy="32" r="8.5" fill="#F5A623"/>
 </svg>

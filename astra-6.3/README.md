@@ -1,9 +1,9 @@
-# 02 · Astra 6.3 - Kreativt bud på Rykov & Parkov
+# 02 · Astra 6.3 - Kreativt bud på Rykov & Parkov (Cyborg-Harness)
 
-Læs hele [../BRIEF.md](../BRIEF.md) før du går i gang.
+Læs hele [../BRIEF.md](../BRIEF.md) grundigt før du går i gang.
 
-- **Skriv kun filer her i `astra-6.3/`** (`index.html`, eget CSS/JS, SVG/Canvas-grafik), så de øvrige modellers mapper forbliver intakte.
-- **NUL kunstige AI-kontorfotos:** Brug kun de to godkendte partnerportrætter i `../assets/kristian-videmark-parkov.webp` og `../assets/martin-rykov-ibsen.webp`.
-- **Fokus:** Starter-udgave (kun Parkov & Rykov, rene AI-workflows der virker), humanistisk bottom-up "jetmotor på medarbejderens styrker"-pitch og konkrete cases.
-- **Kreativ frihed:** Vær modig og vis kant, smag og internationalt grafisk håndværk!
+- **Skriv kun filer her i `astra-6.3/`** (`index.html`, eget CSS/JS, SVG/Canvas-mekanik), så de øvrige modellers mapper ikke røres.
+- **NUL kunstige AI-kontorfotos:** Brug kun de to partnerportrætter i `../assets/kristian-videmark-parkov.webp` og `../assets/martin-rykov-ibsen.webp`.
+- **Undgå både "Bo Bedre"-beige og "Zetland-avis"-udtryk (samt `R/P`-logoer der ligner `RIP`).**
+- **Kernekoncept:** Personlige AI-Harnesses til den enkelte medarbejder (verdens stærkeste frontier-modeller + fri privat/arbejds-sandkasse med betalte tokens + lokale modeller til følsomme data og governance), humanistisk cyborg-filosofi i en 2.0-verden, konkrete cases og et skud *Better Call Saul*-selvtillid.
 - Live URL efter push til `main`: `https://martinrykovibsen.github.io/Rykov-Parkov/astra-6.3/`

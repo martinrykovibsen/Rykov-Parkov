@@ -1,239 +1,268 @@
 /* ==========================================================================
-   RYKOV & PARKOV - Interactive Jet-Engine Schematic, 5 Workflow Cases & CVs
+   RYKOV & PARKOV v4 - Interactive Cyborg Harness Router, 5 Cases & CV Drawer
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  // 1. Constructivist Jet-Motor Instrument (3 Thrust States)
-  const THRUST_STATES = [
+  // 1. Interactive 3-Mode Cyborg Harness Console
+  const HARNESS_MODES = [
     {
-      frictionW: 255,
-      craftX: 285,
-      craftW: 155,
-      finPoints: '268,42 285,42 285,178 268,178',
-      vectorX2: 330,
-      readout: 'Uden workflow: 65 % af ugen ædes af manuelt rugbrødsarbejde.',
-      metric: '35 % kernefaglighed'
+      ledText: 'SANDBOX AKTIV // FRIT TOKEN-BUDGET',
+      ledColor: '#F5A623',
+      frontierStroke: '#F5A623',
+      frontierOpacity: '1',
+      localStroke: '#283342',
+      localOpacity: '0.35',
+      coreColor: '#F5A623',
+      gateLabel: 'CLOUD: ÅBEN (PRIVAT / IKKE-FØLSOMT)',
+      tag: 'Tilstand 01 // Den Frie Sandkasse (Privat + Arbejde)',
+      desc:
+        'Medarbejderen har sit eget frirum og betalte tokens til også at bygge private projekter, hobby-værktøjer og vilde eksperimenter med verdens stærkeste modeller. Den der leger med kraftværket søndag aften, knuser tre ugers flaskehalse mandag morgen.'
     },
     {
-      frictionW: 112,
-      craftX: 152,
-      craftW: 288,
-      finPoints: '122,42 152,24 152,196 122,178',
-      vectorX2: 418,
-      readout: '1. workflow i drift: Rutinebøvlet skæres væk omkring medarbejderen.',
-      metric: '74 % kernefaglighed'
+      ledText: 'FRONTIER BOOST // MULTI-MODEL AKTIV',
+      ledColor: '#F5A623',
+      frontierStroke: '#F5A623',
+      frontierOpacity: '1',
+      localStroke: '#10B981',
+      localOpacity: '0.55',
+      coreColor: '#FFB938',
+      gateLabel: 'ROUTER: FRONTIER + PERSONLIGE SKILLS',
+      tag: 'Tilstand 02 // Frontier-Kraftværk på Opgaven',
+      desc:
+        'Medarbejderens personlige Harness kobler verdens stærkeste frontier-modeller direkte sammen med vedkommendes egne skills, skrivestil, scripts og faglige værktøjer. Ikke en passiv chatboks - et aktivt eksoskelet til hjernen.'
     },
     {
-      frictionW: 54,
-      craftX: 98,
-      craftW: 342,
-      finPoints: '64,42 98,14 98,206 64,178',
-      vectorX2: 454,
-      readout: 'Jetmotor på teamet: Samme mennesker - fuld kraft på det, de er bedst til.',
-      metric: '88 % kernefaglighed'
+      ledText: 'LOKAL BOKS // 0 BYTES FORLADER HUSET',
+      ledColor: '#10B981',
+      frontierStroke: '#283342',
+      frontierOpacity: '0.28',
+      localStroke: '#10B981',
+      localOpacity: '1',
+      coreColor: '#10B981',
+      gateLabel: 'CLOUD: LÅST // LOKAL MODEL KØRER',
+      tag: 'Tilstand 03 // Lokal Model-Sluse & Lufttæt Governance',
+      desc:
+        'Så snart opgaven rører persondata, patient-/borgersager, kontrakter eller kerne-IP, skifter det samme Harness over på lokale modeller i jeres eget lukkede miljø. Samme arbejdsform - nul datalæk og ro i maven hos jura og IT.'
     }
   ];
 
-  const thrustBtns = document.querySelectorAll('[data-thrust]');
-  const rectFriction = document.getElementById('svg-friction-bar');
-  const rectCraft = document.getElementById('svg-craft-bar');
-  const polyNozzle = document.getElementById('svg-jet-nozzle');
-  const lineVector = document.getElementById('svg-thrust-line');
-  const dotVector = document.getElementById('svg-thrust-head');
-  const txtReadout = document.getElementById('thrust-caption');
-  const txtMetric = document.getElementById('thrust-metric');
+  const modeBtns = document.querySelectorAll('[data-mode]');
+  const ledEl = document.getElementById('harness-led');
+  const ledTxt = document.getElementById('harness-led-text');
+  const pathFrontier = document.getElementById('svg-path-frontier');
+  const boxFrontier = document.getElementById('svg-box-frontier');
+  const pathLocal = document.getElementById('svg-path-local');
+  const boxLocal = document.getElementById('svg-box-local');
+  const coreCircle = document.getElementById('svg-core-dot');
+  const gateTxt = document.getElementById('svg-gate-text');
+  const readoutTag = document.getElementById('harness-readout-tag');
+  const readoutDesc = document.getElementById('harness-readout-desc');
 
-  function setThrust(idx) {
-    const st = THRUST_STATES[idx];
-    if (!st) return;
+  function setHarnessMode(idx) {
+    const m = HARNESS_MODES[idx];
+    if (!m) return;
 
-    thrustBtns.forEach(function (b, i) {
+    modeBtns.forEach(function (b, i) {
       b.classList.toggle('is-active', i === idx);
       b.setAttribute('aria-pressed', String(i === idx));
     });
 
-    if (rectFriction) rectFriction.setAttribute('width', String(st.frictionW));
-    if (rectCraft) {
-      rectCraft.setAttribute('x', String(st.craftX));
-      rectCraft.setAttribute('width', String(st.craftW));
+    if (ledEl) ledEl.style.color = m.ledColor;
+    if (ledTxt) ledTxt.textContent = m.ledText;
+
+    if (pathFrontier) {
+      pathFrontier.setAttribute('stroke', m.frontierStroke);
+      pathFrontier.setAttribute('stroke-opacity', m.frontierOpacity);
     }
-    if (polyNozzle) polyNozzle.setAttribute('points', st.finPoints);
-    if (lineVector) lineVector.setAttribute('x2', String(st.vectorX2));
-    if (dotVector) dotVector.setAttribute('cx', String(st.vectorX2));
-    if (txtReadout) txtReadout.textContent = st.readout;
-    if (txtMetric) txtMetric.textContent = st.metric;
+    if (boxFrontier) {
+      boxFrontier.setAttribute('stroke', m.frontierStroke);
+      boxFrontier.setAttribute('stroke-opacity', m.frontierOpacity);
+    }
+    if (pathLocal) {
+      pathLocal.setAttribute('stroke', m.localStroke);
+      pathLocal.setAttribute('stroke-opacity', m.localOpacity);
+    }
+    if (boxLocal) {
+      boxLocal.setAttribute('stroke', m.localStroke);
+      boxLocal.setAttribute('stroke-opacity', m.localOpacity);
+    }
+    if (coreCircle) coreCircle.setAttribute('fill', m.coreColor);
+    if (gateTxt) gateTxt.textContent = m.gateLabel;
+    if (readoutTag) {
+      readoutTag.textContent = m.tag;
+      readoutTag.style.color = m.ledColor;
+    }
+    if (readoutDesc) readoutDesc.textContent = m.desc;
   }
 
-  thrustBtns.forEach(function (btn) {
+  modeBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      setThrust(parseInt(btn.getAttribute('data-thrust'), 10));
+      setHarnessMode(parseInt(btn.getAttribute('data-mode'), 10));
     });
   });
 
-  // 2. Five Concrete Humanist AI Workflow Cases
+  // 2. Five Cyborg-Harness Cases
   const CASES = [
     {
-      num: 'CASE 01 // TILBUD & RÅDGIVNING',
-      badge: 'Rådgivere · Ingeniører · Arkitekter',
-      headline: 'Fra to dages klippe-klistre til to timers skarp faglig tilpasning',
-      human:
-        'Jeres dygtigste seniorer vinder opgaver på deres faglige blik og kundetæft - men brænder aftener af på at grave i 40 gamle PDF-tilbud, referencer og kravspecifikationer.',
-      workflow:
-        'Vi bygger et lukket tilbuds- og kravflow i jeres eget miljø, der trækker på jeres egne bedste referencer, krydstjekker kundens kravliste punkt for punkt og samler et skarpt førsteudkast i jeres faste format.',
-      jet:
-        'Rådgiveren bruger energien på løsningen, prisen og relationen frem for formatering. I kan svare hurtigere på udbud uden at gå på kompromis med kvaliteten.',
+      meta: 'CASE 01 // VIDENSINSTITUTION & UDVIKLING',
+      zone: 'Frontier + Egne Skills',
+      title: 'Når en 24-måneders produktionsproces skæres ned til en fjerdedel',
+      problem:
+        'Institutionen har allerede købt AI-adgang, men fagspecialisterne bruger den kun til lidt korrektur, mens selve produktionen af komplekse forløb og rapporter stadig slæber sig afsted i årevis.',
+      harness:
+        'Hver projektleder og specialist udstyres med sit eget Harness med faste domæne-skills, skabeloner, kvalitetstjek og fri sandkasse til at bygge egne små hjælpeværktøjer undervejs.',
+      impact:
+        'Gennemløbstiden kollapser fra år til måneder - og kvaliteten stiger, fordi fagfolkene bruger kræfterne på indhold og pædagogik i stedet for manuelt samlebåndsarbejde.',
       hasTrap: false
     },
     {
-      num: 'CASE 02 // ORDRE, FRAGT & DRIFT',
-      badge: 'Produktion · Handel · Logistik',
-      headline: 'Slut med dyre følgesmuttere mellem ordrebekræftelse, lager og fragt',
-      human:
-        'Disponenten eller projektkoordinatoren holder styr på ti bolde ad gangen. Når tempoet er højt fredag formiddag, koster én overset detalje i en leverandørmail hurtigt både penge og kundetillid.',
-      workflow:
-        'Et skræddersyet kontrol- og svarworkflow, der automatisk sammenholder kundeaftaler, fragtbekræftelser og fakturaer og markerer uoverensstemmelser, før nogen trykker send.',
-      jet:
-        'Medarbejderen beholder det fulde overblik og den personlige kundekontakt, men har en utrættelig makker, der fanger fodfejlene i tide.',
+      meta: 'CASE 02 // REGULERET FORVALTNING, SUNDHED & JURA',
+      zone: 'Lokal Model-Sluse (On-Prem)',
+      title: 'Tunge, følsomme sager behandlet med jetmotor - uden at én byte forlader huset',
+      problem:
+        'Medarbejderne må ikke røre sky-AI pga. GDPR, patientdata eller fortrolige kontrakter. Resultatet er enten total stilstand - eller farlig skygge-IT fra private telefoner.',
+      harness:
+        'Parkov kobler lokale open-weight modeller direkte ind i jeres eget lukkede servermiljø som en del af medarbejderens Harness, med teknisk spærring mod eksterne API-kald på følsomme mapper.',
+      impact:
+        'Sagsbehandlere og jurister kan nu opsummere akter, krydstjekke regler og skrive udkast på minutter inden for murene - 100 % lovligt og reviderbart.',
+      hasTrap: false
+    },
+    {
+      meta: 'CASE 03 // RÅDGIVER-, INGENIØR- & ARKITEKTHUSET',
+      zone: 'Personligt Harness + Vidensarkiv',
+      title: 'Seniorrådgiveren der pludselig kan svare og prototype som et helt team',
+      problem:
+        'De tungeste seniorer er flaskehals på alle tilbud, analyser og kundeleverancer, og standard-Copilot skriver alt for fladt og generisk til, at de gider bruge det.',
+      harness:
+        'Vi bygger et personligt Harness fodret med rådgiverens eget sprog (Voice Card), virksomhedens bedste tidligere løsninger og agentiske værktøjer, der bygger regneark, prototyper og udbudstjek direkte.',
+      impact:
+        'Tilbud og foranalyser der før åd tre arbejdsdage, ligger klar til sidste faglige finpudsning på to timer - med rådgiverens egen skarpe signatur intakt.',
+      hasTrap: false
+    },
+    {
+      meta: 'CASE 04 // HANDEL, LOGISTIK & DRIFT',
+      zone: 'Agentisk Kontrol-Harness',
+      title: 'Disponenten der selv automatiserer sine værste fejlkilder væk',
+      problem:
+        'I driften vælter ordrebekræftelser, fragttider og leverandørpriser ind. En enkelt overset formulering fredag formiddag koster straks penge og sure nøglekunder.',
+      harness:
+        'Når disponenten får sit eget Harness og lærer at tøjle det, bygger vi sammen et kontrolflow, der krydstjekker aftaler mod fragtpapirer og flager fælderne, før nogen trykker godkend.',
+      impact:
+        'Færre dyre smuttere, lavere puls i teamet og menneskelig dømmekraft lige dér, hvor den tæller.',
       hasTrap: true
     },
     {
-      num: 'CASE 03 // VIDEN, KVALITET & SOP',
-      badge: 'Kvalitet · Teknik · Regulerede brancher',
-      headline: 'Øjeblikkeligt svar med præcis kilde i tunge manualer og procedurer',
-      human:
-        'Nøglemedarbejdere afbrydes konstant som levende opslagsværker, fordi nyere kolleger ikke kan finde rundt i hundredvis af interne retningslinjer, datablade og lovkrav.',
-      workflow:
-        'En sikker, intern vidensassistent koblet direkte på jeres godkendte dokumenter med streng adgangsstyring - hvert eneste svar linker direkte til originalafsnittet, så intet gætter i blinde.',
-      jet:
-        'Nye folk bliver selvkørende langt hurtigere, fejlraten falder, og jeres tungeste specialister får sammenhængende arbejdsro tilbage.',
-      hasTrap: false
-    },
-    {
-      num: 'CASE 04 // KUNDESERVICE & SUPPORT',
-      badge: 'Teknisk support · Medlems- & kundeteams',
-      headline: 'En AI-makker bag skærmen - ikke en dum chatbot foran kunden',
-      human:
-        'Jeres kundemedarbejdere kender nuancerne og menneskene i den anden ende, men bruger halvdelen af dagen på at lede i gamle sagstråde og skrive de samme tekniske forklaringer forfra.',
-      workflow:
-        'Vi bygger assistenten ind på medarbejderens side af bordet: Den opsummerer historikken, henter den rigtige tekniske løsning og klargør et svarudkast i virksomhedens egen tone.',
-      jet:
-        'Kunden møder stadig et rigtigt, kompetent menneske - men svartiden halveres, og selv komplekse sager løses i første hug.',
-      hasTrap: false
-    },
-    {
-      num: 'CASE 05 // FELTNOTER, MØDER & PROJEKT',
-      badge: 'Projektledere · Tilsyn · Værkførere',
-      headline: 'Fra mundtlige observationer på farten til færdigt referat og handling',
-      human:
-        'Folkene ude ved kunderne og på pladsen ser alt det vigtige, men dokumentationen hober sig op til sene aftentimer ved tastaturet.',
-      workflow:
-        'Et enkelt tale-til-struktur-workflow på telefon eller laptop, der omsætter rå indtalinger efter et møde eller tilsyn til skarpe referater, opgavepunkter og kundebreve i jeres skabelon.',
-      jet:
-        'Viden bliver fanget mens den er frisk, intet falder mellem to stole, og projektlederen får sine aftener tilbage.',
+      meta: 'CASE 05 // DEN UFORUDSIGELIGE 2.0-EFFEKT',
+      zone: 'Fri Sandkasse + Token-Pulje',
+      title: 'Hvad der sker 60 dage efter, I giver 25 medarbejdere fri leg i maskinrummet',
+      problem:
+        'Direktionen tror, at enhver AI-gevinst skal planlægges af en styregruppe på forhånd. Derfor opdager de aldrig de vildeste muligheder ude i afdelingerne.',
+      harness:
+        'Alle får en sikker privat sandkasse med betalt token-pulje og opbakning til at bygge alt fra rollespilsgeneratorer og sportstrackere hjemme til små automatiseringer på jobbet.',
+      impact:
+        'Pludselig kommer lagerchefen, controlleren og kundekonsulenten mandag morgen med interne mikro-værktøjer, som intet IT-konsulenthus nogensinde kunne have udtænkt oppefra.',
       hasTrap: false
     }
   ];
 
-  const caseTabs = document.querySelectorAll('[data-case]');
-  const dossierBox = document.getElementById('case-dossier');
+  const caseBtns = document.querySelectorAll('[data-case]');
+  const stageEl = document.getElementById('case-stage');
 
   function renderCase(idx) {
     const c = CASES[idx];
-    if (!c || !dossierBox) return;
+    if (!c || !stageEl) return;
 
-    caseTabs.forEach(function (t, i) {
-      t.classList.toggle('is-active', i === idx);
-      t.setAttribute('aria-selected', String(i === idx));
+    caseBtns.forEach(function (b, i) {
+      b.classList.toggle('is-active', i === idx);
+      b.setAttribute('aria-selected', String(i === idx));
     });
 
     const trapHtml = c.hasTrap
-      ? '<div style="padding-top:0.35rem;"><button type="button" class="btn btn--ghost btn--sm" id="btn-case-trap">Prøv 30-sekunders testen: Sag 063 &rarr;</button></div>'
+      ? '<div style="padding-top:0.25rem;"><button type="button" class="btn btn--outline btn--sm" id="btn-open-trap">Test din egen dømmekraft på 30 sek. (Sag 063) &rarr;</button></div>'
       : '';
 
-    dossierBox.innerHTML =
-      '<div class="dossier-top">' +
-        '<span>' + c.num + '</span>' +
-        '<span class="dossier-badge">' + c.badge + '</span>' +
+    stageEl.innerHTML =
+      '<div class="stage-meta">' +
+        '<span>' + c.meta + '</span>' +
+        '<span class="stage-zone-pill">' + c.zone + '</span>' +
       '</div>' +
-      '<h3 class="dossier-headline">' + c.headline + '</h3>' +
-      '<div class="dossier-steps">' +
-        '<div class="dossier-step">' +
-          '<div class="dossier-step-label">01 · Styrken der bremses i dag</div>' +
-          '<p>' + c.human + '</p>' +
+      '<h3 class="stage-title">' + c.title + '</h3>' +
+      '<div class="stage-rows">' +
+        '<div class="stage-row">' +
+          '<div class="stage-row-lbl">01 // Hvorfor AI ikke rykker her i dag</div>' +
+          '<p>' + c.problem + '</p>' +
         '</div>' +
-        '<div class="dossier-step">' +
-          '<div class="dossier-step-label">02 · AI-workflowet vi bygger</div>' +
-          '<p>' + c.workflow + '</p>' +
+        '<div class="stage-row">' +
+          '<div class="stage-row-lbl">02 // Harness-opsætningen vi ruller ud</div>' +
+          '<p>' + c.harness + '</p>' +
         '</div>' +
-        '<div class="dossier-step dossier-step--jet">' +
-          '<div class="dossier-step-label">03 · Jetmotor-effekten</div>' +
-          '<p>' + c.jet + '</p>' +
+        '<div class="stage-row stage-row--boost">' +
+          '<div class="stage-row-lbl">03 // Cyborg-effekten i hverdagen</div>' +
+          '<p>' + c.impact + '</p>' +
         '</div>' +
       '</div>' +
       trapHtml;
 
-    const trapBtn = document.getElementById('btn-case-trap');
-    if (trapBtn) {
-      trapBtn.addEventListener('click', openTrapModal);
-    }
+    const trapBtn = document.getElementById('btn-open-trap');
+    if (trapBtn) trapBtn.addEventListener('click', openTrapDrawer);
   }
 
-  caseTabs.forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      renderCase(parseInt(tab.getAttribute('data-case'), 10));
+  caseBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      renderCase(parseInt(b.getAttribute('data-case'), 10));
     });
   });
   renderCase(0);
 
-  // 3. Slide-Over Drawer (Partner CVs & Sag 063 Micro-Test)
+  // 3. Slide-Over Drawer (CVs + Sag 063)
   const PROFILES = {
     parkov: {
-      tag: 'Partnerprofil & CV',
+      tag: 'Partner // Arkitektur & Lokale Modeller',
       name: 'Kristian Videmark Parkov',
       sub: 'Cand.it. · Principal Software Architect · Bitkompagniet ApS',
       photo: 'assets/kristian-videmark-parkov.webp',
       items: [
         {
-          title: 'Forretningskritisk systemarkitektur (20+ år)',
-          text: 'Hovedarkitekt og principal engineer på tunge, driftssikre løsninger på tværs af pharma, industri, forskning og kompleks administration.'
+          title: '20+ år i forretningskritisk systemarkitektur',
+          text: 'Principal engineer med dyb erfaring fra pharma, industri, forskning og kompleks forvaltning, hvor sikkerhed og drift ikke er til forhandling.'
         },
         {
-          title: 'Sikker AI i virksomhedens eget miljø',
-          text: 'Bygger lukkede workflows, integrationer og datapipelines med styr på rettigheder, sikkerhed og vedligeholdelse - uden at binde kunden til unødige licenser.'
+          title: 'Lokale modeller, sandkasse-isolerering & governance',
+          text: 'Bygger den tekniske arkitektur, der gør det sikkert at slippe medarbejderne fri: lufttætte skel mellem følsomme on-prem-modeller og åbne frontier-sandkasser.'
         },
         {
-          title: 'Ro og overblik i maskinrummet',
-          text: 'Kendt for at skære ind til kernen af komplekse tekniske knuder og tale et ligeværdigt, uprætentiøst sprog med både IT-afdeling, ledelse og medarbejdere.'
+          title: 'Uprætentiøs autoritet i maskinrummet',
+          text: 'Skaber øjeblikkelig ro hos både IT-sikkerhedschefen, direktøren og udviklerholdet uden konsulentfloskler.'
         }
       ],
-      nerdTitle: 'Mennesket bag arkitekturen',
+      nerdTitle: 'Nørde-DNA uden filter',
       nerdText:
-        'Ud over at være teknisk sværvægter er Kristian skarp skribent og mangeårig spilstyrer på tværs af komplekse bordrollespilskampagner - inklusive et fast hold for vennekredsens 10-12-årige. Evnen til at skabe struktur, tryghed og fælles retning rundt om et bord tager han direkte med ind i kundeprojekterne.'
+        'Skarp skribent og utrættelig spilstyrer, der driver flere bordrollespilskampagner sideløbende - herunder en fast kampagne for hele vennekredsens 10-12-årige børn. Den naturlige leder i ethvert rum, selvom han hårdnakket nægter at kalde sig leder.'
     },
     rykov: {
-      tag: 'Partnerprofil & CV',
+      tag: 'Partner // Harness-Design & Menneskelig Frigørelse',
       name: 'Martin Rykov Ibsen',
       sub: 'Cand.mag. · Multimediedesigner · Certificeret projektleder',
       photo: 'assets/martin-rykov-ibsen.webp',
       items: [
         {
-          title: 'AI-opkvalificering & praktiske arbejdsgange',
-          text: 'Udvikling af AI-retningslinjer, hands-on workshops (10-200+ deltagere) og konkrete agentiske arbejdsflows for fagspecialister og vidensarbejdere.'
+          title: 'Praktiker i eget multi-model Harness',
+          text: 'Bygger og arbejder selv dagligt i et fuldt udbygget agentisk harness på tværs af verdens stærkeste modeller, skills, kodeværktøjer og vidensarkiver.'
         },
         {
-          title: 'Dokumenteret forandringskraft uden tabte kolleger',
-          text: 'Har bl.a. nedbragt gennemløbstiden på kompleks digital produktion fra 24 til 6 måneder og ledet fuld cloud-omstilling for ca. 170 medarbejdere med nul frafald.'
+          title: 'Dokumenteret forandringskraft i store organisationer',
+          text: 'Har nedbragt gennemløbstiden på kompleks digital produktion fra 24 til 6 måneder, formet brede AI-retningslinjer og flyttet 170 ansatte over på ny skyplatform uden at tabe én eneste undervejs.'
         },
         {
-          title: 'Brugercentreret design & formidling',
-          text: 'Kombinerer humanistisk analyse med multimediedesign, projektstyring i fast dagsmodel og international projekterfaring (bl.a. med WHO og Danida).'
+          title: 'Fra forsigtig bruger til selvkørende cyborg',
+          text: 'Træner og coacher både superbrugere og skeptiske fagspecialister, så kraftværket ikke bare installeres, men bliver brugt med mod og kritisk sans.'
         }
       ],
-      nerdTitle: 'Mennesket bag forankringen',
+      nerdTitle: 'Nørde-DNA uden filter',
       nerdText:
-        'Historiker, systembygger og formidlingsnørd, der bygger alt fra interaktive læringsapps og automatiserede Python-til-print-værktøjer til illustrerede feltguides til højtlæsning derhjemme. Drevet af grundtanken om, at teknologi skal frigøre menneskers skaberkraft - aldrig erstatte deres dømmekraft.'
+        'Historiker, værktøjsbygger og totalnørd, der i sin egen sandkasse bygger alt fra automatiserede Python-til-print feltguides til højtlæsning med datteren til interaktive læringsspil og 80\'er-filmtrailere. Beviset på, hvad der sker, når arbejde og skaberglæde får lov at dele motor.'
     }
   };
 
@@ -267,11 +296,11 @@
     if (e.key === 'Escape') closeDrawer();
   });
 
-  function showFounder(key) {
+  function openFounder(key) {
     const p = PROFILES[key];
     if (!p) return;
     const prefix = window.RYKOV_ASSET_PREFIX || '';
-    const listHtml = p.items
+    const itemsHtml = p.items
       .map(function (it) {
         return '<li><strong>' + it.title + '</strong>' + it.text + '</li>';
       })
@@ -286,10 +315,10 @@
         '</div>' +
       '</div>' +
       '<div>' +
-        '<div class="cv-section-label">Erfaring &amp; Kernekompetencer</div>' +
-        '<ul class="cv-items">' + listHtml + '</ul>' +
+        '<div class="cv-sec-lbl">Faglig tyngde &amp; resultater</div>' +
+        '<ul class="cv-items">' + itemsHtml + '</ul>' +
       '</div>' +
-      '<div class="nerd-box">' +
+      '<div class="nerd-panel">' +
         '<strong>' + p.nerdTitle + '</strong>' +
         p.nerdText +
       '</div>';
@@ -297,52 +326,52 @@
     openDrawer(p.tag, html);
   }
 
-  function openTrapModal() {
+  function openTrapDrawer() {
     const html =
       '<h3 class="cv-title">Sag 063 · Fredag kl. 12</h3>' +
-      '<p style="font-size:0.9rem;color:var(--ink-muted);">Hvorfor mennesket altid skal have hænderne på rattet: Maja fra Klitvig Badehotel spørger kl. 09.47, om hun trygt kan afbestille seks serveringsbakker før åbningen fredag kl. 15 - hvis jeres borde er hos hende senest kl. 12.</p>' +
-      '<div class="dossier-step">' +
-        '<div class="dossier-step-label">Fragtfirmaets bekræftelse i systemet</div>' +
+      '<p style="font-size:0.89rem;color:var(--text-muted);">En kastreret chatboks skriver glatte svar, der lyder rigtige. Et ordentligt Harness er bygget til at støtte menneskets kritiske sans. Se forskellen her: Maja fra Klitvig Badehotel spørger kl. 09.47, om hun kan afbestille seks serveringsbakker før åbning fredag kl. 15 - hvis jeres borde er hos hende senest kl. 12.</p>' +
+      '<div class="stage-row">' +
+        '<div class="stage-row-lbl">Fragtfirmaets rå bekræftelse</div>' +
         '<p>&ldquo;De seks borde afhentes fredag den 18. juni senest kl. 12.00.&rdquo;</p>' +
       '</div>' +
-      '<div class="dossier-step">' +
-        '<div class="dossier-step-label">Standard-AI uden workflow-sikring foreslår</div>' +
+      '<div class="stage-row">' +
+        '<div class="stage-row-lbl">Standard-chatboksens forslag</div>' +
         '<p>&ldquo;Hej Maja. Ja, du kan roligt afbestille bakkerne - vi har fået bekræftet, at alle seks borde er hos jer fredag senest kl. 12.&rdquo;</p>' +
       '</div>' +
       '<div style="display:flex;flex-wrap:wrap;gap:0.65rem;">' +
-        '<button type="button" class="btn btn--solid btn--sm" id="trap-send">Send uændret</button>' +
-        '<button type="button" class="btn btn--vermilion btn--sm" id="trap-stop">Stop og ret</button>' +
+        '<button type="button" class="btn btn--outline btn--sm" id="trap-approve">Send uændret</button>' +
+        '<button type="button" class="btn btn--gold btn--sm" id="trap-catch">Stop og ret</button>' +
       '</div>' +
-      '<div id="trap-out" aria-live="polite"></div>';
+      '<div id="trap-result" aria-live="polite"></div>';
 
-    openDrawer('Praktisk dømmekraft · Case 02', html);
+    openDrawer('Cyborg-dømmekraft // Case 04', html);
 
-    const bSend = document.getElementById('trap-send');
-    const bStop = document.getElementById('trap-stop');
-    const out = document.getElementById('trap-out');
+    const b1 = document.getElementById('trap-approve');
+    const b2 = document.getElementById('trap-catch');
+    const res = document.getElementById('trap-result');
 
-    if (bSend) {
-      bSend.addEventListener('click', function () {
-        out.innerHTML =
-          '<div class="dossier-step dossier-step--jet"><div class="dossier-step-label">Fælden klappede</div><p>Bordene <em>afhentes på lageret</em> kl. 12 - de er ikke <em>leveret hos Maja</em> kl. 12. Derfor bygger vi workflows, der fremhæver netop forskellen på afhentning og levering for medarbejderen i stedet for at lade en sprogmodel gætte glat.</p></div>';
+    if (b1) {
+      b1.addEventListener('click', function () {
+        res.innerHTML =
+          '<div class="stage-row stage-row--boost"><div class="stage-row-lbl">Fælden klappede</div><p>Bordene <em>afhentes på lageret</em> kl. 12 - de er ikke <em>fremme hos Maja</em> kl. 12. En medarbejder med et rigtigt Harness har regler, der flager forskellen på afhentning og levering automatisk.</p></div>';
       });
     }
-    if (bStop) {
-      bStop.addEventListener('click', function () {
-        out.innerHTML =
-          '<div class="dossier-step dossier-step--jet"><div class="dossier-step-label">Præcis fanget</div><p>Fragtfirmaet bekræfter kun <em>afhentning</em> kl. 12 - ikke levering hos kunden. Et godt AI-workflow udskifter ikke disponentens erfaring; det flager afvigelsen, så disponenten træffer den rigtige beslutning på 10 sekunder.</p></div>';
+    if (b2) {
+      b2.addEventListener('click', function () {
+        res.innerHTML =
+          '<div class="stage-row stage-row--boost"><div class="stage-row-lbl">Præcis fanget</div><p>Afhentning kl. 12 er ikke levering kl. 12. Cyborg-tanken handler aldrig om blind autopilot - den handler om at forstærke en vågen fagperson med skarpe værktøjer.</p></div>';
       });
     }
   }
 
   document.querySelectorAll('[data-founder]').forEach(function (el) {
     el.addEventListener('click', function () {
-      showFounder(el.getAttribute('data-founder'));
+      openFounder(el.getAttribute('data-founder'));
     });
     el.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        showFounder(el.getAttribute('data-founder'));
+        openFounder(el.getAttribute('data-founder'));
       }
     });
   });
@@ -355,9 +384,9 @@
         'BEGIN:VCARD',
         'VERSION:3.0',
         'N:Parkov & Rykov;;;;',
-        'FN:Rykov & Parkov - AI Workflows',
+        'FN:Rykov & Parkov',
         'ORG:Rykov & Parkov',
-        'TITLE:Humanistiske AI-workflows & Systemarkitektur',
+        'TITLE:Personlige AI-Harnesses, Lokale Modeller & Forankring',
         'EMAIL;TYPE=INTERNET:kontakt@rykovparkov.dk',
         'URL:https://martinrykovibsen.github.io/Rykov-Parkov/',
         'END:VCARD'

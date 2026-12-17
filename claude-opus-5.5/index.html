@@ -1,41 +1,559 @@
 <!DOCTYPE html>
 <html lang="da">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>03 · Claude Opus 5.5 | Rykov &amp; Parkov Arena</title>
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rykov &amp; Parkov | AI-arbejdsrum med sikkerheden bygget ind</title>
+  <meta name="description" content="Vi gør jeres AI-licenser til personlige arbejdsrum, der er bygget op om medarbejdernes egne opgaver - med sikkerheden bygget ind i infrastrukturen og lokale modeller til følsomme data." />
+  <meta name="theme-color" content="#2633E8" />
+  <meta property="og:title" content="Rykov &amp; Parkov | AI-arbejdsrum med sikkerheden bygget ind" />
+  <meta property="og:description" content="Menneskecentreret design på et fast pædagogisk grundlag og forretningskritisk systemarkitektur i samme forløb." />
+  <meta property="og:locale" content="da_DK" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a href="../" class="brand">
-        <span class="brand-name">RYKOV &amp; PARKOV // ARENA</span>
+  <a class="skip" href="#indhold">Gå til indhold</a>
+
+  <!-- Genbrugeligt mærke: en cirkel (mennesket) og et kvadrat (systemet), der mødes -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="mk-clip"><rect x="17" y="4" width="22" height="22" /></clipPath>
+      <symbol id="mark" viewBox="0 0 42 30">
+        <rect x="17" y="4" width="22" height="22" fill="var(--mk-sq, #2633E8)" />
+        <circle cx="14" cy="15" r="11" fill="var(--mk-sig, #D2FF3C)" clip-path="url(#mk-clip)" />
+        <circle cx="14" cy="15" r="11" fill="none" stroke="var(--mk-ci, #0B0E19)" stroke-width="2.4" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="topbar" id="top">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="#top" aria-label="Rykov &amp; Parkov, til toppen">
+        <svg class="brand__mark" aria-hidden="true"><use href="#mark" /></svg>
+        <span class="brand__name">Rykov &amp; Parkov</span>
       </a>
-      <a href="../" class="btn btn--outline btn--sm">Tilbage til 01 · Antigravity</a>
+      <nav class="topnav" aria-label="Hovedmenu">
+        <a href="#diagnosen">Diagnosen</a>
+        <a href="#modellen">Modellen</a>
+        <a href="#forloebet">Forløbet</a>
+        <a href="#cases">Cases</a>
+        <a href="#partnerne">Partnerne</a>
+      </nav>
+      <a class="btn btn--ink btn--sm" href="#kontakt">Book 20 minutter</a>
     </div>
   </header>
-  <main class="wrap" style="padding: clamp(5rem, 12vw, 9rem) 0; min-height: 76vh; display: flex; flex-direction: column; justify-content: center; gap: 1.2rem;">
-    <div class="kicker">03 · Claude Opus 5.5</div>
-    <h1 class="h1-hero">Klar til Claude Opus 5.5.</h1>
-    <p class="hero-lead">
-      Sandkassen i <code>/claude-opus-5.5/</code> er opdateret med Cyborg-Harness-briefen i <code>BRIEF.md</code> og de to partnerportrætter i <code>../assets/</code>.
-    </p>
-  </main>
-  <footer class="site-footer">
-    <div class="wrap footer-row">
-      <span>RYKOV &amp; PARKOV · KØBENHAVN</span>
-      <div class="arena-nav">
-        <span>Arena:</span>
-        <a href="../antigravity/">01 · Antigravity</a>
-        <a href="../astra-6.3/" class="">02 · Astra 6.3</a>
-        <a href="../claude-opus-5.5/" class="is-current">03 · Claude Opus 5.5</a>
+
+  <main id="indhold">
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <p class="kicker"><span class="kicker__dot" aria-hidden="true"></span>AI-rådgivning og implementering</p>
+          <h1 id="hero-title" class="display">
+            <span class="hero__l1">Licensen er betalt.</span>
+            <span class="hero__l2">Arbejdsdagen er den samme.</span>
+          </h1>
+          <p class="lead">
+            Vi gør jeres AI-licenser til personlige arbejdsrum, der er bygget op om medarbejdernes egne opgaver.
+            Sikkerheden ligger i infrastrukturen - så ledelsen trygt kan give frie rammer, og fagfolkene selv mærker værdien.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--cobalt" href="#modellen">Send en opgave gennem modellen <span aria-hidden="true">&#8595;</span></a>
+            <a class="btn btn--line" href="#partnerne">Mød os</a>
+          </div>
+        </div>
+
+        <figure class="hero__visual" aria-label="Diagram: En cirkel for menneskecentreret design og et kvadrat for sikker systemarkitektur overlapper. Overlappet er markeret som effekt i driften.">
+          <svg class="hv" viewBox="0 0 560 480" aria-hidden="true">
+            <defs>
+              <clipPath id="hv-clip"><rect x="250" y="90" width="290" height="290" /></clipPath>
+              <pattern id="hv-grid" width="29" height="29" patternUnits="userSpaceOnUse" x="250" y="90">
+                <path d="M29 0H0V29" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1" />
+              </pattern>
+            </defs>
+            <g class="hv__sq">
+              <rect x="250" y="90" width="290" height="290" fill="var(--cobalt)" />
+              <rect x="250" y="90" width="290" height="290" fill="url(#hv-grid)" />
+              <rect x="262" y="102" width="266" height="266" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1" />
+            </g>
+            <g class="hv__ov">
+              <circle cx="220" cy="235" r="160" fill="var(--signal)" clip-path="url(#hv-clip)" />
+            </g>
+            <g class="hv__ci">
+              <circle cx="220" cy="235" r="160" fill="none" stroke="var(--ink)" stroke-width="2.4" />
+              <circle cx="220" cy="235" r="122" fill="none" stroke="var(--ink)" stroke-opacity=".18" stroke-width="1" />
+              <circle cx="220" cy="235" r="84" fill="none" stroke="var(--ink)" stroke-opacity=".12" stroke-width="1" />
+              <circle cx="220" cy="235" r="5" fill="var(--ink)" />
+            </g>
+          </svg>
+          <figcaption class="hv-labels">
+            <span class="hv-label hv-label--ci"><b>Foran skærmen</b>Menneskecentreret design på et fast pædagogisk grundlag</span>
+            <span class="hv-label hv-label--ov"><b>Effekt i driften</b></span>
+            <span class="hv-label hv-label--sq"><b>Bag skærmen</b>Forretningskritisk systemarkitektur og lokale modeller</span>
+          </figcaption>
+        </figure>
       </div>
+
+      <div class="wrap">
+        <ul class="facts" aria-label="Kort fortalt">
+          <li><span class="facts__num">3-4 uger</span><span class="facts__txt">fra første møde til et kørende workflow</span></li>
+          <li><span class="facts__num">1 opgave</span><span class="facts__txt">valgt sammen med teamet og målt før og efter</span></li>
+          <li><span class="facts__num">2 seniorer</span><span class="facts__txt">I arbejder direkte med dem, der designer og bygger</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 01 DIAGNOSEN -->
+    <section class="sec" id="diagnosen" aria-labelledby="diag-title">
+      <div class="wrap">
+        <header class="sec__head reveal">
+          <p class="kicker"><span class="kicker__num">01</span>Diagnosen</p>
+          <h2 id="diag-title" class="h2">Licensen virker. Udrulningen gør ikke.</h2>
+          <p class="lead">
+            De fleste organisationer har taget det første skridt og købt adgang til stærke AI-modeller.
+            Men værktøjet rulles typisk ud ovenfra som et tomt chatfelt med en lang forbudsliste.
+            Så bliver det ved forsøgene - og driften ser ud, som den altid har gjort.
+          </p>
+        </header>
+
+        <div class="diag reveal" data-view="before">
+          <div class="seg" role="group" aria-label="Skift visning">
+            <button type="button" class="seg__btn" data-set="before" aria-pressed="true">Typisk udrulning</button>
+            <button type="button" class="seg__btn" data-set="after" aria-pressed="false">Med et personligt arbejdsrum</button>
+          </div>
+
+          <div class="diag__stage">
+            <!-- FØR -->
+            <div class="diag__pane diag__pane--before" aria-hidden="false">
+              <div class="mock mock--chat">
+                <div class="mock__bar"><span>AI-assistent</span><span class="mock__meta">Licens aktiv</span></div>
+                <div class="mock__chat">
+                  <p class="mock__hello">Hvad kan jeg hjælpe med i dag?</p>
+                  <div class="mock__input"><span>Skriv en besked</span><i class="caret" aria-hidden="true"></i></div>
+                </div>
+              </div>
+              <div class="mock mock--memo">
+                <div class="mock__bar"><span>Retningslinjer for brug af AI</span><span class="mock__meta">v4</span></div>
+                <ol class="memo">
+                  <li>Indtast ikke personoplysninger</li>
+                  <li>Indtast ikke fortrolige oplysninger</li>
+                  <li>Upload ikke interne dokumenter</li>
+                  <li>Brug ikke svar i sagsbehandling</li>
+                  <li>Del ikke kunde- eller borgerdata</li>
+                  <li>Kontakt it ved tvivl</li>
+                </ol>
+                <p class="memo__more">+ 11 punkter mere</p>
+              </div>
+              <ul class="points">
+                <li><b>Et tomt chatfelt.</b> Opgaven, fagligheden og kvalitetskravene skal forklares forfra - hver gang.</li>
+                <li><b>En lang forbudsliste.</b> Usikkerhed om data holder folk væk fra netop de opgaver, hvor gevinsten er størst.</li>
+                <li><b>Et oplæg på to timer.</b> Inspiration ændrer ikke vaner. Det gør øvelse på egne opgaver.</li>
+              </ul>
+            </div>
+
+            <!-- EFTER -->
+            <div class="diag__pane diag__pane--after" aria-hidden="true">
+              <div class="mock mock--room">
+                <div class="mock__bar"><span>Mit arbejdsrum · Ledelsesrapportering</span><span class="mock__meta">Zone 02</span></div>
+                <div class="room">
+                  <aside class="room__side">
+                    <p class="room__h">Skabeloner</p>
+                    <ul><li class="is-on">Månedsrapport</li><li>Statusnotat</li><li>Indstilling til direktionen</li></ul>
+                    <p class="room__h">Min skrivestil</p>
+                    <ul><li>Konklusion først</li><li>Korte afsnit</li><li>Ingen fagjargon</li></ul>
+                    <p class="room__h">Kvalitetskrav</p>
+                    <ul><li>Alle tal har en kilde</li><li>Højst to sider</li></ul>
+                    <p class="room__h">Kilder</p>
+                    <ul><li>Økonomi, 4. kvartal</li><li>Projektportefølje</li></ul>
+                  </aside>
+                  <div class="room__main">
+                    <div class="room__route">
+                      <span>Personoplysninger: <b>Nej</b></span>
+                      <span>Fast opgave: <b>Ja</b></span>
+                      <span class="room__zone">Cloud-model via jeres godkendte setup</span>
+                    </div>
+                    <p class="room__doc">Månedsrapport · december</p>
+                    <span class="sk sk--w90"></span><span class="sk sk--w70"></span><span class="sk sk--w80"></span>
+                    <span class="sk sk--w40"></span>
+                    <p class="room__status"><span class="dot" aria-hidden="true"></span>Udkast klar til gennemlæsning</p>
+                  </div>
+                </div>
+              </div>
+              <ul class="points points--after">
+                <li><b>Et arbejdsrum bygget op om opgaven.</b> Skabeloner, kilder, skrivestil og kvalitetskrav ligger klar fra start.</li>
+                <li><b>Én enkel regel for data.</b> Infrastrukturen viser, hvor en opgave hører hjemme. Ingen skal huske 17 forbud.</li>
+                <li><b>Træning på egne sager.</b> Hands-on træning og sidemandsoplæring, til arbejdsgangen sidder.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 MODELLEN -->
+    <section class="sec sec--cobalt" id="modellen" aria-labelledby="model-title">
+      <div class="wrap">
+        <header class="sec__head reveal">
+          <p class="kicker kicker--light"><span class="kicker__num">02</span>Modellen</p>
+          <h2 id="model-title" class="h2">Tre zoner. To spørgsmål. Ingen forbudsliste.</h2>
+          <p class="lead">
+            Vi bygger sikkerheden ind i infrastrukturen, så ledelsen trygt kan give medarbejderne frirum.
+            To spørgsmål afgør, hvor en opgave hører hjemme. Vælg en opgave - eller skift svarene selv.
+          </p>
+        </header>
+
+        <div class="router reveal">
+          <div class="router__ctrl">
+            <p class="router__label" id="task-label">Vælg en opgave</p>
+            <div class="chips" role="group" aria-labelledby="task-label">
+              <button type="button" class="chip" data-task="kampagne" data-s="0" data-r="0">Idéer til en ny kampagne</button>
+              <button type="button" class="chip" data-task="rapport" data-s="0" data-r="1">Månedlig ledelsesrapport</button>
+              <button type="button" class="chip" data-task="borger" data-s="1" data-r="1">Svar på borgerhenvendelser</button>
+              <button type="button" class="chip" data-task="kontrakt" data-s="1" data-r="0">Gennemgang af en fortrolig kontrakt</button>
+              <button type="button" class="chip" data-task="kursus" data-s="0" data-r="1">Første udkast til et kursusmodul</button>
+            </div>
+
+            <div class="q">
+              <p class="q__text" id="q1">1. Indeholder opgaven personoplysninger, fortrolige aftaler eller forretningskritisk viden?</p>
+              <div class="yn" role="group" aria-labelledby="q1">
+                <button type="button" class="yn__btn" data-q="s" data-v="0" aria-pressed="true">Nej</button>
+                <button type="button" class="yn__btn" data-q="s" data-v="1" aria-pressed="false">Ja</button>
+              </div>
+            </div>
+            <div class="q">
+              <p class="q__text" id="q2">2. Er det en fast opgave, der går igen i hverdagen?</p>
+              <div class="yn" role="group" aria-labelledby="q2">
+                <button type="button" class="yn__btn" data-q="r" data-v="0" aria-pressed="true">Nej</button>
+                <button type="button" class="yn__btn" data-q="r" data-v="1" aria-pressed="false">Ja</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="router__view">
+            <div class="diagram" id="diagram" role="img" aria-label="Flowdiagram over de tre zoner"></div>
+
+            <article class="zone-card" id="zone-card" aria-live="polite">
+              <div class="zone-card__head">
+                <span class="zone-card__num" data-f="num">01</span>
+                <div>
+                  <h3 class="zone-card__title" data-f="title">Personlig sandkasse</h3>
+                  <p class="zone-card__tag" data-f="tag">Cloud · åbent eller fiktivt materiale</p>
+                </div>
+              </div>
+              <p class="zone-card__text" data-f="text"></p>
+              <dl class="roles">
+                <div><dt><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" /></svg>Foran skærmen</dt><dd data-f="martin"></dd></div>
+                <div><dt><svg class="ico ico--sq" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" /></svg>Bag skærmen</dt><dd data-f="kristian"></dd></div>
+              </dl>
+              <a class="zone-card__cta" id="zone-mail" href="mailto:kontakt@rykovparkov.dk">Send os en lignende opgave <span aria-hidden="true">&#8594;</span></a>
+            </article>
+          </div>
+        </div>
+        <p class="router__note reveal">Reglen er et udgangspunkt. I forløbet tilpasser vi den til jeres datapolitik, jeres it-miljø og jeres egen klassifikation af data.</p>
+      </div>
+    </section>
+
+    <!-- 03 FORLØBET -->
+    <section class="sec" id="forloebet" aria-labelledby="flow-title">
+      <div class="wrap">
+        <header class="sec__head reveal">
+          <p class="kicker"><span class="kicker__num">03</span>Forløbet</p>
+          <h2 id="flow-title" class="h2">Fra første møde til kørende workflow på 3-4 uger</h2>
+          <p class="lead">
+            Vi begynder ikke med en strategi. Vi begynder med den opgave, der koster jeres folk mest tid -
+            og stopper først, når den kører og er målt.
+          </p>
+        </header>
+
+        <div class="plan reveal">
+          <div class="plan__row plan__row--head" aria-hidden="true">
+            <span class="plan__name">Fase</span>
+            <div class="plan__track">
+              <span>Uge 1</span><span>Uge 2</span><span>Uge 3</span><span>Uge 4</span>
+            </div>
+          </div>
+
+          <div class="plan__row">
+            <div class="plan__name">
+              <b>Afdækning</b>
+              <span class="who"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" /></svg>Martin leder</span>
+            </div>
+            <div class="plan__track">
+              <span class="bar bar--ci" style="--a:1;--b:3"></span>
+            </div>
+            <p class="plan__desc">Vi følger opgaven fra start til slut sammen med medarbejderne og vælger, hvor der skal sættes ind.</p>
+          </div>
+
+          <div class="plan__row">
+            <div class="plan__name">
+              <b>Sikkerhed og arkitektur</b>
+              <span class="who"><svg class="ico ico--sq" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" /></svg>Kristian leder</span>
+            </div>
+            <div class="plan__track">
+              <span class="bar bar--sq" style="--a:2;--b:5"></span>
+            </div>
+            <p class="plan__desc">Vi afklarer datasikkerhed med jeres it-afdeling og vælger, hvad der kører i skyen, og hvad der skal på en lokal model.</p>
+          </div>
+
+          <div class="plan__row">
+            <div class="plan__name">
+              <b>Bygning og afprøvning</b>
+              <span class="who"><svg class="ico ico--sq" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" /></svg>Kristian leder</span>
+            </div>
+            <div class="plan__track">
+              <span class="bar bar--sq" style="--a:4;--b:7"></span>
+            </div>
+            <p class="plan__desc">Workflowet bygges i jeres eget miljø og afprøves på rigtige sager - også de svære undtagelser.</p>
+          </div>
+
+          <div class="plan__row">
+            <div class="plan__name">
+              <b>Træning og forankring</b>
+              <span class="who"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" /></svg>Martin leder</span>
+            </div>
+            <div class="plan__track">
+              <span class="bar bar--ci" style="--a:6;--b:9"></span>
+            </div>
+            <p class="plan__desc">Hands-on træning og sidemandsoplæring på teamets egne opgaver, til arbejdsgangen sidder.</p>
+          </div>
+
+          <div class="plan__row plan__row--measure">
+            <div class="plan__name">
+              <b>Måling</b>
+              <span class="who">Fælles</span>
+            </div>
+            <div class="plan__track">
+              <span class="pin" style="--at:1"><i>Før</i></span>
+              <span class="pin pin--end" style="--at:9"><i>Efter</i></span>
+              <span class="pin__line" aria-hidden="true"></span>
+            </div>
+            <p class="plan__desc">Vi måler tidsforbrug og kvalitet før og efter, så I har tal at træffe næste beslutning på.</p>
+          </div>
+        </div>
+
+        <div class="deliver reveal">
+          <p class="deliver__h">Det står I med bagefter</p>
+          <ul>
+            <li>Et kørende workflow i jeres eget miljø</li>
+            <li>Personlige arbejdsrum til teamet</li>
+            <li>En kort, lokal AI-vejledning</li>
+            <li>Målinger før og efter</li>
+            <li>Et konkret bud på næste skridt</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 CASES -->
+    <section class="sec sec--tint" id="cases" aria-labelledby="cases-title">
+      <div class="wrap">
+        <header class="sec__head reveal">
+          <p class="kicker"><span class="kicker__num">04</span>Cases</p>
+          <h2 id="cases-title" class="h2">Fire steder, hvor samspillet frigør tid</h2>
+          <p class="lead">
+            Typiske forløb, hvor menneskecentreret design, pædagogisk forankring, personlig sandkasse og lokale modeller arbejder sammen.
+            Eksemplerne viser opgavetyper og er ikke navngivne kunder.
+          </p>
+        </header>
+
+        <div class="cases">
+          <article class="case reveal">
+            <header class="case__head">
+              <p class="case__sector">Kommunal forvaltning</p>
+              <ul class="zones" aria-label="Zoner: 02 og 03"><li>01</li><li class="on">02</li><li class="on">03</li></ul>
+            </header>
+            <h3 class="case__title">Borgerhenvendelser, der ligner hinanden</h3>
+            <p class="case__start">Sagsbehandlerne skriver de samme typer svar igen og igen. Henvendelserne rummer personoplysninger, så licensen står ubrugt.</p>
+            <dl class="case__roles">
+              <div><dt><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" /></svg>Foran skærmen</dt><dd>Vi kortlægger svartyperne sammen med sagsbehandlerne og bygger skabeloner i deres eget sprog og med deres egne kvalitetskrav.</dd></div>
+              <div><dt><svg class="ico ico--sq" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" /></svg>Bag skærmen</dt><dd>Svarene skrives af en lokal model på forvaltningens egen infrastruktur. Personoplysninger forlader aldrig huset.</dd></div>
+            </dl>
+            <p class="case__measure"><span>Vi måler på</span>Tid pr. svar og andelen af udkast, der kan sendes efter én gennemlæsning.</p>
+          </article>
+
+          <article class="case reveal">
+            <header class="case__head">
+              <p class="case__sector">Indkøb og jura</p>
+              <ul class="zones" aria-label="Zone: 03"><li>01</li><li>02</li><li class="on">03</li></ul>
+            </header>
+            <h3 class="case__title">Kontrakter, der skal tjekkes mod faste krav</h3>
+            <p class="case__start">Fortrolige leverandørkontrakter gennemgås manuelt mod den samme interne tjekliste. Det tager dage, og punkterne er de samme hver gang.</p>
+            <dl class="case__roles">
+              <div><dt><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" /></svg>Foran skærmen</dt><dd>Vi omsætter afdelingens tjekliste til en fast arbejdsgang, hvor juristen bevarer den endelige vurdering.</dd></div>
+              <div><dt><svg class="ico ico--sq" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" /></svg>Bag skærmen</dt><dd>En lokal model holder kontrakten op mod jeres egne standardvilkår i et lukket miljø med styret adgang.</dd></div>
+            </dl>
+            <p class="case__measure"><span>Vi måler på</span>Tid fra modtaget kontrakt til første vurdering.</p>
+          </article>
+
+          <article class="case reveal">
+            <header class="case__head">
+              <p class="case__sector">Life science</p>
+              <ul class="zones" aria-label="Zoner: 01 og 02"><li class="on">01</li><li class="on">02</li><li>03</li></ul>
+            </header>
+            <h3 class="case__title">Kvalitetsdokumentation, hvor hver formulering tæller</h3>
+            <p class="case__start">Kvalitetsafdelingen bruger mange timer på at opdatere procedurer i et fast format, hvor der ikke er plads til upræcise formuleringer.</p>
+            <dl class="case__roles">
+              <div><dt><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" /></svg>Foran skærmen</dt><dd>Medarbejderne afprøver først formuleringer på fiktive eksempler i sandkassen. Det, der holder, flytter vi ind i et fælles arbejdsrum med faste skabeloner.</dd></div>
+              <div><dt><svg class="ico ico--sq" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" /></svg>Bag skærmen</dt><dd>Arbejdsrummet får styret adgang til de gældende kildedokumenter, så hvert udkast bygger på den rigtige version.</dd></div>
+            </dl>
+            <p class="case__measure"><span>Vi måler på</span>Gennemløbstid pr. dokument og antal rettelser i review.</p>
+          </article>
+
+          <article class="case reveal">
+            <header class="case__head">
+              <p class="case__sector">Uddannelse og kompetenceudvikling</p>
+              <ul class="zones" aria-label="Zoner: 01 og 02"><li class="on">01</li><li class="on">02</li><li>03</li></ul>
+            </header>
+            <h3 class="case__title">Fagstof, der skal blive til læringsforløb</h3>
+            <p class="case__start">Fagfolkene har viden nok, men produktionen af nye forløb trækker ud, fordi hvert team starter forfra.</p>
+            <dl class="case__roles">
+              <div><dt><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" /></svg>Foran skærmen</dt><dd>Vi designer en fælles arbejdsgang for fagfolk og producenter. Fagfolkene leverer fagligheden - arbejdsrummet bærer processen.</dd></div>
+              <div><dt><svg class="ico ico--sq" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" /></svg>Bag skærmen</dt><dd>Skabeloner for læringsmål, opgaver og manuskripter samles i et arbejdsrum, som hele teamet kan bygge videre på.</dd></div>
+            </dl>
+            <p class="case__measure"><span>Vi måler på</span>Produktionstid pr. forløb.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 PARTNERNE -->
+    <section class="sec" id="partnerne" aria-labelledby="people-title">
+      <div class="wrap">
+        <header class="sec__head reveal">
+          <p class="kicker"><span class="kicker__num">05</span>Partnerne</p>
+          <h2 id="people-title" class="h2">Foran skærmen og bag den</h2>
+        </header>
+
+        <div class="split reveal">
+          <div class="split__col">
+            <p class="split__h">Workshoppen alene</p>
+            <p>Giver inspiration, men intet ændrer sig i systemerne. To uger senere arbejder folk som før.</p>
+          </div>
+          <div class="split__col">
+            <p class="split__h">It-projektet alene</p>
+            <p>Leverer værktøjet, men ingen får medarbejderne med. Løsningen bliver ikke brugt.</p>
+          </div>
+          <div class="split__col split__col--us">
+            <p class="split__h">Rykov &amp; Parkov</p>
+            <p>Begge dele i samme forløb. I arbejder direkte med de to seniorer, der designer og bygger løsningen.</p>
+          </div>
+        </div>
+
+        <div class="people">
+          <article class="person reveal">
+            <div class="person__img">
+              <img src="../assets/martin-rykov-ibsen.webp" alt="Portræt af Martin Rykov Ibsen" width="720" height="840" loading="lazy" decoding="async" />
+              <span class="person__badge"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" /></svg>Foran skærmen</span>
+            </div>
+            <div class="person__body">
+              <h3 class="person__name">Martin Rykov Ibsen</h3>
+              <p class="person__role">Forandrings- og projektleder · cand.mag. og multimediedesigner</p>
+              <p class="person__line">15+ år med menneskecentreret design på et fast pædagogisk grundlag, AI-workflows og organisatorisk forankring.</p>
+              <button type="button" class="btn btn--line btn--sm" data-cv="cv-martin">Se CV og resultater</button>
+            </div>
+          </article>
+
+          <article class="person person--sq reveal">
+            <div class="person__img">
+              <img src="../assets/kristian-videmark-parkov.webp" alt="Portræt af Kristian Videmark Parkov" width="720" height="840" loading="lazy" decoding="async" />
+              <span class="person__badge"><svg class="ico ico--sq" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" /></svg>Bag skærmen</span>
+            </div>
+            <div class="person__body">
+              <h3 class="person__name">Kristian Videmark Parkov</h3>
+              <p class="person__role">Principal Software Architect, Bitkompagniet ApS · cand.it.</p>
+              <p class="person__line">20+ år med forretningskritiske systemer, datasikkerhed, lokale modeller og teknisk governance.</p>
+              <button type="button" class="btn btn--line btn--sm" data-cv="cv-kristian">Se CV og resultater</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 KONTAKT -->
+    <section class="sec sec--ink" id="kontakt" aria-labelledby="contact-title">
+      <div class="wrap contact reveal">
+        <div>
+          <p class="kicker kicker--light"><span class="kicker__num">06</span>Første skridt</p>
+          <h2 id="contact-title" class="h2">Start med den opgave, der fylder mest.</h2>
+        </div>
+        <div class="contact__body">
+          <p class="lead">
+            Skriv et par linjer om opgaven. Så tager vi 20 minutter sammen og vurderer, om den egner sig til et forløb,
+            og hvilken zone den hører hjemme i. De fortrolige detaljer kan vente til senere.
+          </p>
+          <a class="btn btn--signal" href="mailto:kontakt@rykovparkov.dk?subject=En%20opgave%20vi%20gerne%20vil%20tale%20om">kontakt@rykovparkov.dk <span aria-hidden="true">&#8594;</span></a>
+          <p class="contact__small">Rykov &amp; Parkov · København</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__row">
+      <a class="brand brand--foot" href="#top">
+        <svg class="brand__mark" aria-hidden="true"><use href="#mark" /></svg>
+        <span class="brand__name">Rykov &amp; Parkov</span>
+      </a>
+      <nav class="arena" aria-label="Designbud">
+        <span>Designbud</span>
+        <a href="../antigravity/">01 Antigravity</a>
+        <a href="../astra-6.3/">02 Astra 6.3</a>
+        <a href="../claude-opus-5.5/" aria-current="page">03 Claude Opus 5.5</a>
+      </nav>
     </div>
   </footer>
+
+  <!-- CV-PANELER -->
+  <dialog class="cv" id="cv-martin" aria-labelledby="cv-martin-name">
+    <div class="cv__inner">
+      <button type="button" class="cv__close" data-close aria-label="Luk">&#215;</button>
+      <div class="cv__top">
+        <img src="../assets/martin-rykov-ibsen.webp" alt="" width="720" height="840" loading="lazy" />
+        <div>
+          <p class="kicker"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" /></svg>CV · Foran skærmen</p>
+          <h2 id="cv-martin-name" class="cv__name">Martin Rykov Ibsen</h2>
+          <p class="cv__intro">Cand.mag. i historie og engelsk og uddannet multimediedesigner. Mere end 15 år med læring, digital omstilling og menneskecentreret design - fra undervisning og teamledelse til AI-vejledning og produktion af digitale læringsforløb.</p>
+        </div>
+      </div>
+      <ul class="cv__results">
+        <li><b class="cv__big">24 → 6 mdr.</b><span><b>Kortere produktionstid.</b> Var med til at omlægge produktionen af komplekse digitale læringsforløb til en fælles arbejdsgang for fagfolk og producenter. Produktionstiden faldt fra cirka to år til seks måneder - med højere kvalitet.</span></li>
+        <li><b class="cv__big">170 ansatte</b><span><b>I skyen uden frafald.</b> Projektleder for overgangen til Google Workspace for cirka 170 medarbejdere. Alle kom med.</span></li>
+        <li><b class="cv__big">AI i praksis</b><span><b>Fra kursus til arbejdsgang.</b> Projektleder for et tværgående kursus i generativ AI. Udvikler vejledninger i ansvarlig brug af AI og træner fagfolk i at bruge teknologien på egne opgaver.</span></li>
+        <li><b class="cv__big">12 år</b><span><b>Travle fagfolk med om bord.</b> Underviser, teamleder og projektleder i voksenuddannelse. Ved, hvordan man får både de ivrige og de skeptiske med.</span></li>
+      </ul>
+      <p class="cv__h">Kompetencer</p>
+      <ul class="tags"><li>Behovsafdækning</li><li>Workshopfacilitering</li><li>Learning design</li><li>Forandringsledelse</li><li>AI-vejledning</li><li>UX og multimediedesign</li></ul>
+    </div>
+  </dialog>
+
+  <dialog class="cv cv--sq" id="cv-kristian" aria-labelledby="cv-kristian-name">
+    <div class="cv__inner">
+      <button type="button" class="cv__close" data-close aria-label="Luk">&#215;</button>
+      <div class="cv__top">
+        <img src="../assets/kristian-videmark-parkov.webp" alt="" width="720" height="840" loading="lazy" />
+        <div>
+          <p class="kicker"><svg class="ico ico--sq" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" /></svg>CV · Bag skærmen</p>
+          <h2 id="cv-kristian-name" class="cv__name">Kristian Videmark Parkov</h2>
+          <p class="cv__intro">Cand.it. og Principal Software Architect i Bitkompagniet ApS. Mere end 20 års erfaring med at designe og bygge forretningskritiske systemer.</p>
+        </div>
+      </div>
+      <ul class="cv__results">
+        <li><b class="cv__big">20+ år</b><span><b>Systemer i drift.</b> Arkitektur og udvikling af forretningskritiske systemer til bl.a. lægemiddelindustri, industri, forskning og administration.</span></li>
+        <li><b class="cv__big">On-prem</b><span><b>Lokale modeller.</b> Designer løsninger, hvor fortrolige data behandles på kundens egen infrastruktur og aldrig forlader huset.</span></li>
+        <li><b class="cv__big">Sikkerhed</b><span><b>Afklaret før drift.</b> Sørger for, at adgang, datastrømme og ansvar er på plads, før en løsning sættes i drift.</span></li>
+        <li><b class="cv__big">Governance</b><span><b>Fra krav til konkrete valg.</b> Omsætter krav til datasikkerhed og ansvar til beslutninger om integrationer, brugerrettigheder og vedligeholdelse.</span></li>
+      </ul>
+      <p class="cv__h">Kompetencer</p>
+      <ul class="tags"><li>Systemarkitektur</li><li>Integrationer</li><li>Lokale modeller</li><li>Datasikkerhed</li><li>Teknisk governance</li><li>Drift og vedligeholdelse</li></ul>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
 </body>
 </html>

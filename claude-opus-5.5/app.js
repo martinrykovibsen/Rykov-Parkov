@@ -1,4 +1,4 @@
-/* Rykov & Parkov - bud 03 (Claude Opus 5.5) */
+/* Rykov & Parkov - bud 03 (Claude Opus 5.5), version 2 */
 (function () {
   "use strict";
 
@@ -7,7 +7,114 @@
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
 
-  /* ---------- Topbar og aktiv menu ---------- */
+  /* ================= Brancher ================= */
+  var BRANCHES = [
+    {
+      id: "haandvaerk", name: "Håndværk og byggeri", size: "Lille virksomhed",
+      role: "Tømrermester med otte ansatte",
+      workshop: "Viser, hvordan et tilbud bliver til: opmåling, billeder fra pladsen, materialeliste, pris og en mail til kunden - ofte sent om aftenen.",
+      room: ["Skabeloner til tilbud og materialelister", "Firmaets prislister og tidligere tilbud som kilder", "Hans egen tone over for kunderne"],
+      secret: "Kundernes økonomi og private oplysninger bliver i firmaets lukkede del.",
+      frees: "Fri aftener og mere tid på pladsen med lærlingene.",
+      layer: ["Egen tone over for kunder", "Skabelon til tilbud", "Prislister og gamle tilbud"],
+      secretShort: "Kundernes økonomi"
+    },
+    {
+      id: "bibliotek", name: "Biblioteker og kultur", size: "Offentlig institution",
+      role: "Bibliotekar på et folkebibliotek",
+      workshop: "Viser ugen: formidlingstekster, arrangementer, opslag på sociale medier, spørgsmål fra lånere og samarbejde med skolerne.",
+      room: ["Skabeloner til arrangementer og opslag", "Bibliotekets formidlingsprofil og målgrupper", "En sandkasse til nye formidlingsidéer"],
+      secret: "Oplysninger om lånere og deres lån bliver i bibliotekets egne systemer.",
+      frees: "Lånerne og de arrangementer, der kræver et menneske.",
+      layer: ["Egen formidlingsstemme", "Skabelon til arrangementer", "Målgrupper og profil"],
+      secretShort: "Lånerdata"
+    },
+    {
+      id: "kommune", name: "Kommunal forvaltning", size: "Offentlig institution",
+      role: "Sagsbehandler i en kommune",
+      workshop: "Viser, hvordan en sag løber: henvendelse, oplysning, partshøring og afgørelse - og hvor tiden går med at skrive det samme igen.",
+      room: ["Skabeloner til breve i klart sprog", "Lovgrundlag og kommunens vejledninger som kilder", "En fælles skrivestil, som teamet har godkendt"],
+      secret: "Personoplysninger og sagsdetaljer behandles kun af en lokal model på kommunens egen infrastruktur.",
+      frees: "Borgeren i telefonen og de sager, der kræver et fagligt skøn.",
+      layer: ["Klart sprog i breve", "Skabelon til afgørelser", "Lovgrundlag og vejledninger"],
+      secretShort: "Borgersager"
+    },
+    {
+      id: "skole", name: "Skoler og uddannelse", size: "Offentlig institution",
+      role: "Lærer i udskolingen",
+      workshop: "Viser planlægningen: forløb, opgaver på flere niveauer, feedback til eleverne og beskeder til forældrene.",
+      room: ["Skabeloner til forløb og differentierede opgaver", "Fælles Mål og skolens egne materialer som kilder", "Teamets fælles bibliotek af gode forløb"],
+      secret: "Elevdata, karakterer og elevplaner forlader aldrig skolens systemer.",
+      frees: "Eleverne og sparring med kollegerne.",
+      layer: ["Egen undervisningsstil", "Skabelon til forløb", "Fælles Mål og materialer"],
+      secretShort: "Elevdata"
+    },
+    {
+      id: "sundhed", name: "Sundhed og omsorg", size: "Region eller kommune",
+      role: "Afdelingssygeplejerske på et hospital",
+      workshop: "Viser det, der ligger uden om patienterne: introduktion af nye kolleger, instrukser, undervisning og opfølgning på hændelser.",
+      room: ["Skabeloner til instrukser og introforløb", "Afdelingens retningslinjer som kilde", "En sandkasse til nye undervisningsidéer"],
+      secret: "Interne hændelsesanalyser behandles kun af en lokal model. Patientoplysninger bliver i journalen og er ikke en del af arbejdsrummet.",
+      frees: "Patienterne på gangen og oplæring af nye kolleger.",
+      layer: ["Egen undervisningsstil", "Skabelon til instrukser", "Afdelingens retningslinjer"],
+      secretShort: "Interne hændelser"
+    },
+    {
+      id: "industri", name: "Industri og produktion", size: "Stor virksomhed",
+      role: "Kvalitetsingeniør i en produktionsvirksomhed",
+      workshop: "Viser, hvordan afvigelser, procedurer og audits bliver håndteret - og hvor mange systemer det kræver at komme i mål.",
+      room: ["Skabeloner til afvigelsesrapporter og procedurer", "Gældende standarder og interne procedurer som kilder", "En personlig tjekliste til review"],
+      secret: "Tegninger, opskrifter og anden kerneviden behandles kun på en lokal model i virksomhedens eget miljø.",
+      frees: "Forbedringer i produktionen frem for dokumentation ved skrivebordet.",
+      layer: ["Egen tjekliste til review", "Skabelon til afvigelser", "Standarder og procedurer"],
+      secretShort: "Tegninger og kerneviden"
+    },
+    {
+      id: "jura", name: "Rådgivning og jura", size: "Mellemstor virksomhed",
+      role: "Advokatfuldmægtig i et advokatfirma",
+      workshop: "Viser sagens gang: klientmøde, research, udkast, kvalitetssikring og tidsregistrering.",
+      room: ["Firmaets standardklausuler og skabeloner", "Egne notater og domsreferater som kilder", "En fast struktur til notater og memoer"],
+      secret: "Klientdata og fortrolige dokumenter behandles kun på en lokal model.",
+      frees: "Selve rådgivningen og klienten.",
+      layer: ["Fast struktur til notater", "Standardklausuler", "Domsreferater og notater"],
+      secretShort: "Klientsager"
+    },
+    {
+      id: "handel", name: "Handel og service", size: "Stor virksomhed",
+      role: "Butikschef i en kæde",
+      workshop: "Viser ugen: vagtplan, kampagner, varebestilling, kundehenvendelser og oplæring af nye medarbejdere.",
+      room: ["Skabeloner til vagtplaner og kampagner", "Kædens koncepter og manualer som kilder", "Et introforløb til nye medarbejdere"],
+      secret: "Medarbejder- og kundeoplysninger bliver i kædens egne systemer.",
+      frees: "Butikken, kunderne og kollegerne.",
+      layer: ["Egen tone over for teamet", "Skabelon til kampagner", "Kædens koncepter"],
+      secretShort: "Medarbejderdata"
+    },
+    {
+      id: "logistik", name: "Transport og logistik", size: "Mellemstor virksomhed",
+      role: "Disponent i et vognmandsfirma",
+      workshop: "Viser, hvordan ruter bliver planlagt, ændringer håndteret og chauffører og kunder informeret.",
+      room: ["Skabeloner til beskeder ved forsinkelser", "Kundeaftaler og leveringsvilkår som kilder", "En tjekliste til ændringer i sidste øjeblik"],
+      secret: "Kundekontrakter og chaufførernes persondata bliver i firmaets eget miljø.",
+      frees: "De problemer, der kræver en erfaren disponent.",
+      layer: ["Klare beskeder", "Skabelon til forsinkelser", "Kundeaftaler"],
+      secretShort: "Kundekontrakter"
+    },
+    {
+      id: "organisation", name: "Organisationer og foreninger", size: "Organisation",
+      role: "Konsulent i en interesseorganisation",
+      workshop: "Viser medlemsrådgivning, høringssvar, nyhedsbreve og forberedelse af møder.",
+      room: ["Skabeloner til høringssvar og svar til medlemmer", "Organisationens politik og tidligere svar som kilder", "En fælles tone på tværs af teamet"],
+      secret: "Medlemmernes sager og oplysninger behandles kun lokalt.",
+      frees: "Medlemmerne og det politiske arbejde.",
+      layer: ["Organisationens tone", "Skabelon til høringssvar", "Politik og tidligere svar"],
+      secretShort: "Medlemssager"
+    }
+  ];
+  var byId = {};
+  BRANCHES.forEach(function (b) { byId[b.id] = b; });
+  var current = BRANCHES[0];
+
+  /* ================= Topbar, menu, reveal ================= */
   var topbar = $(".topbar");
   function onScroll() { topbar.classList.toggle("is-scrolled", window.scrollY > 8); }
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -24,7 +131,6 @@
     $$("main section[id]").forEach(function (s) { navIO.observe(s); });
   }
 
-  /* ---------- Hero og reveal ---------- */
   var hero = $(".hero");
   requestAnimationFrame(function () { requestAnimationFrame(function () { hero.classList.add("is-in"); }); });
 
@@ -40,307 +146,428 @@
     reveals.forEach(function (el) { el.classList.add("is-in"); });
   }
 
-  /* ---------- 01 Diagnosen: før og efter ---------- */
-  var diag = $(".diag");
-  if (diag) {
-    var segBtns = $$(".seg__btn", diag);
-    var panes = { before: $(".diag__pane--before", diag), after: $(".diag__pane--after", diag) };
-    var setView = function (v) {
-      diag.setAttribute("data-view", v);
-      segBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-set") === v)); });
-      Object.keys(panes).forEach(function (k) {
-        var hidden = k !== v;
-        panes[k].setAttribute("aria-hidden", String(hidden));
-        if (hidden) panes[k].setAttribute("inert", ""); else panes[k].removeAttribute("inert");
-      });
-    };
-    segBtns.forEach(function (b) { b.addEventListener("click", function () { setView(b.getAttribute("data-set")); }); });
-    setView("before");
+  /* ================= 01 Forløbet ================= */
+  var steps = $$(".proc__step");
+  var panels = $$(".pp");
+  function showStep(n) {
+    steps.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-step") === String(n))); });
+    panels.forEach(function (p) { p.classList.toggle("is-on", p.getAttribute("data-panel") === String(n)); });
+  }
+  steps.forEach(function (b) { b.addEventListener("click", function () { showStep(b.getAttribute("data-step")); }); });
+  showStep(1);
+
+  /* ================= 02 Brancher ================= */
+  var strip = $("#strip-chips");
+  var catList = $("#cat-list");
+  var catCard = $("#cat-card");
+  var hsSelect = $("#hs-branch");
+
+  BRANCHES.forEach(function (b) {
+    var chip = document.createElement("button");
+    chip.type = "button"; chip.className = "chip2"; chip.textContent = b.name;
+    chip.setAttribute("data-b", b.id);
+    chip.addEventListener("click", function () {
+      setBranch(b.id, true);
+      var t = document.getElementById("brancher");
+      if (t) t.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    });
+    strip.appendChild(chip);
+
+    var tab = document.createElement("button");
+    tab.type = "button"; tab.className = "cat__tab"; tab.setAttribute("role", "tab");
+    tab.setAttribute("data-b", b.id); tab.setAttribute("aria-selected", "false"); tab.setAttribute("aria-controls", "cat-card");
+    tab.innerHTML = "<span></span><small></small>";
+    tab.firstChild.textContent = b.name; tab.lastChild.textContent = b.size;
+    tab.addEventListener("click", function () { setBranch(b.id, true); });
+    catList.appendChild(tab);
+
+    var opt = document.createElement("option");
+    opt.value = b.id; opt.textContent = b.role;
+    hsSelect.appendChild(opt);
+  });
+
+  catList.addEventListener("keydown", function (e) {
+    if (["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight"].indexOf(e.key) < 0) return;
+    e.preventDefault();
+    var i = BRANCHES.indexOf(current);
+    var d = (e.key === "ArrowDown" || e.key === "ArrowRight") ? 1 : -1;
+    var next = BRANCHES[(i + d + BRANCHES.length) % BRANCHES.length];
+    setBranch(next.id, true);
+    var t = $(".cat__tab[data-b='" + next.id + "']"); if (t) t.focus();
+  });
+
+  function fillCard(b) {
+    $$("[data-c]", catCard).forEach(function (n) {
+      var k = n.getAttribute("data-c");
+      if (k === "room") {
+        n.innerHTML = "";
+        b.room.forEach(function (r) { var li = document.createElement("li"); li.textContent = r; n.appendChild(li); });
+      } else {
+        n.textContent = b[k];
+      }
+    });
   }
 
-  /* ---------- 02 Modellen: diagram og zoner ---------- */
-  var ZONES = {
-    1: {
-      num: "01",
-      title: "Personlig sandkasse",
-      tag: "Cloud · åbent eller fiktivt materiale",
-      text: "Et trygt frirum med adgang til de stærkeste cloud-modeller. Her afprøver medarbejderen idéer på egen hånd og opbygger den praktiske kunnen, som resten bygger på. Det, der virker, flytter vi ind i arbejdsrummet.",
-      martin: "Giver frie rammer og øvelser, der tager udgangspunkt i medarbejderens egne opgaver.",
-      kristian: "Afgrænser sandkassen, så følsomme data holdes ude."
-    },
-    2: {
-      num: "02",
-      title: "Personligt AI-arbejdsrum",
-      tag: "Cloud · via jeres godkendte setup",
-      text: "Faste faglige skabeloner, egen skrivestil, kvalitetskrav og relevante arbejdsfiler samlet om den enkelte medarbejder. Her bliver en god idé til en arbejdsgang i den daglige drift.",
-      martin: "Designer arbejdsrummet sammen med medarbejderen ud fra de faktiske opgaver.",
-      kristian: "Kobler arbejdsrummet på de rette kilder med styret adgang."
-    },
-    3: {
-      num: "03",
-      title: "Lokal model (on-prem)",
-      tag: "Jeres egen infrastruktur · data forlader ikke huset",
-      text: "Personoplysninger, borger- og kundesager, fortrolige kontrakter og kerneviden behandles af en lokal model i jeres eget lukkede miljø. Medarbejderen arbejder på samme måde - data bliver i huset.",
-      martin: "Træner teamet i at bruge og kvalitetssikre løsningen hands-on.",
-      kristian: "Bygger og sikrer den lokale model med adgangsstyring og sporbarhed."
-    }
-  };
+  function setBranch(id, animate) {
+    current = byId[id] || BRANCHES[0];
+    $$(".cat__tab").forEach(function (t) {
+      var on = t.getAttribute("data-b") === current.id;
+      t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1;
+    });
+    if (animate && !reduce) {
+      catCard.classList.add("is-swap");
+      setTimeout(function () { fillCard(current); catCard.classList.remove("is-swap"); }, 160);
+    } else { fillCard(current); }
+    hsSelect.value = current.id;
+    applyBranchToHarness();
+    buildGateItems();
+    var mail = $("#contact-mail");
+    if (mail) mail.setAttribute("href", "mailto:kontakt@rykovparkov.dk?subject=" + encodeURIComponent("Pilotgruppe hos os (" + current.name + ")"));
+  }
 
-  var LAYOUTS = {
+  /* ================= 03 Arbejdsrummet ================= */
+  var STEPS = [
+    { t: "Fundamentet", d: "Alt samles ét sted i jeres eget miljø med en fast indgangsfil: Læs mig først. Den fortæller ethvert AI-værktøj, hvem du er, hvordan du arbejder, og hvor tingene ligger. Alle ændringer bliver logget, så intet forsvinder." },
+    { t: "Din måde at arbejde på", d: "Fra workshoppen kommer det, der gør arbejdsrummet personligt: din måde at skrive på, skabeloner til dine faste opgaver og de kilder, dit fag bygger på." },
+    { t: "Modellerne kobles på", d: "Flere AI-modeller kan læse fra det samme fundament. Skifter du værktøj, starter du ikke forfra, for konteksten følger med. Det fortrolige går kun til en lokal model." },
+    { t: "På alle dine enheder", d: "Arbejdsrummet følger dig fra computeren til telefonen og tabletten. Det er det samme fundament, uanset hvor du arbejder fra." },
+    { t: "Grænserne", d: "Den svære del: Hvad må følge med mellem privat og arbejde, og hvad må aldrig forlade huset? Fundamentet deles i rum med klare grænser. Prøv dem herunder." }
+  ];
+
+  var HL = {
     wide: {
-      vb: [760, 440],
-      person: { cx: 64, cy: 210, r: 30, lines: [[64, 266, "middle", "Medarbejder"], [64, 282, "middle", "+ opgave"]] },
-      gates: [
-        { id: "g1", x: 158, y: 183, w: 156, h: 54, label: "Følsomme data?" },
-        { id: "g2", x: 345, y: 93, w: 150, h: 54, label: "Fast opgave?" }
+      vb: [960, 560],
+      person: { cx: 480, cy: 78, r: 40 },
+      spine: "M480,118 V250",
+      pills: [
+        { x: 160, y: 166, w: 200, h: 36, line: "M470,116 C420,142 280,140 260,166", down: "M260,202 V250" },
+        { x: 380, y: 166, w: 200, h: 36, line: null, down: null },
+        { x: 600, y: 166, w: 200, h: 36, line: "M490,116 C540,142 680,140 700,166", down: "M700,202 V250" }
       ],
-      regions: [
-        { cls: "dg-region dg-region--cloud", x: 544, y: 12, w: 212, h: 236, label: "Cloud", lx: 560, ly: 33 },
-        { cls: "dg-region dg-region--infra", x: 544, y: 268, w: 212, h: 164, label: "Jeres egen infrastruktur", lx: 560, ly: 297, inner: true }
+      found: { x: 200, y: 250, w: 740, h: 170, tx: 218, ty: 274 },
+      files: [
+        { x: 394, y: 310, w: 112, h: 62, t: "Læs mig først", m: "Start her" },
+        { x: 518, y: 310, w: 112, h: 62, t: "Projekter", m: "Mapper" },
+        { x: 642, y: 310, w: 104, h: 62, t: "Ændringslog", m: "Historik" }
       ],
-      zones: [
-        { z: 1, x: 560, y: 44, w: 180, h: 84, t: ["Personlig", "sandkasse"] },
-        { z: 2, x: 560, y: 148, w: 180, h: 84, t: ["Personligt", "AI-arbejdsrum"] },
-        { z: 3, x: 560, y: 316, w: 180, h: 84, t: ["Lokal model", "(on-prem)"] }
+      models: [
+        { x: 210, y: 470, w: 160, h: 56, t: "Cloud-model", m: "Stærk og åben", line: "M290,470 V420" },
+        { x: 490, y: 470, w: 160, h: 56, t: "Cloud-model", m: "Godkendt af jer", line: "M570,470 V420" },
+        { x: 770, y: 470, w: 160, h: 56, t: "Lokal model", m: "Kører hos jer", line: "M850,470 V420" }
       ],
-      paths: {
-        p0: "M94,210 H158",
-        g1n: "M314,210 C342,210 322,120 345,120",
-        g1y: "M236,237 V338 Q236,358 256,358 H560",
-        g2n: "M495,120 C528,120 524,86 560,86",
-        g2y: "M495,120 C528,120 524,190 560,190"
-      },
-      yn: {
-        g1n: [341, 170, "start", "Nej"],
-        g1y: [246, 300, "start", "Ja"],
-        g2n: [512, 90, "middle", "Nej"],
-        g2y: [512, 170, "middle", "Ja"]
-      },
-      zfont: 15.5
+      devices: [
+        { x: 20, y: 22, w: 140, h: 32, t: "Computer", line: "M160,38 C300,38 340,62 442,68" },
+        { x: 20, y: 64, w: 140, h: 32, t: "Telefon", line: "M160,80 C300,80 340,80 440,80" },
+        { x: 20, y: 106, w: 140, h: 32, t: "Tablet", line: "M160,122 C300,122 350,100 446,94" }
+      ],
+      walls: [{ x1: 380, y1: 286, x2: 380, y2: 420 }, { x1: 760, y1: 286, x2: 760, y2: 420 }, { x1: 185, y1: 250, x2: 185, y2: 420 }],
+      locks: [[380, 344], [760, 344], [185, 300]],
+      comps: [["Sandkasse", 218, 302], ["Arbejdsrum", 398, 302], ["Fortroligt", 778, 302]],
+      sandbox: { x: 216, y: 316, w: 148, h: 62, t: ["Frie forsøg"], m: "Ingen følsomme data" },
+      secret: { x: 776, y: 316, w: 148, h: 62, max: 17, sub: "Bliver i huset" },
+      priv: { x: 20, y: 250, w: 150, h: 170, lx: 32, ly: 274, items: [[32, 318, "Egne noter"], [32, 342, "Familiens kalender"]] },
+      gateText: [20, 446, "Kun din skrivestil følger med"],
+      devPriv: "M90,138 V250",
+      fileFont: 12.5
     },
     tall: {
-      vb: [340, 484],
-      person: { cx: 170, cy: 38, r: 22, lines: [[202, 34, "start", "Medarbejder"], [202, 49, "start", "+ opgave"]] },
-      gates: [
-        { id: "g1", x: 75, y: 105, w: 190, h: 50, label: "Følsomme data?" },
-        { id: "g2", x: 32, y: 211, w: 170, h: 50, label: "Fast opgave?" }
+      vb: [360, 850],
+      person: { cx: 180, cy: 106, r: 32 },
+      spine: "M180,138 V330",
+      pills: [
+        { x: 50, y: 168, w: 260, h: 32 },
+        { x: 50, y: 210, w: 260, h: 32 },
+        { x: 50, y: 252, w: 260, h: 32 }
       ],
-      regions: [
-        { cls: "dg-region dg-region--cloud", x: 8, y: 300, w: 218, h: 176, label: "Cloud", lx: 18, ly: 464 },
-        { cls: "dg-region dg-region--infra", x: 230, y: 300, w: 104, h: 176, label: "On-prem", lx: 244, ly: 458, inner: true }
+      found: { x: 16, y: 330, w: 328, h: 280, tx: 28, ty: 352 },
+      files: [
+        { x: 120, y: 392, w: 120, h: 44, t: "Læs mig først", m: "Start her" },
+        { x: 120, y: 444, w: 120, h: 44, t: "Projekter", m: "Mapper" },
+        { x: 120, y: 496, w: 120, h: 44, t: "Ændringslog", m: "Historik" }
       ],
-      zones: [
-        { z: 1, x: 16, y: 332, w: 96, h: 80, t: ["Sandkasse"] },
-        { z: 2, x: 122, y: 332, w: 96, h: 80, t: ["Arbejdsrum"] },
-        { z: 3, x: 238, y: 332, w: 88, h: 80, t: ["Lokal model"] }
+      models: [
+        { x: 16, y: 640, w: 96, h: 48, t: "Cloud", m: "Åben", line: "M64,640 V610" },
+        { x: 120, y: 640, w: 120, h: 48, t: "Cloud-model", m: "Godkendt", line: "M180,640 V610" },
+        { x: 248, y: 640, w: 96, h: 48, t: "Lokal", m: "Hos jer", line: "M296,640 V610" }
       ],
-      paths: {
-        p0: "M170,60 V105",
-        g1n: "M150,155 C150,186 117,180 117,211",
-        g1y: "M265,130 H270 Q282,130 282,142 V332",
-        g2n: "M90,261 C90,300 64,296 64,332",
-        g2y: "M144,261 C144,300 170,296 170,332"
-      },
-      yn: {
-        g1n: [124, 188, "end", "Nej"],
-        g1y: [290, 220, "start", "Ja"],
-        g2n: [70, 296, "end", "Nej"],
-        g2y: [164, 296, "start", "Ja"]
-      },
-      zfont: 13.5
+      devices: [
+        { x: 16, y: 14, w: 100, h: 34, t: "Computer", line: "M66,48 C66,70 150,80 157,84" },
+        { x: 130, y: 14, w: 100, h: 34, t: "Telefon", line: "M180,48 V74" },
+        { x: 244, y: 14, w: 100, h: 34, t: "Tablet", line: "M294,48 C294,70 210,80 203,84" }
+      ],
+      walls: [{ x1: 112, y1: 364, x2: 112, y2: 610 }, { x1: 248, y1: 364, x2: 248, y2: 610 }, { x1: 16, y1: 716, x2: 344, y2: 716 }],
+      locks: [[112, 580], [248, 580], [180, 716]],
+      comps: [["Sandkasse", 22, 380], ["Arbejdsrum", 120, 380], ["Fortroligt", 256, 380]],
+      sandbox: { x: 20, y: 392, w: 86, h: 60, t: ["Frie", "forsøg"], m: null },
+      secret: { x: 254, y: 392, w: 86, h: 74, max: 10, sub: "Lokalt" },
+      priv: { x: 16, y: 736, w: 328, h: 100, lx: 28, ly: 758, items: [[28, 786, "Egne noter · Familiens kalender"]] },
+      gateText: [28, 818, "Kun din skrivestil følger med"],
+      devPriv: null,
+      fileFont: 12
     }
   };
 
-  var diagramEl = $("#diagram");
-  var card = $("#zone-card");
-  var mail = $("#zone-mail");
-  var chips = $$(".chip");
-  var ynBtns = $$(".yn__btn");
-  var state = { s: 0, r: 1, task: "rapport" };
-  var currentLayout = null;
-  var refs = {};
-  var animId = null;
+  var stage = $("#hs-stage");
+  var hs = $("#hs");
+  var hsRefs = {};
+  var hsLayout = null;
+  var hsStep = 1;
+  var playing = false, playTimer = null;
 
   function el(name, attrs, parent) {
     var n = document.createElementNS(NS, name);
-    Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    Object.keys(attrs || {}).forEach(function (k) { if (attrs[k] !== null && attrs[k] !== undefined) n.setAttribute(k, attrs[k]); });
     if (parent) parent.appendChild(n);
     return n;
   }
-  function txt(parent, x, y, anchor, cls, content) {
-    var t = el("text", { x: x, y: y, "text-anchor": anchor, "class": cls }, parent);
+  function txt(parent, x, y, cls, content, extra) {
+    var a = { x: x, y: y, "class": cls };
+    if (extra) Object.keys(extra).forEach(function (k) { a[k] = extra[k]; });
+    var t = el("text", a, parent);
     t.textContent = content;
     return t;
   }
-
-  function build(layoutName) {
-    var L = LAYOUTS[layoutName];
-    currentLayout = layoutName;
-    refs = { paths: {}, yn: {}, gates: {}, zones: {} };
-    diagramEl.innerHTML = "";
-    var svg = el("svg", { viewBox: "0 0 " + L.vb[0] + " " + L.vb[1], "aria-hidden": "true", focusable: "false" }, diagramEl);
-
-    L.regions.forEach(function (r) {
-      el("rect", { x: r.x, y: r.y, width: r.w, height: r.h, rx: 3, "class": r.cls }, svg);
-      if (r.inner) el("rect", { x: r.x + 6, y: r.y + 6, width: r.w - 12, height: r.h - 12, rx: 2, "class": "dg-region dg-region--infra2" }, svg);
-      txt(svg, r.lx, r.ly, "start", "dg-rlabel", r.label);
+  function wrap(str, max) {
+    var words = String(str).split(" "), lines = [], cur = "";
+    words.forEach(function (w) {
+      if (!cur) cur = w;
+      else if ((cur + " " + w).length <= max) cur += " " + w;
+      else { lines.push(cur); cur = w; }
     });
-
-    Object.keys(L.paths).forEach(function (k) {
-      refs.paths[k] = el("path", { d: L.paths[k], "class": "dg-path" }, svg);
-    });
-    Object.keys(L.yn).forEach(function (k) {
-      var y = L.yn[k];
-      refs.yn[k] = txt(svg, y[0], y[1], y[2], "dg-yn", y[3]);
-    });
-
-    var p = el("g", { "class": "dg-person" }, svg);
-    el("circle", { cx: L.person.cx, cy: L.person.cy, r: L.person.r }, p);
-    el("circle", { cx: L.person.cx, cy: L.person.cy, r: 5, "class": "core" }, p);
-    L.person.lines.forEach(function (ln) { txt(svg, ln[0], ln[1], ln[2], "dg-ptext", ln[3]); });
-
-    L.gates.forEach(function (g) {
-      var gg = el("g", { "class": "dg-gate" }, svg);
-      el("rect", { x: g.x, y: g.y, width: g.w, height: g.h, rx: 27 }, gg);
-      txt(gg, g.x + g.w / 2, g.y + g.h / 2 + 4.5, "middle", "", g.label);
-      refs.gates[g.id] = gg;
-    });
-
-    L.zones.forEach(function (z) {
-      var zg = el("g", { "class": "dg-zone" }, svg);
-      el("rect", { x: z.x, y: z.y, width: z.w, height: z.h, rx: 2 }, zg);
-      txt(zg, z.x + 12, z.y + 22, "start", "zn", "ZONE 0" + z.z);
-      z.t.forEach(function (line, i) {
-        var t = txt(zg, z.x + 12, z.y + 46 + i * 20, "start", "zt", line);
-        t.setAttribute("style", "font-size:" + L.zfont + "px");
-      });
-      refs.zones[z.z] = zg;
-    });
-
-    refs.packet = el("circle", { r: 7, "class": "dg-packet", cx: -50, cy: -50 }, svg);
+    if (cur) lines.push(cur);
+    return lines.slice(0, 3);
+  }
+  function grp(parent, s, cls) { return el("g", { "class": "h-el" + (cls ? " " + cls : ""), "data-s": s }, parent); }
+  function lock(parent, x, y) {
+    el("path", { d: "M" + (x - 4) + "," + (y - 4) + " v-4 a4,4 0 0 1 8,0 v4", fill: "none", stroke: "#0B0E19", "stroke-width": 1.8 }, parent);
+    el("rect", { x: x - 7, y: y - 4, width: 14, height: 11, rx: 1.5, "class": "h-lock" }, parent);
   }
 
-  function zoneOf(s, r) { return s ? 3 : (r ? 2 : 1); }
-  function activeKeys(s, r) { return s ? ["p0", "g1y"] : ["p0", "g1n", r ? "g2y" : "g2n"]; }
+  function buildHarness(name) {
+    var L = HL[name];
+    hsLayout = name;
+    hsRefs = { pills: [], secret: null };
+    stage.innerHTML = "";
+    var svg = el("svg", { viewBox: "0 0 " + L.vb[0] + " " + L.vb[1], "aria-hidden": "true", focusable: "false" }, stage);
+    var defs = el("defs", {}, svg);
+    var pat = el("pattern", { id: "h-grid", width: 24, height: 24, patternUnits: "userSpaceOnUse" }, defs);
+    el("path", { d: "M24 0H0V24", fill: "none", stroke: "rgba(255,255,255,.12)", "stroke-width": 1 }, pat);
 
-  function animatePacket(keys) {
-    if (animId) cancelAnimationFrame(animId);
-    var segs = keys.map(function (k) { var p = refs.paths[k]; return { p: p, len: p.getTotalLength() }; });
-    var total = segs.reduce(function (a, s) { return a + s.len; }, 0);
-    var place = function (d) {
-      var acc = 0;
-      for (var i = 0; i < segs.length; i++) {
-        if (d <= acc + segs[i].len || i === segs.length - 1) {
-          var pt = segs[i].p.getPointAtLength(Math.min(segs[i].len, d - acc));
-          refs.packet.setAttribute("cx", pt.x);
-          refs.packet.setAttribute("cy", pt.y);
-          return;
-        }
-        acc += segs[i].len;
-      }
-    };
-    if (reduce) { place(total); return; }
-    var dur = 1300, t0 = null;
-    var step = function (ts) {
-      if (t0 === null) t0 = ts;
-      var k = Math.min(1, (ts - t0) / dur);
-      var e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-      place(e * total);
-      if (k < 1) animId = requestAnimationFrame(step);
-    };
-    animId = requestAnimationFrame(step);
-  }
+    // Trin 5: privat konto (tegnes først, så den ligger bagved)
+    var gp = grp(svg, 5);
+    el("rect", { x: L.priv.x, y: L.priv.y, width: L.priv.w, height: L.priv.h, rx: 4, "class": "h-priv" }, gp);
+    txt(gp, L.priv.lx, L.priv.ly, "h-m", "Din private konto", { style: "fill:#0B0E19" });
+    L.priv.items.forEach(function (it) { txt(gp, it[0], it[1], "h-t", it[2], { style: "font-size:12.5px;font-weight:500" }); });
+    txt(gp, L.gateText[0], L.gateText[1], "h-gate-t", L.gateText[2]);
+    if (L.devPriv) el("path", { d: L.devPriv, "class": "h-line" }, gp);
 
-  function taskName() {
-    var c = chips.filter(function (b) { return b.getAttribute("data-task") === state.task; })[0];
-    return c ? c.textContent.trim() : "";
-  }
+    // Trin 1: rygrad fra person til fundament
+    var g1l = grp(svg, 1);
+    el("path", { d: L.spine, "class": "h-line" }, g1l);
 
-  function fillCard(z) {
-    var d = ZONES[z];
-    $$("[data-f]", card).forEach(function (n) { n.textContent = d[n.getAttribute("data-f")]; });
-    var task = taskName();
-    var subject = task ? "Opgave til Rykov & Parkov: " + task : "En opgave til zone " + d.num + " (" + d.title + ")";
-    var body = "Hej Martin og Kristian\n\n" +
-      (task ? "Vi har en opgave, der minder om \"" + task + "\".\n" : "Vi har en opgave, vi gerne vil tale med jer om.\n") +
-      "I jeres model lander den i zone " + d.num + " (" + d.title + ").\n\nKort om opgaven:\n\n";
-    mail.setAttribute("href", "mailto:kontakt@rykovparkov.dk?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body));
-  }
-
-  function render(animate) {
-    var z = zoneOf(state.s, state.r);
-    var keys = activeKeys(state.s, state.r);
-    Object.keys(refs.paths).forEach(function (k) { refs.paths[k].classList.toggle("on", keys.indexOf(k) > -1); });
-    Object.keys(refs.yn).forEach(function (k) { refs.yn[k].classList.toggle("on", keys.indexOf(k) > -1); });
-    refs.gates.g1.classList.add("on");
-    refs.gates.g2.classList.toggle("on", !state.s);
-    Object.keys(refs.zones).forEach(function (k) { refs.zones[k].classList.toggle("on", Number(k) === z); });
-
-    chips.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-task") === state.task)); });
-    ynBtns.forEach(function (b) {
-      var q = b.getAttribute("data-q");
-      b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-v")) === state[q]));
-    });
-    $$(".yn__btn[data-q='r']").forEach(function (b) { b.disabled = !!state.s; b.style.opacity = state.s ? 0.45 : ""; });
-
-    diagramEl.setAttribute("aria-label", "Flowdiagram: opgaven lander i zone " + ZONES[z].num + ", " + ZONES[z].title + ".");
-
-    if (animate && !reduce) {
-      card.classList.add("is-swap");
-      setTimeout(function () { fillCard(z); card.classList.remove("is-swap"); }, 180);
-    } else {
-      fillCard(z);
-    }
-    animatePacket(keys);
-  }
-
-  function pickLayout() {
-    var name = diagramEl.clientWidth < 520 ? "tall" : "wide";
-    if (name !== currentLayout) { build(name); render(false); }
-  }
-
-  if (diagramEl) {
-    build(diagramEl.clientWidth < 520 ? "tall" : "wide");
-    render(false);
-
-    chips.forEach(function (b) {
-      b.addEventListener("click", function () {
-        state.task = b.getAttribute("data-task");
-        state.s = Number(b.getAttribute("data-s"));
-        state.r = Number(b.getAttribute("data-r"));
-        render(true);
-      });
-    });
-    ynBtns.forEach(function (b) {
-      b.addEventListener("click", function () {
-        state[b.getAttribute("data-q")] = Number(b.getAttribute("data-v"));
-        state.task = null;
-        render(true);
-      });
+    // Trin 1: fundament
+    var gf = grp(svg, 1);
+    el("rect", { x: L.found.x, y: L.found.y, width: L.found.w, height: L.found.h, rx: 4, "class": "h-found" }, gf);
+    el("rect", { x: L.found.x, y: L.found.y, width: L.found.w, height: L.found.h, rx: 4, fill: "url(#h-grid)" }, gf);
+    txt(gf, L.found.tx, L.found.ty, "h-found-t", "Fælles fundament");
+    L.files.forEach(function (f) {
+      el("rect", { x: f.x, y: f.y, width: f.w, height: f.h, rx: 3, "class": "h-file" }, gf);
+      el("path", { d: "M" + (f.x + f.w - 16) + "," + f.y + " v10 h10", fill: "none", stroke: "rgba(255,255,255,.7)", "stroke-width": 1 }, gf);
+      txt(gf, f.x + 10, f.y + (f.h > 50 ? 26 : 19), "h-file-t", f.t, { style: "font-size:" + L.fileFont + "px" });
+      txt(gf, f.x + 10, f.y + (f.h > 50 ? 46 : 35), "h-file-m", f.m);
     });
 
-    var rt;
-    window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(pickLayout, 120); });
+    // Trin 5: rum i fundamentet
+    var g5 = grp(svg, 5);
+    L.comps.forEach(function (c) { txt(g5, c[1], c[2], "h-comp-t", c[0]); });
+    var sb = L.sandbox;
+    el("rect", { x: sb.x, y: sb.y, width: sb.w, height: sb.h, rx: 3, "class": "h-file" }, g5);
+    sb.t.forEach(function (line, i) { txt(g5, sb.x + 10, sb.y + 24 + i * 16, "h-file-t", line); });
+    if (sb.m) txt(g5, sb.x + 10, sb.y + 46, "h-file-m", sb.m);
+    var se = L.secret;
+    el("rect", { x: se.x, y: se.y, width: se.w, height: se.h, rx: 3, "class": "h-secret" }, g5);
+    hsRefs.secret = el("g", {}, g5);
+    hsRefs.secretBox = se;
+    L.walls.forEach(function (w) {
+      el("line", { x1: w.x1, y1: w.y1, x2: w.x2, y2: w.y2, "class": "h-wall-bg" }, g5);
+      el("line", { x1: w.x1, y1: w.y1, x2: w.x2, y2: w.y2, "class": "h-wall" }, g5);
+    });
+    L.locks.forEach(function (p) { lock(g5, p[0], p[1]); });
 
-    if ("IntersectionObserver" in window) {
-      var played = false;
-      var dio = new IntersectionObserver(function (entries) {
-        if (entries[0].isIntersecting && !played) { played = true; animatePacket(activeKeys(state.s, state.r)); }
-      }, { threshold: 0.4 });
-      dio.observe(diagramEl);
+    // Trin 2: personligt lag
+    var g2 = grp(svg, 2);
+    L.pills.forEach(function (p) {
+      if (p.line) el("path", { d: p.line, "class": "h-line" }, g2);
+      if (p.down) el("path", { d: p.down, "class": "h-line" }, g2);
+    });
+    L.pills.forEach(function (p) {
+      el("rect", { x: p.x, y: p.y, width: p.w, height: p.h, rx: p.h / 2, "class": "h-pill" }, g2);
+      hsRefs.pills.push(txt(g2, p.x + p.w / 2, p.y + p.h / 2 + 4.5, "h-t", "", { "text-anchor": "middle", style: "font-size:13px" }));
+    });
+
+    // Trin 3: modeller
+    var g3 = grp(svg, 3);
+    L.models.forEach(function (m) {
+      el("path", { d: m.line, "class": "h-line is-solid" }, g3);
+      el("rect", { x: m.x, y: m.y, width: m.w, height: m.h, rx: 3, "class": "h-model" }, g3);
+      txt(g3, m.x + 10, m.y + 22, "h-model-t", m.t);
+      txt(g3, m.x + 10, m.y + 40, "h-model-m", m.m);
+    });
+
+    // Trin 4: enheder
+    var g4 = grp(svg, 4);
+    L.devices.forEach(function (d) {
+      el("path", { d: d.line, "class": "h-line h-line--cobalt is-solid" }, g4);
+      el("rect", { x: d.x, y: d.y, width: d.w, height: d.h, rx: 3, "class": "h-box" }, g4);
+      txt(g4, d.x + d.w / 2, d.y + d.h / 2 + 4.5, "h-t", d.t, { "text-anchor": "middle", style: "font-size:13px" });
+    });
+
+    // Personen ligger øverst
+    var gper = grp(svg, 1, "h-person");
+    el("circle", { cx: L.person.cx, cy: L.person.cy, r: L.person.r, "class": "ring" }, gper);
+    el("circle", { cx: L.person.cx, cy: L.person.cy, r: L.person.r - 9, fill: "none", stroke: "#0B0E19", "stroke-opacity": 0.15 }, gper);
+    txt(gper, L.person.cx, L.person.cy + 4.5, "", "DIG", { "text-anchor": "middle" });
+
+    applyBranchToHarness();
+  }
+
+  function applyBranchToHarness() {
+    if (!hsRefs.pills || !hsRefs.pills.length) return;
+    hsRefs.pills.forEach(function (t, i) { t.textContent = current.layer[i]; });
+    var g = hsRefs.secret, se = hsRefs.secretBox;
+    if (g) {
+      while (g.firstChild) g.removeChild(g.firstChild);
+      var lines = wrap(current.secretShort, se.max);
+      lines.forEach(function (line, i) { txt(g, se.x + 10, se.y + 22 + i * 15, "h-secret-t", line); });
+      txt(g, se.x + 10, se.y + se.h - 10, "h-file-m", se.sub, { style: "fill:#D2FF3C" });
     }
   }
 
-  /* ---------- CV-paneler ---------- */
+  var dotsWrap = $("#hs-dots");
+  STEPS.forEach(function (s, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "hs__dot"; b.textContent = String(i + 1);
+    b.setAttribute("aria-label", "Trin " + (i + 1) + ": " + s.t);
+    b.addEventListener("click", function () { stopPlay(); setHsStep(i + 1); });
+    dotsWrap.appendChild(b);
+  });
+
+  function setHsStep(n) {
+    hsStep = Math.max(1, Math.min(5, n));
+    hs.setAttribute("data-step", hsStep);
+    $$(".h-el", stage).forEach(function (g) {
+      var s = Number(g.getAttribute("data-s"));
+      g.classList.toggle("on", s <= hsStep);
+      g.classList.toggle("is-new", s === hsStep);
+    });
+    $$(".hs__dot").forEach(function (d, i) {
+      if (i + 1 === hsStep) d.setAttribute("aria-current", "step"); else d.removeAttribute("aria-current");
+      d.classList.toggle("is-done", i + 1 < hsStep);
+    });
+    $("#hs-count").textContent = "Trin " + hsStep + " af 5";
+    $("#hs-steptitle").textContent = STEPS[hsStep - 1].t;
+    $("#hs-desc").textContent = STEPS[hsStep - 1].d;
+    $("#hs-prev").disabled = hsStep === 1;
+    $("#hs-next").disabled = hsStep === 5;
+    stage.setAttribute("aria-label", "Diagram, trin " + hsStep + ": " + STEPS[hsStep - 1].t);
+  }
+
+  function stopPlay() {
+    playing = false; clearTimeout(playTimer);
+    $("#hs-play").textContent = "Afspil";
+  }
+  function play(fromStart) {
+    if (fromStart) setHsStep(1);
+    playing = true; $("#hs-play").textContent = "Pause";
+    var tick = function () {
+      if (!playing) return;
+      if (hsStep >= 5) { stopPlay(); return; }
+      playTimer = setTimeout(function () { setHsStep(hsStep + 1); tick(); }, 3400);
+    };
+    tick();
+  }
+  $("#hs-prev").addEventListener("click", function () { stopPlay(); setHsStep(hsStep - 1); });
+  $("#hs-next").addEventListener("click", function () { stopPlay(); setHsStep(hsStep + 1); });
+  $("#hs-play").addEventListener("click", function () {
+    if (playing) stopPlay(); else play(hsStep >= 5);
+  });
+  hsSelect.addEventListener("change", function () { setBranch(hsSelect.value, false); });
+  $("#cat-go").addEventListener("click", function () {
+    var t = document.getElementById("arbejdsrummet");
+    if (t) t.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    stopPlay();
+    setTimeout(function () { reduce ? setHsStep(5) : play(true); }, reduce ? 0 : 600);
+  });
+
+  function pickHarness() {
+    var name = stage.clientWidth < 600 ? "tall" : "wide";
+    if (name !== hsLayout) { buildHarness(name); setHsStep(hsStep); }
+  }
+  buildHarness(stage.clientWidth < 600 ? "tall" : "wide");
+  var rt;
+  window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(pickHarness, 150); });
+
+  if ("IntersectionObserver" in window && !reduce) {
+    var autoplayed = false;
+    var hio = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting && !autoplayed) { autoplayed = true; play(true); }
+    }, { threshold: 0.45 });
+    hio.observe(hs);
+  }
+
+  /* ================= Grænsetest ================= */
+  var gateItems = $("#gate-items");
+  var lanes = $$(".lane");
+  var gateSel = "secret";
+  function gateData() {
+    return [
+      { id: "stil", label: "Din skrivestil", home: "arbejde", ok: ["privat", "sandkasse", "arbejde", "fortroligt"], why: "Den er din. Den følger dig fra privat til arbejde og ind i alle rum, fordi den ikke indeholder data." },
+      { id: "ide", label: "En idé fra sandkassen", home: "sandkasse", ok: ["sandkasse", "arbejde"], why: "Når en idé holder, flytter den fra sandkassen ind i arbejdsrummet som en fast skabelon. Den følger ikke med hjem." },
+      { id: "skabelon", label: "Teamets skabeloner", home: "arbejde", ok: ["sandkasse", "arbejde", "fortroligt"], why: "Deles med kollegerne og kan bruges af den lokale model. De bliver på jobbet, når du logger af." },
+      { id: "secret", label: current.secretShort, home: "fortroligt", ok: ["fortroligt"], why: "Behandles kun af den lokale model i jeres eget miljø. Det krydser ingen grænser." },
+      { id: "privat", label: "Dine private noter", home: "privat", ok: ["privat"], why: "Arbejdsrummet kan ikke læse dem, og arbejdsgiveren ser dem aldrig." }
+    ];
+  }
+  function buildGateItems() {
+    var data = gateData();
+    gateItems.innerHTML = "";
+    data.forEach(function (d) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip2"; b.textContent = d.label; b.setAttribute("data-g", d.id);
+      b.addEventListener("click", function () { gateSel = d.id; renderGate(); });
+      gateItems.appendChild(b);
+    });
+    renderGate();
+  }
+  function renderGate() {
+    var data = gateData();
+    var d = data.filter(function (x) { return x.id === gateSel; })[0] || data[0];
+    $$(".chip2", gateItems).forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-g") === d.id)); });
+    lanes.forEach(function (l) {
+      var k = l.getAttribute("data-lane");
+      var ok = d.ok.indexOf(k) > -1;
+      l.classList.toggle("is-ok", ok);
+      l.classList.toggle("is-no", !ok);
+      l.classList.toggle("is-home", k === d.home);
+      $(".lane__st", l).textContent = ok ? "Må være her" : "Stoppes ved grænsen";
+    });
+    $("#gate-why").textContent = d.label + ": " + d.why;
+  }
+
+  /* ================= CV-paneler ================= */
   $$("[data-cv]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var d = document.getElementById(btn.getAttribute("data-cv"));
-      if (d && typeof d.showModal === "function") d.showModal();
-      else if (d) d.setAttribute("open", "");
+      var dlg = document.getElementById(btn.getAttribute("data-cv"));
+      if (dlg && typeof dlg.showModal === "function") dlg.showModal();
+      else if (dlg) dlg.setAttribute("open", "");
     });
   });
-  $$("dialog.cv").forEach(function (d) {
-    $$("[data-close]", d).forEach(function (b) { b.addEventListener("click", function () { d.close(); }); });
-    d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
+  $$("dialog.cv").forEach(function (dlg) {
+    $$("[data-close]", dlg).forEach(function (b) { b.addEventListener("click", function () { dlg.close(); }); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
   });
+
+  /* ================= Start ================= */
+  setBranch("kommune", false);
+  setHsStep(1);
 })();

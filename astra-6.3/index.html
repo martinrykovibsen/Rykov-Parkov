@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fcfcfa">
 <title>Rykov &amp; Parkov | AI-rådgivning og implementering</title>
-<meta name="description" content="På et fysisk designsprint kortlægger kollegerne deres arbejde og lærer at forme deres eget AI-arbejdsrum. Følg en medarbejder fra den første opsætning til en metode, andre kan bruge.">
+<meta name="description" content="På et fysisk designsprint kortlægger kollegerne deres arbejde og lærer at forme deres eget AI-arbejdsrum. Vi tilpasser forløbet til jeres fag og arbejdsplads.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 24C39 0 50 32 35 33C24 34 19 14 10 16C-3 19 9 47 24 24Z' fill='none' stroke='%23fa4809' stroke-width='7' transform='rotate(-28 24 24)'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}
@@ -35,11 +35,11 @@ svg{display:block}
 .wrap{width:min(calc(100% - var(--gutter)*2),1320px);margin-inline:auto}
 .surround{margin-inline:auto;width:min(calc(100% - var(--edge)*2),1512px);border-radius:26px}
 .surround .wrap{width:min(calc(100% - 2 * (var(--gutter) - var(--edge))),1320px)}
-.eyebrow,.counter{font:500 12px/1.4 var(--mono);letter-spacing:.085em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.085em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
 .eyebrow:before{content:'';display:block;width:27px;height:3px;background:var(--signal);flex:none}
 .lead{font-size:clamp(18px,1.48vw,23px);line-height:1.47;letter-spacing:-.024em;color:var(--muted);max-width:24em;text-wrap:pretty}
-.topbar,.top-action,nav,.brand,.button,.simple,.meet,.actions,.duo,.send,.up,#copy,.choices,footer{display:flex;align-items:center}
-.topbar,.case-header,footer{justify-content:space-between}
+.topbar,.top-action,nav,.brand,.button,.simple,.meet,.actions,.duo,.send,.up,#copy,footer{display:flex;align-items:center}
+.topbar,footer{justify-content:space-between}
 .topbar{height:clamp(84px,7vw,105px);position:relative;z-index:3;border-bottom:1px solid var(--rule)}
 .brand{font-size:clamp(22px,1.83vw,29px);line-height:1;font-weight:700;letter-spacing:-.061em;gap:.38em;white-space:nowrap}
 .brand svg{height:1.52em;width:1.79em;color:var(--signal);margin-left:-.09em}
@@ -254,7 +254,7 @@ h1{font-size:min(7vw,107px);letter-spacing:-.061em}
 .phase{display:grid;grid-template-columns:1fr .95fr;gap:7%;align-items:center;padding:clamp(28px,2.7vw,44px) 0;scroll-margin-top:8px;min-height:257px}
 .phase h3{margin-bottom:13px;font-size:clamp(24px,2.1vw,32px)}
 .phase p{color:#dcdddf;max-width:36em;text-wrap:pretty}
-.tag,.index{font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.07em}
+.tag{font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.07em}
 .phase .tag{color:#ff945f;margin-bottom:12px}
 .output{padding-left:clamp(20px,2.55vw,42px);border-left:2px solid #ff6a30}
 .phase .cite,.storyboard p{font-size:14px;color:#c8cacc;margin-top:12px}
@@ -265,112 +265,23 @@ h1{font-size:min(7vw,107px);letter-spacing:-.061em}
 .strip.revised span{background:#ffb08b}
 .strip.revised span:nth-child(2){transform:rotate(-2deg)}
 .strip.revised span:last-child{transform:rotate(2deg)}
-.phase-end,.phase-end>*,.play,.scene-bar,.progress,.device,.probe,#restart,.backstage summary,.entries summary{display:flex;align-items:center}
+.phase-end,.phase-end>*{display:flex;align-items:center}
 .phase-end{justify-content:space-between;margin-top:23px}
 .phase-end>*{gap:12px;font-weight:700;padding:8px 0;font-size:16px}
 .phase-end .ic{color:var(--bright)}
 .phase-end>*:hover{color:var(--bright)}
 .simple{font-weight:700;font-size:16px;gap:8px}
 .contact .lead{margin-top:24px}
-/* Workspace walkthrough */
-.tour,.catalogue,.partners{padding-block:clamp(82px,8.2vw,132px)}
-.tour .intro-pair>p,.catalogue>div>p:not(.eyebrow){color:var(--muted)}
-.tour h2{font-size:clamp(40px,4.5vw,71px)}
-.scene{--accent:#ce3b05;--soft:#ffdfcd;--wire:#f55a21;--box:#f0f1f0;background:var(--box);margin-top:clamp(36px,4vw,64px);border-radius:22px;padding:clamp(26px,3.25vw,54px);padding-bottom:0;scroll-margin-top:12px}
-.scene[data-area=private]{--accent:#5d469e;--soft:#e6dcfc;--wire:#8a6acb;--box:#f1eff6}
-.scene[data-area=trial]{--accent:#086052;--soft:#c5eee1;--wire:#238672;--box:#ecf3f1}
-.scene-bar{justify-content:space-between;gap:24px}
-#step-label{color:var(--accent);white-space:nowrap;font-weight:700;font-size:14px}
-.progress{gap:6px;flex:1}
-.progress button{height:36px;flex:1;position:relative}
-.progress button:before{content:'';display:block;background:#d0d2d2;border-radius:6px;width:100%;height:4px;transition:background .2s}
-.progress button.seen:before{background:#737878}
-.progress button:hover:before,.progress button[aria-pressed=true]:before{background:var(--wire)}
-#restart{gap:7px;font-size:15px}
-#restart:hover{color:var(--accent)}
-#restart .ic{width:18px;height:18px}
-#scene-live{margin:22px 0 32px}
-#scene-title{outline:none;font-size:clamp(26px,2.6vw,41px)}
-#scene-copy{color:var(--muted);max-width:46em;margin-top:10px;font-size:clamp(17px,1.32vw,20px);line-height:1.45;text-wrap:pretty}
-.wiring{display:grid;grid-template-columns:minmax(0,28fr) minmax(0,7fr) minmax(0,19fr) minmax(0,7fr) minmax(0,39fr);align-items:center}
-#inputs{display:grid;gap:10px;grid-template-rows:repeat(3,1fr);min-height:240px}
-.source{display:flex;align-items:center;gap:14px;background:white;padding:13px 15px;border:1px solid #dfe1e0;border-radius:10px;color:var(--ink)}
-.source>div{flex:1;min-width:0}
-.source strong,.source span,.hub span,.hub strong{line-height:1.25;display:block}
-.source strong{font-size:16px}
-.source span,.hub span{font-size:14px;color:#525658;margin-top:5px}
-.source>.ic{width:22px;height:22px;stroke-width:1.6}
-.source>.ic:last-child{color:var(--accent);width:18px;height:18px}
-.source.off{background:transparent;border:1px dashed #aaadae;color:#575c60}
-.source.off>.ic:last-child{color:#575c60}
-.cables{width:100%;height:240px}
-.cables path{stroke:var(--wire);stroke-width:1.7;fill:none;vector-effect:non-scaling-stroke}
-.cables path.off{stroke:#a5aaaa;stroke-dasharray:4 5;stroke-width:1.3}
-.hub{background:var(--soft);border:1px solid var(--wire);text-align:center;border-radius:14px;padding:22px 8px}
-.hub .ic{width:28px;height:28px;margin:0 auto 13px;color:var(--accent);stroke-width:1.6}
-.hub strong{font-size:clamp(17px,1.48vw,23px);letter-spacing:-.045em}
-.hub span:last-child{margin:14px 6px 0;padding-top:12px;border-top:1px solid #10151530;letter-spacing:-.015em;font-size:13px;color:var(--ink)}
-.wireout{height:1.6px;background:var(--wire);position:relative;margin-right:2px}
-.wireout:after{content:'';position:absolute;right:0;top:-3.6px;width:7px;height:7px;border-top:1.8px solid var(--wire);border-right:1.8px solid var(--wire);transform:rotate(45deg)}
-.screen{background:white;border:1px solid #dedfe0;box-shadow:0 9px 22px #20252b0b;border-radius:15px;overflow:hidden;padding-bottom:24px}
-.device{gap:10px;background:#232528;color:white;padding:14px 24px;font-size:15px;font-weight:700}
-.device .ic{width:20px;height:20px}
-.record{padding:21px 24px 0}
-.record .tag{font-size:11px;color:var(--accent)}
-.record h4{margin:8px 0;font-size:clamp(21px,1.78vw,27px);line-height:1.14;letter-spacing:-.04em}
-.record p,.excerpt,.blocked{font-size:16px;line-height:1.4}
-.record small{display:block;color:#656769;margin-top:15px;font-size:13px}
-.probe,.excerpt,.blocked{margin:17px 24px 0}
-.probe{gap:7px;text-align:left;font-size:14px;text-decoration:underline;text-underline-offset:3px;font-weight:700;padding-block:4px}
-.probe:hover{color:var(--accent)}
-.probe .ic{height:16px;width:16px}
-.blocked,.excerpt{font-size:14px;padding:12px 14px;border-radius:6px;background:var(--soft);color:#16181b}
-.blocked{background:#ffe5d9;color:#692400}
-.play{justify-content:flex-end;gap:13px;margin:26px 0 30px}
-#advance{min-height:50px}
-.back{border:1px solid #aeb1b0;border-radius:50%;width:48px;height:48px;display:grid;place-items:center;flex:none}
-.back .ic{transform:rotate(180deg)}
-.back:disabled{opacity:.35;cursor:default}
-.back:not([disabled]):hover{background:white}
-summary{list-style:none}
-summary::-webkit-details-marker{display:none}
-summary .ic:last-child{margin-left:auto;width:24px;height:24px}
-details[open] summary .ic:last-child{transform:rotate(45deg)}
-.backstage{border-top:1px solid #15161938}
-.backstage summary{padding:21px 0;gap:10px;font-size:17px;line-height:1.25;font-weight:700}
-.backstage summary:hover{color:var(--accent)}
-#technical{display:grid;grid-template-columns:1fr 1fr;gap:7%;padding:4px 0 30px}
-#technical p{font-size:16px;line-height:1.5;color:var(--muted);margin-top:8px}
-.fineprint{margin:17px 0 0;color:#626468;font-size:14px}
-.catalogue{border-top:1px solid var(--rule);display:grid;grid-template-columns:40% 1fr;gap:8%;align-items:start}
-.catalogue h2{font-size:clamp(38px,4vw,64px)}
-.catalogue>div>p:not(.eyebrow){margin-top:22px;max-width:22em;font-size:18px}
-.entries details{border-bottom:1px solid var(--rule)}
-.entries details:first-child{border-top:1px solid var(--rule)}
-.entries summary{letter-spacing:-.035em;font-weight:700;line-height:1.25;font-size:clamp(20px,1.7vw,26px);gap:21px;padding:24px 0}
-.entries summary:hover{color:#be3700}
-.index{color:#b53400;font-size:14px;letter-spacing:0}
-.entries small{display:block;margin-bottom:6px;font-size:14px;font-weight:400;color:#5a5c60;letter-spacing:-.015em}
-.entries p{margin:0 26px 14px 38px;color:var(--muted);text-wrap:pretty}
-.entries p:last-child{margin-bottom:26px}
-.entries strong{color:var(--ink)}
 .belief{background:#ffe4d5;padding-block:clamp(54px,6.6vw,108px)}
 .belief .intro-pair{align-items:center}
 .belief p+p{margin-top:15px}
 .partners{border-top:0}
-.rule-select{display:block;margin:15px 24px 0;font-size:14px}
-.rule-select select{background:white;color:var(--ink);border:1px solid #959795;display:block;padding:9px 8px;font:inherit;width:100%;margin-top:6px;border-radius:6px}
 @media(min-width:761px) and (max-width:1060px){
   .topbar nav{gap:16px;font-size:14px;margin-right:22px}
   .topbar .button{gap:10px;padding-inline:14px}
   .brand{font-size:21px}
   .rail button{font-size:16px}
   .intro-pair,.phase{gap:5%}
-  .wiring{grid-template-columns:28% 5% 21% 5% 41%}
-  .source{padding:12px;gap:9px}
-  .source>.ic:last-child{display:none}
-  .record,.device{padding-inline:17px}
-  .probe,.excerpt,.blocked,.rule-select{margin-inline:17px}
   .strip{gap:4px}
   .strip span{font-size:13px;padding:8px 5px}
   .strip small{font-size:12px}
@@ -380,17 +291,15 @@ details[open] summary .ic:last-child{transform:rotate(45deg)}
   .brand{font-size:19px}
   .topbar .button{font-size:14px}
   .rail button{font-size:14px}
-  .source>.ic:first-child{display:none}
   .phase p{font-size:16px}
   .strip{grid-template-columns:repeat(3,1fr)}
   .strip small{grid-column:1/-1}
 }
 @media(max-width:760px){
   h1{font-size:min(14.55vw,89px)}
-  .tour,.catalogue,.partners{padding-block:62px}
-  .intro-pair,.phase,.catalogue,#technical{grid-template-columns:1fr;gap:22px}
-  .intro-pair h2,.catalogue h2{font-size:clamp(35px,8.6vw,54px)}
-  .intro-pair>p,.belief .intro-pair>div+div,.catalogue>div>p:not(.eyebrow){font-size:17px;max-width:none}
+  .intro-pair,.phase{grid-template-columns:1fr;gap:22px}
+  .intro-pair h2{font-size:clamp(35px,8.6vw,54px)}
+  .intro-pair>p,.belief .intro-pair>div+div{font-size:17px;max-width:none}
   .sprint{padding-block:42px 28px}
   .rail{display:flex;flex-direction:column;margin:23px 0 28px;gap:0;align-items:flex-start}
   .rail button{flex-direction:row;align-items:center;min-height:54px;font-size:17px;gap:16px;text-align:left;width:100%}
@@ -408,81 +317,102 @@ details[open] summary .ic:last-child{transform:rotate(45deg)}
   .strip{grid-template-columns:repeat(3,1fr);gap:6px}
   .strip small{grid-column:1/-1;font-size:12px}
   .strip span{font-size:13px;padding:9px 7px;overflow-wrap:anywhere}
-  .scene{margin:26px -8px 0;padding:16px 18px 0;border-radius:16px}
-  .scene-bar{gap:14px}
-  .progress{gap:4px}
-  #step-label{font-size:12px}
-  #restart{font-size:13px;gap:5px}
-  #restart .ic{width:15px}
-  #scene-live{margin:12px 0 20px}
-  #scene-title{font-size:26px}
-  #scene-copy{font-size:16px;line-height:1.4}
-  .wiring{display:flex;flex-direction:column}
-  #inputs{width:100%;min-height:0;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto;gap:6px}
-  .source{flex-direction:column;padding:11px 3px;gap:7px;text-align:center;border-radius:7px;min-width:0}
-  .source strong{font-size:13px;overflow-wrap:anywhere;hyphens:auto}
-  .source span{display:none}
-  .source>.ic{width:18px;height:18px}
-  .source>.ic:last-child{display:none}
-  .source.off{color:#606164}
-  .source.off>.ic:first-child{display:none}
-  .source.off>.ic:last-child{display:block}
-  .cables{display:none}
-  #environment{position:relative;width:100%;padding-top:27px}
-  #environment:before{content:'';position:absolute;top:0;left:16.5%;width:67%;height:12px;border:1px solid var(--wire);border-top:0;border-radius:0 0 8px 8px}
-  #environment:after{content:'';position:absolute;top:0;left:50%;height:27px;width:1px;background:var(--wire)}
-  .hub{display:grid;grid-template-columns:auto 1fr auto;align-items:center;text-align:left;border-radius:9px;gap:2px 10px;padding:11px 14px}
-  .hub .ic{grid-row:1/3;margin:0;width:21px}
-  .hub strong{font-size:16px}
-  .hub span{font-size:12px;margin:0}
-  .hub span:last-child{grid-row:1/3;grid-column:3;padding:0 0 0 10px;margin:0;max-width:110px;border:0;border-left:1px solid #2224;font-size:12px}
-  .wireout{width:1px;height:21px;margin:0 0 2px}
-  .wireout:after{right:-4px;top:auto;bottom:0;transform:rotate(135deg)}
-  .screen{width:100%;border-radius:10px;padding-bottom:16px}
-  .device{padding:10px 16px;font-size:14px}
-  .record{padding:14px 16px 0}
-  .record h4{font-size:21px;margin:5px 0}
-  .record p{font-size:15px}
-  .record small{margin-top:11px}
-  .probe,.blocked,.excerpt,.rule-select{margin:12px 16px 0}
-  .play{margin:18px 0;gap:8px;justify-content:space-between}
-  #advance{font-size:14px;min-height:46px;padding:9px 15px;gap:9px;white-space:normal}
-  .back{width:43px;height:43px}
-  .backstage summary{font-size:15px;gap:8px;padding:17px 0}
-  .backstage .ic{width:18px}
-  #technical p{font-size:15px}
-  .fineprint{font-size:13px}
-  .catalogue>div>p:not(.eyebrow){margin-top:17px}
-  .entries summary{font-size:19px;gap:12px;padding:19px 0}
-  .entries p{margin-inline:0;font-size:16px}
   .belief{padding:42px 0}
 }
 @media(max-width:390px){
  .phase-end>*{font-size:13px}
  .phase-end .ic{display:none}
- .source strong{font-size:12px}
- .scene{padding-inline:14px}
- .hub{gap:2px 8px;padding-inline:11px}
- .hub span:last-child{max-width:84px}
 }
-
-.definition{display:flex;align-items:flex-start;gap:14px;padding-top:24px;border-top:1px solid var(--rule);margin-top:32px}
-.definition p{max-width:56em;font-size:17px;color:var(--muted);text-wrap:pretty}
-.definition strong{color:var(--ink)}
-.definition .ic{margin-top:3px;color:#c53700}
-.definition+.scene{margin-top:28px}
+/* Fag og brancher */
+.hero{padding-bottom:clamp(46px,4.35vw,76px)}
+.sectors{border-top:1px solid var(--rule)}
+.sectors summary{display:flex;align-items:center;justify-content:space-between;gap:32px;list-style:none;padding:clamp(25px,2.4vw,36px) 0}
+.sectors summary::-webkit-details-marker{display:none}
+.scope{display:grid;gap:5px}
+.scope strong{font-size:clamp(23px,2.05vw,32px);line-height:1.18;letter-spacing:-.043em;text-wrap:balance}
+.scope>span,.sector-note{font-size:clamp(16px,1.24vw,19px);font-weight:400;color:var(--muted);text-wrap:pretty}
+.scope-link{display:flex;gap:14px;align-items:center;white-space:nowrap;letter-spacing:-.025em;font-size:16px;flex-shrink:0}
+.scope-link .ic{width:37px;height:37px;border:1px solid #c5c6c6;border-radius:50%;padding:7px;stroke-width:1.85;color:#d83c00}
+.sectors summary:hover .ic,.sectors summary:focus-visible .ic{color:var(--ink);background:#ffd9c6;border-color:#ffc1a8}
+.sectors details[open] .scope-link .ic{transform:rotate(45deg)}
+.when-open,details[open] .when-closed{display:none}
+details[open] .when-open{display:inline}
+.sectors ul,.connections ul{margin:0;padding:0;list-style:none;display:grid}
+.sectors ul{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:2.6%}
+.sectors li{display:flex;align-items:center;gap:13px;border-top:1px solid var(--rule);padding:19px 0;font-size:clamp(16px,1.28vw,20px);line-height:1.28;font-weight:600;letter-spacing:-.03em}
+.sectors li .ic{color:#d6420a;width:24px;height:24px;stroke-width:1.55}
+.sector-note{padding:21px 0 32px;border-top:1px solid var(--rule)}
+/* Personligt arbejdsrum */
+.workspace,.partners{padding-block:clamp(82px,8.2vw,132px)}
+.workspace h2{font-size:clamp(39px,4.18vw,68px)}
+.workspace .intro-pair>p{color:var(--muted)}
+.scheme{border-radius:20px;background:#f0f1f0;margin-top:clamp(30px,3.8vw,60px);padding:clamp(24px,3.2vw,56px)}
+.connections{display:grid;grid-template-columns:28% 10% 24% 10% 28%;align-items:center}
+.connections ul{gap:12px}
+.connections li,.hub{border:1px solid #dedfe0;border-radius:10px;display:flex;align-items:center}
+.connections li{min-height:62px;padding:12px 18px;font-size:clamp(15px,1.24vw,21px);line-height:1.25;gap:14px;background:white;font-weight:600;letter-spacing:-.025em}
+.connections .ic{width:23px;height:23px;stroke-width:1.55}
+.wires{width:100%;height:210px}
+.wires path{stroke:#f55a21;stroke-width:1.65;fill:none;vector-effect:non-scaling-stroke}
+.hub{flex-direction:column;text-align:center;padding:22px 10px;background:#ffdfcd;border-color:#f55a21;border-radius:14px}
+.hub .ic{color:#b93706;width:28px;height:28px;margin-bottom:12px}
+.hub strong{font-size:clamp(17px,1.55vw,24px);letter-spacing:-.04em;line-height:1.2}
+.hub span{margin-top:5px;font-size:15px;color:#664535}
+.devices li{background:#242529;color:#fcfcfa;border-color:#242529}
+.scheme figcaption{display:flex;align-items:flex-start;gap:12px;color:var(--muted);margin-top:clamp(24px,2.5vw,40px);padding-top:23px;border-top:1px solid #cdcfce;text-wrap:pretty;font-size:clamp(16px,1.21vw,19px)}
+.scheme figcaption .ic{margin-top:1px;color:#ba3808}
+.scheme figcaption strong{color:var(--ink)}
+@media(max-width:1110px){
+  .sectors ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .connections{grid-template-columns:30% 7% 26% 7% 30%}
+  .connections li{gap:9px;padding-inline:12px}
+}
+@media(min-width:761px) and (max-width:915px){
+  .connections li{gap:6px;padding-inline:10px;font-size:14px}
+  .connections li .ic{width:19px;height:19px}
+  .sectors li{font-size:15px;gap:9px}
+  .hub span{font-size:14px}
+  .workspace h2{font-size:4.48vw}
+}
 @media(max-width:760px){
- .definition{gap:9px;padding-top:20px;margin-top:24px}
- .definition p{font-size:16px}
- .source span{display:block;font-size:11.5px;line-height:1.28;overflow-wrap:anywhere;hyphens:auto}
- .source.off>.ic:first-child{display:block}
- #environment:before{display:none}
- #environment:after{top:12px;height:15px}
- #inputs{position:relative;padding-bottom:13px;margin-bottom:-13px}
- #inputs:after{content:'';position:absolute;left:16.5%;bottom:0;width:67%;height:13px;border:1px solid var(--wire);border-top:0;border-radius:0 0 8px 8px;box-sizing:border-box}
- #inputs[data-link="1"]:after,#inputs[data-link="2"]:after{width:33.5%;border-right:0;border-bottom-right-radius:0}
- #inputs:not([data-link="1"]):before{content:'';position:absolute;left:50%;bottom:0;height:13px;width:1px;background:var(--wire)}
- .source{min-height:105px}
+  .hero{padding-bottom:38px}
+  .sectors summary{padding:24px 0;gap:16px;align-items:flex-start;flex-direction:column}
+  .scope{gap:9px}
+  .scope strong{font-size:clamp(24px,5.9vw,30px)}
+  .scope-link{font-size:15px;gap:9px;flex-direction:row-reverse}
+  .scope-link .ic{width:30px;height:30px;padding:5px}
+  .sectors ul{grid-template-columns:1fr 1fr;gap:0 6%}
+  .sectors li{font-size:15px;gap:10px;padding-block:16px;overflow-wrap:anywhere;hyphens:auto}
+  .sectors li .ic{width:21px;height:21px}
+  .sector-note{font-size:15px;padding:16px 0 27px}
+  .workspace,.partners{padding-block:62px}
+  .scheme{padding:22px 16px;margin:26px -7px 0;border-radius:14px}
+  .connections{display:flex;flex-direction:column}
+  .wires{display:none}
+  .connections ul{grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:7px;position:relative}
+  .connections li{flex-direction:column;text-align:center;padding:12px 4px;gap:9px;font-size:14px;overflow-wrap:anywhere;hyphens:auto}
+  .connections .devices{grid-template-columns:1fr 1fr}
+  .connections .devices li{justify-content:center}
+  .hub{position:relative;width:100%;margin-block:28px;padding:15px;display:grid;grid-template-columns:auto auto;justify-content:center;text-align:left;column-gap:12px}
+  .hub .ic{grid-row:1/3;margin:0}
+  .hub span{font-size:14px;margin-top:2px}
+  .hub:after,.hub:before,.connections ul:after,.sources:before{content:'';position:absolute;left:50%;height:15px;border-left:1.5px solid #f55a21}
+  .sources:before{top:100%}
+  .hub:before{bottom:100%}
+  .hub:after{top:100%}
+  .connections ul:after{width:calc(66.67% + 4.66px);transform:translateX(-50%);border-right:1.5px solid #f55a21}
+  .sources:after{top:100%;border-bottom:1.5px solid #f55a21;border-radius:0 0 8px 8px}
+  .connections .devices:after{bottom:100%;width:calc(50% + 3.5px);border-top:1.5px solid #f55a21;border-radius:8px 8px 0 0}
+  .scheme figcaption{font-size:15px;gap:9px;padding-top:18px;margin-top:19px}
+}
+@media(max-width:485px){
+ .sectors li{font-size:14px;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;padding:14px 0;text-wrap:balance}
+ .connections li{font-size:clamp(12px,3.22vw,14px)}
+ .connections .devices li{font-size:clamp(12px,3.43vw,15px)}
+}
+@media(max-width:374px){
+ .scheme{padding-inline:11px}
+ .connections ul{gap:5px}
 }
 
 /*
@@ -594,27 +524,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </symbol>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
 <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></symbol>
-<symbol id="file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5Zm8 0v6h6M9 12h6m-6 4h4"/></symbol>
-<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
 <symbol id="pen" viewBox="0 0 24 24"><path d="m15 5 4 4M4 16 17 3a1.5 1.5 0 0 1 2 0l2 2a1.5 1.5 0 0 1 0 2L8 20l-5 1Z"/></symbol>
 <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></symbol>
-<symbol id="cloud" viewBox="0 0 24 24"><path d="M7 19a5 5 0 1 1-1-9.9 6.5 6.5 0 0 1 12.8 1.2A4.4 4.4 0 0 1 18 19Z"/></symbol>
 <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
 <symbol id="drag" viewBox="0 0 24 24"><path d="M2 12h20m-5-5 5 5-5 5M7 7l-5 5 5 5"/></symbol>
 <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
 <symbol id="folder" viewBox="0 0 24 24"><path d="M2 5h7l3 3h10v12H2ZM2 11h20"/></symbol>
-<symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h2m3 0h2m-7 3h2"/></symbol>
 <symbol id="pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M1 20h22"/></symbol>
 <symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></symbol>
 <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
 <symbol id="replay" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
-<symbol id="team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 5a3 3 0 0 1 0 6m1 3q5 1 5 6"/></symbol>
 </defs>
 </svg>
 <a class="skip" href="#indhold">Gå til indhold</a>
 <header class="wrap topbar">
  <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Rykov &amp; Parkov</a>
- <nav id="menu" aria-label="Hovedmenu"><a href="#forloeb">Designsprint</a><a href="#eksempler">Arbejdsrum</a><a href="#cases">Casekatalog</a><a href="#om">Om os</a></nav>
+ <nav id="menu" aria-label="Hovedmenu"><a href="#brancher" aria-controls="industries">Brancher</a><a href="#forloeb">Designsprint</a><a href="#arbejdsrum">Arbejdsrum</a><a href="#om">Om os</a></nav>
  <div class="top-action"><a class="button dark" href="#kontakt">Kontakt os <svg class="ic ne" aria-hidden="true"><use href="#arrow"/></svg></a>
  <button id="burger" aria-controls="menu" aria-label="Vis menu" aria-expanded="false"><span></span><span></span></button></div>
 </header>
@@ -635,11 +560,34 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
      <div class="caption"><svg class="ic" aria-hidden="true"><use href="#drag"/></svg>Træk for at dreje</div>
    </div>
  </section>
+ <section class="wrap sectors" id="brancher" aria-label="Brancher">
+  <details id="industries">
+   <summary>
+    <span class="scope"><strong>Fra tømrermesteren til bibliotekaren.</strong><span>Vi tilpasser forløbet til små firmaer, store virksomheder og offentlige institutioner.</span></span>
+    <span class="scope-link"><span class="when-closed">Se brancher</span><span class="when-open">Skjul brancher</span><svg class="ic" aria-hidden="true"><use href="#plus"/></svg></span>
+   </summary>
+   <ul aria-label="Fag og brancher" role="list">
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20L2 2Zm5-5h4l-4-4zM2 9h2m-2 4h2m-2 4h2M12 3h7v7"/></svg>Håndværk og byggeri</li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V10l7-4v5l7-4v5h6v9ZM18 12l.7-9h2.5l.8 9M6 16h1m4 0h1m4 0h1"/></svg>Industri og produktion</li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11v10h16V11M2 9l2-6h16l2 6a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0ZM7 9l1-6m4 6V3m5 6-1-6M8 21v-6h5v6"/></svg>Handel og service</li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17H2V5h12v12H8m6-9h4l4 5v4h-2m-4 0h-2m0-4h8"/><circle cx="6" cy="17" r="2.3"/><circle cx="18" cy="17" r="2.3"/></svg>Transport og logistik</li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V12M12 18C6 18 3 15 3 10c6 0 9 3 9 8Zm0 0c6 0 9-3 9-8-6 0-9 3-9 8Zm0-6c-4-3-4-7 0-10 4 3 4 7 0 10Z"/></svg>Landbrug og fødevarer</li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-13h-8Z"/></svg>Energi og forsyning</li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 16h6l4 4v-4h2a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2Zm0-8h10M7 11h6"/></svg>Rådgivning og finans</li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4M6 7l3 3-3 3m6 0h5"/></svg>IT og kommunikation</li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/></svg>Sundhed og omsorg</li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5Zm4 2v6q6 5 12 0v-6m4-2v8"/></svg>Uddannelse og forskning</li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h4v16H3Zm4 0h4v16H7Zm6 1 4-1 4 15-4 1ZM3 8h4m-4 8h4"/></svg>Kultur og biblioteker</li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-6 10 6ZM3 21h18M4 18h16M6 11v7m6-7v7m6-7v7"/></svg>Offentlig forvaltning</li>
+   </ul>
+   <p class="sector-note">Arbejdet ser forskelligt ud fra fag til fag. Derfor er det jeres kolleger, der vælger opgaven og viser os, hvordan de løser den i dag.</p>
+  </details>
+ </section>
  <section class="sprint surround" id="forloeb" aria-labelledby="process-title">
   <div class="wrap">
    <div class="intro-pair">
     <div><p class="eyebrow">Designsprintet</p><h2 id="process-title">Start med én<br>pilotgruppe.</h2></div>
-    <p>Et team, en arbejdsgruppe eller en hel afdeling kan være med. Vi anbefaler, at en lille gruppe først prøver hele forløbet. Når kollegerne selv kan tilpasse det, de har bygget, er det tid til at invitere flere med.</p>
+    <p>Lad en lille gruppe prøve hele forløbet på en opgave, de selv har valgt. Når kollegerne kan tilpasse deres arbejdsrum og vise andre, hvordan de gør, er det tid til at invitere flere med.</p>
    </div>
    <div class="rail" role="group" aria-label="Vælg et af de fem trin i designsprintet">
     <button data-phase="0" aria-controls="phase-0" aria-pressed="true"><span>01</span>Formøde</button>
@@ -651,27 +599,27 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    <div class="phase-container" aria-live="polite">
     <div class="phase" id="phase-0">
      <div><h3>Hvad skal medarbejderne selv kunne?</h3>
-      <p>Vi mødes med lederen, et par medarbejdere og den it-ansvarlige. Medarbejderne viser en opgave, de gerne vil ændre. Lederen sætter retningen og aftaler med teamet, hvad de selv må eksperimentere med.</p></div>
+      <p>Vi mødes med lederen, et par medarbejdere og den, der står for jeres it. Medarbejderne viser en opgave, de gerne vil ændre. Lederen sætter retningen og aftaler med teamet, hvad de selv må eksperimentere med.</p></div>
      <div class="output"><div class="tag">Efter formødet</div><p>En afgrænset pilot med tid til at øve sig, aftalte datakilder og et budget. Hvis de nødvendige adgange eller den tekniske investering mangler, stopper vi her.</p></div>
     </div>
     <div class="phase" id="phase-1">
      <div><h3>Arbejdet kommer op på bordet.</h3>
-      <p>På en fysisk workshop lægger kollegerne kort i den rækkefølge, de faktisk arbejder i. Martin spørger, hvor de bruger deres dømmekraft, og hvad de ville gøre anderledes, hvis de fik tiden tilbage.</p>
+      <p>På en fysisk workshop lægger kollegerne kort i den rækkefølge, de faktisk arbejder i. Martin spørger, hvor de bruger deres faglige dømmekraft, og hvad de gerne vil have mere tid til.</p>
       <p class="cite">Vi tilpasser kort og storyboard fra <a href="https://blogs.ucl.ac.uk/digital-education/2015/04/09/abc-arena-blended-connected-curriculum-design/" target="_blank" rel="noopener noreferrer">UCL’s ABC Learning Design</a> til jeres fag og it-miljø.</p></div>
-     <div class="storyboard"><div class="tag">Bibliotekets workshop</div>
-      <div class="strip"><small>I dag</small><span>Find referatet</span><span>Genfortæl aftalen</span><span>Udsæt punktet</span></div>
-      <div class="strip revised"><small>Forsøg</small><span>Se aftalen</span><span>Bed om idéer</span><span>Fordel vagten</span></div>
-      <p>Gruppen vil øve sig i at skelne mellem det aftalte og det, der stadig er åbent.</p></div>
+     <div class="storyboard"><div class="tag">Spørgsmål til workshoppen</div>
+      <div class="strip"><small>I dag</small><span>Hvor starter vi?</span><span>Hvem gør hvad?</span><span>Hvor går vi i stå?</span></div>
+      <div class="strip revised"><small>Forsøg</small><span>Hvad vil vi ændre?</span><span>Hvad skal vi lære?</span><span>Hvad vil vi prøve?</span></div>
+      <p>Gruppen tegner en ny arbejdsgang og vælger, hvad den vil prøve først.</p></div>
     </div>
     <div class="phase" id="phase-2">
      <div><h3>Hvad må arbejdsrummet gøre?</h3>
-      <p>Kristian omsætter kortene til en kravspecifikation med jeres it-folk. De aftaler, hvilke kilder, modeller og enheder der må bruges til hver opgave. Kristian bygger den første version i det aftalte miljø.</p></div>
-     <div class="output"><div class="tag">Et krav, der kan testes</div><p>På jobmobilen kan jeg se mødeoplægget med link til referatet. På min private konto kan jeg hverken se oplægget, referatet eller den samtale, jeg havde om det.</p></div>
+      <p>Kristian og jeres it-ansvarlige omsætter kortene til en kravspecifikation. De afklarer, hvad I må bruge i en personlig sandkasse med adgang til cloud-modeller, og hvilke opgaver der kræver en lokal model. Kristian bygger den første version.</p></div>
+     <div class="output"><div class="tag">Inden I tager det i brug</div><p>Vi afprøver, hvad der følger med fra én enhed til en anden, og om grænserne holder, når I skifter konto eller mister adgangen til en kilde.</p></div>
     </div>
     <div class="phase" id="phase-3">
      <div><h3>Vis en kollega, hvordan du gjorde.</h3>
-      <p>Vi sidder sammen med hver medarbejder, mens de prøver deres eget arbejdsrum på en rigtig opgave. De ændrer en instruktion, tjekker kilderne og prøver igen. Bagefter bytter de erfaringer to og to.</p></div>
-     <div class="output"><div class="tag">En kollega tager over</div><p>Den næste kollega tilpasser den tomme mødeskabelon til et andet møde og afprøver den på egne kilder. På den måde opdager vi, hvor der stadig er brug for hjælp.</p></div>
+      <p>Hver medarbejder får tid til at prøve egne idéer af i sandkassen. Vi hjælper den enkelte med at tilpasse instruktionerne, tjekke kilder og bruge arbejdsrummet i hverdagen.</p></div>
+     <div class="output"><div class="tag">En kollega tager over</div><p>Kan en anden bruge metoden på sin egen opgave? Vi lader en kollega prøve selv. Så kan vi se, hvad der kræver mere øvelse, og hvad vi skal ændre i opsætningen.</p></div>
     </div>
     <div class="phase" id="phase-4">
      <div><h3>Hvad har I selv fundet på siden sidst?</h3>
@@ -679,64 +627,31 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
      <div class="output"><div class="tag">Før næste gruppe</div><p>Vi retter opsætningen sammen, afprøver grænserne igen og aftaler, hvem der vedligeholder den. Gruppen viser en anden kollega, hvad der virker, før ledelsen beslutter, om flere skal med.</p></div>
     </div>
    </div>
-   <div class="phase-end"><button class="continue" id="phase-next">Næste trin <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></button><a href="#eksempler">Prøv arbejdsrummet <svg class="ic down" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+   <div class="phase-end"><button class="continue" id="phase-next">Næste trin <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></button><a href="#arbejdsrum">Se arbejdsrummet <svg class="ic down" aria-hidden="true"><use href="#arrow"/></svg></a></div>
   </div>
  </section>
- <section class="wrap tour" id="eksempler" aria-labelledby="tour-title">
+ <section class="wrap workspace" id="arbejdsrum" aria-labelledby="room-title">
   <div class="intro-pair">
-   <div><p class="eyebrow">Det personlige AI-arbejdsrum</p><h2 id="tour-title">Hvad aftalte vi<br>egentlig sidst?</h2></div>
-   <p>Du arbejder på et bibliotek. Hver torsdag begynder mødet med, at nogen leder efter sidste uges referat. På workshoppen får du en idé. Kunne vi begynde med det spørgsmål, vi mangler svar på?</p>
+   <div><p class="eyebrow">Dit personlige AI-arbejdsrum</p><h2 id="room-title">Hvad følger med,<br>når du skifter enhed?</h2></div>
+   <p>Dine egne instruktioner kan følge dig fra computeren til jobmobilen. Sammen med jer afklarer vi, hvilke kilder og AI-modeller du må bruge på hver enhed.</p>
   </div>
-  <div class="definition"><svg class="ic" aria-hidden="true"><use href="#layers"/></svg><p><strong>Dit personlige arbejdsrum</strong> samler din måde at skrive på, dine instruktioner og adgangen til udvalgte kilder og AI-modeller. Den opsætning kaldes også et <em>harness</em>. Prøv at bygge et til torsdagsmødet.</p></div>
-  <div class="scene" id="demo">
-   <div class="scene-bar">
-    <span class="tag" id="step-label">01 / 07</span>
-    <div class="progress" role="group" aria-label="Vælg en scene i eksemplet"></div>
-    <button id="restart"><svg class="ic" aria-hidden="true"><use href="#replay"/></svg>Forfra</button>
+  <figure class="scheme">
+   <div class="connections">
+    <ul class="sources" role="list">
+     <li><svg class="ic" aria-hidden="true"><use href="#pen"/></svg>Dine instruktioner</li>
+     <li><svg class="ic" aria-hidden="true"><use href="#folder"/></svg>Jeres faglige kilder</li>
+     <li><svg class="ic" aria-hidden="true"><use href="#layers"/></svg>Godkendte AI-modeller</li>
+    </ul>
+    <svg class="wires" viewBox="0 0 100 210" preserveAspectRatio="none" aria-hidden="true"><path d="M0 31 C58 31 42 105 100 105M0 105H100M0 179C58 179 42 105 100 105"/></svg>
+    <div class="hub"><svg class="ic" aria-hidden="true"><use href="#person"/></svg><strong>Dit AI-arbejdsrum</strong><span>Din arbejdskonto</span></div>
+    <svg class="wires" viewBox="0 0 100 210" preserveAspectRatio="none" aria-hidden="true"><path d="M0 105C58 105 42 68 100 68M0 105C58 105 42 142 100 142"/></svg>
+    <ul class="devices" role="list">
+     <li><svg class="ic" aria-hidden="true"><use href="#pc"/></svg>Arbejdscomputer</li>
+     <li><svg class="ic" aria-hidden="true"><use href="#phone"/></svg>Jobmobil</li>
+    </ul>
    </div>
-   <div id="scene-live" aria-live="polite" aria-atomic="true">
-     <h3 id="scene-title" tabindex="-1">Fra mødeindkaldelse til arbejdsrum</h3>
-     <p id="scene-copy">Følg medarbejderen fra den første opsætning til en skabelon, kollegerne selv kan bruge.</p>
-   </div>
-   <div class="wiring">
-    <div id="inputs"></div>
-    <svg class="cables" viewBox="0 0 100 240" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 40 C63 40 36 120 100 120"/><path d="M0 120H100"/><path d="M0 200 C63 200 36 120 100 120"/>
-    </svg>
-    <div id="environment"></div>
-    <div class="wireout" aria-hidden="true"></div>
-    <div class="screen" id="screen"></div>
-   </div>
-   <div class="play">
-    <button id="previous" class="back" aria-label="Forrige scene"><svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></button>
-    <button class="button dark" id="advance"><span>Forbind teammappen</span><svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></button>
-   </div>
-   <details class="backstage" id="backend"><summary><svg class="ic" aria-hidden="true"><use href="#layers"/></svg>Hvad sker der bag skærmen?<svg class="ic" aria-hidden="true"><use href="#plus"/></svg></summary>
-    <div id="technical"></div>
-   </details>
-   <noscript>Slå JavaScript til for at prøve den interaktive case.</noscript>
-  </div>
-  <p class="fineprint">Fiktiv case. Du kan afprøve skift og adgangsgrænser her i browseren. Demoen har ingen forbindelse til rigtige konti, filer eller AI-modeller.</p>
- </section>
- <section class="wrap catalogue" id="cases" aria-labelledby="case-title">
-   <div><p class="eyebrow">Casekatalog</p><h2 id="case-title">Hvad kunne I<br>selv finde på?</h2><p>Tre tænkte eksempler fra andre fag. Hvert forløb begynder med en kollegas idé.</p></div>
-   <div class="entries">
-    <details><summary><span class="index">01</span><span><small>Kommune</small>Giv nye kolleger en sag at øve sig på</span><svg class="ic" aria-hidden="true"><use href="#plus"/></svg></summary>
-     <p>En erfaren sagsbehandler lægger sine arbejdstrin på bordet. Det sværeste er at vide, hvornår man bør ringe tilbage og stille et ekstra spørgsmål.</p>
-     <p><strong>I arbejdsrummet</strong> bruger hun kommunens offentlige vejledning til at skrive fiktive sager i sandkassen. Virkelige borgersager bliver i fagsystemet.</p>
-     <p><strong>En ny kollega</strong> afprøver forskellige spørgsmål og forklarer sit valg. Sammen bygger de den næste øvelse om den tvivl, der opstod i samtalen.</p>
-    </details>
-    <details><summary><span class="index">02</span><span><small>Rådgivende ingeniører</small>Få en idé fra byggepladsen med hjem</span><svg class="ic" aria-hidden="true"><use href="#plus"/></svg></summary>
-     <p>En byggeleder ser, at en foreslået adgangsvej vil genere naboerne. På workshoppen opdager holdet, at den slags observationer tit forsvinder mellem pladsen og projektmødet.</p>
-     <p><strong>På jobmobilen</strong> indtaler hun sin observation. På kontoret åbner hun noten ved siden af den godkendte tegning. Begge dele bliver i projektets lukkede miljø.</p>
-     <p><strong>Til næste besigtigelse</strong> har en kollega tilføjet et fast spørgsmål til den fælles skabelon. Hvem bliver påvirket, og hvad har vi endnu ikke undersøgt?</p>
-    </details>
-    <details><summary><span class="index">03</span><span><small>Uddannelse</small>Byg næste øvelse på det, der undrer holdet</span><svg class="ic" aria-hidden="true"><use href="#plus"/></svg></summary>
-     <p>En underviser opdager, at tre kolleger forklarer det samme svære begreb på hver deres måde. Hun vil lade de studerende afprøve forskellene.</p>
-     <p><strong>I sandkassen</strong> bruger hun åbent fagmateriale og opdigtede svar til at lave tre forklaringer. Studenterbesvarelser og navne bliver i undervisningssystemet.</p>
-     <p><strong>På næste hold</strong> afprøver en kollega øvelsen på et nyt begreb. De sammenligner, hvilke faglige begrundelser de studerende selv kan formulere bagefter.</p>
-    </details>
-   </div>
+   <figcaption><svg class="ic" aria-hidden="true"><use href="#lock"/></svg><span><strong>Privat og arbejde holdes adskilt.</strong> Når du skifter til din private konto, skal arbejdsfiler, instruktioner og samtaler blive på jobbet. Den grænse afprøver vi sammen med jer.</span></figcaption>
+  </figure>
  </section>
  <section class="surround belief" aria-labelledby="freedom">
   <div class="wrap intro-pair">
@@ -751,12 +666,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    <div class="profiles">
     <article>
      <img width="720" height="840" loading="lazy" src="../assets/martin-rykov-ibsen.webp" alt="Martin Rykov Ibsen">
-     <div><h3>Martin <br>Rykov Ibsen</h3><p class="role">Forandrings- og projektleder</p><p>Jeg leder workshoppen og følger kollegerne tilbage til skrivebordet. Vi øver os på deres egne opgaver, indtil de selv kan ændre arbejdsgangen.</p>
+     <div><h3>Martin <br>Rykov Ibsen</h3><p class="role">Forandrings- og projektleder</p><p>Jeg leder workshoppen og er med, når kollegerne prøver deres idéer af i hverdagen. Vi arbejder med deres egne opgaver, indtil de selv kan ændre arbejdsgangen.</p>
      <button class="simple" data-cv="martin" aria-haspopup="dialog">Se Martins CV <svg class="ic ne" aria-hidden="true"><use href="#arrow"/></svg></button></div>
     </article>
     <article>
      <img width="720" height="840" loading="lazy" src="../assets/kristian-videmark-parkov.webp" alt="Kristian Videmark Parkov">
-     <div><h3>Kristian <br>Videmark Parkov</h3><p class="role">Principal Software Architect</p><p>Jeg omsætter det, vi har tegnet på workshoppen, til krav, vi kan teste. Sammen med jeres it-folk bygger jeg forbindelserne og afprøver grænserne.</p>
+     <div><h3>Kristian <br>Videmark Parkov</h3><p class="role">Principal Software Architect</p><p>Jeg omsætter det, vi har tegnet på workshoppen, til krav, vi kan teste. Jeg bygger forbindelserne til jeres systemer og afprøver grænserne sammen med den it-ansvarlige.</p>
      <button class="simple" data-cv="kristian" aria-haspopup="dialog">Se Kristians CV <svg class="ic ne" aria-hidden="true"><use href="#arrow"/></svg></button></div>
     </article>
    </div>
@@ -877,143 +792,16 @@ function pickPhase(n,move=false){
 phases.forEach((button,index)=>button.addEventListener('click',()=>pickPhase(index,true)));
 nextPhase.addEventListener('click',()=>pickPhase((phaseIndex+1)%5,true));
 pickPhase(0);
-const cal=['cal','Jobkalender','Torsdag kl. 9'];
-const notes=['folder','Teammappe','Referat fra 4. juni'];
-const rule=['pen','Min arbejdsregel','Åbne spørgsmål først'];
-const laptop=['pc','Arbejdscomputer'],mobile=['phone','Jobmobil'];
-const office=['lock','Arbejde','Kommunens konto','Lokal model'];
-const question='Hvem tager den sene vagt?';
-const agenda='Biblioteket holder åbent til kl. 19 om torsdagen i august.';
-const scenes=[
- {
-   short:'Kalender',title:'Du begynder med din kalender.',
-   text:'Der står bare “Aftenåbent” i mødeindkaldelsen. Vælg den mappe, hvor I gemmer godkendte referater, så arbejdsrummet også kan bruge den seneste aftale.',
-   sources:[cal,['folder','Teammappe','Ikke tilknyttet',false],['pen','Min arbejdsregel','Ikke oprettet',false]],
-   env:office,device:laptop,
-   result:['Mødeindkaldelse','Aftenåbent','Torsdag 11. juni, kl. 9.00. Punkt 3 på personalemødet.','Kilde · Jobkalender'],
-   action:'Tilknyt teammappen',
-   tech:['Adgang først','I dette eksempel giver it kun læseadgang til den valgte kalender. Det er brugerens konto og rettigheder, der afgør, hvad der kan hentes.','Hvad ligger fast?','En fast startinstruktion peger på arbejdsprofil, skrivestil og godkendte kilder. Når du åbner en ny samtale, indlæses grundlaget fra dit arbejdsrum. Hele postkassen indgår ikke.']
- },
- {
-   short:'Kilder',title:'Nu kan du se, hvad I besluttede.',
-   text:'Hvad skal kollegerne se først, når de åbner dit mødeoplæg? Vælg en arbejdsregel under referatet. Den gælder også næste torsdag, indtil du selv ændrer den.',
-   sources:[cal,notes,['pen','Min arbejdsregel','Klar til at gemme',false]],env:office,device:laptop,
-   result:['Fra referatet','Aftenåbent i august',agenda+' Vi mangler at få den sene vagt dækket.','Kilde · Referat, 4. juni, pkt. 3'],
-   excerpt:'“Vis det åbne spørgsmål først. Skriv derefter, hvad vi allerede har aftalt, og hvor det står.”',
-   action:'Gem min arbejdsregel',
-   tech:['En afgrænset søgning','Mødets emne leder til det relevante afsnit i den tilknyttede mappe. Link, dato og punkt følger med, så du kan læse originalen.','Det er din regel','Arbejdsreglen gemmes i din egen profil på jobbet. Den ændrer hverken jeres fælles referat eller kollegernes personlige opsætning.']
- },
- {
-   short:'Arbejdsregel',title:'Nu har I et spørgsmål at mødes om.',
-   text:'Reglen ændrer oplægget med det samme. Du tjekker det mod referatet og gemmer kladden i dit arbejdsrum. Næste gang kan du selv justere reglen.',
-   sources:[cal,notes,rule],env:office,device:laptop,
-   result:['Mit mødeoplæg',question,'Aftalen er klar. '+agenda,'Referat · 4. juni, pkt. 3'],
-   action:'Fortsæt på jobmobilen',
-   tech:['Din personlige opsætning','Kilder, egne instruktioner, skabeloner, værktøjer og valg af model udgør tilsammen det, vi kalder et personligt AI-arbejdsrum. Det tekniske ord er harness.','Fra kilde til kladde','Til denne opgave får den lokale model dagsordenspunktet, referatuddraget og din regel. Du tjekker afsnittet, før andre ser oplægget.']
- },
- {
-   short:'Jobmobil',title:'Du fortsætter på vej til mødet.',
-   text:'Samme arbejdskonto, samme kladde. På biblioteket må jobmobilen vise mødeoplægget. Den detaljerede vagtplan er i dette eksempel kun tilgængelig fra en godkendt arbejdscomputer med den rette adgang.',
-   sources:[['file','Min kladde','Gemt på jobbet'],rule,['lock','Vagtplan','Kun på godkendt pc',false]],env:office,device:mobile,
-   result:['Min gemte kladde',question,'Aftalen er klar. '+agenda,'Referat · 4. juni, pkt. 3'],
-   test:['Prøv at åbne vagtplanen','Adgang afvist. Vagtplanen bliver i personalesystemet. Du kan stadig læse dit mødeoplæg.'],
-   action:'Skift til privat',
-   tech:['Samme konto, ny enhed','Jobmobilen henter den gemte kladde i arbejdsmiljøet efter et nyt adgangstjek. Den overtager hverken en hel samtale eller en kopi af teammappen.','Et konkret krav til piloten','Afvis adgang til vagtplanen, inden indholdet hentes. Test også direkte links og gamle kladder efter ændringer i adgangsrettigheder.']
- },
- {
-   short:'Privat',title:'Hjemme er det en anden konto.',
-   text:'Du åbner dit private rum. I madklubben skriver alle et forslag, før I taler sammen. Måske kunne det også give flere kolleger ordet på torsdag? Du tager idéen med i hovedet.',
-   sources:[['cal','Privat kalender','Fredag kl. 18'],['file','Mine noter','Madklubben'],['lock','Arbejdsfiler','Ingen adgang',false]],
-   env:['person','Privat','Din egen konto','Egne indstillinger'],device:['phone','Privat mobil'],
-   result:['Min private note','Madklub på fredag','Alle skriver en idé til menuen, inden vi mødes. Så når alle at komme med et forslag.','Kilde · Mine noter'],
-   test:['Prøv at hente jobreferatet','Adgang afvist. Den private konto kan ikke søge i kommunens filer. Den kan heller ikke læse arbejdsreglen eller den tidligere samtale.'],
-   action:'Prøv idéen i sandkassen',
-   tech:['To uafhængige rum','Privat illustrerer din egen separate konto. Arbejdsgiveren får ingen adgang til den. Der er ingen fælles søgning, hukommelse eller automatisk overførsel.','En idé kan gå igen','Du kan selv formulere en metode på ny i arbejdsregi. Privatkalenderen og noten følger ikke med over. En privat konto er heller ikke en forudsætning for at deltage.']
- },
- {
-   short:'Sandkasse',title:'Du giver idéen en prøveomgang.',
-   text:'Tilbage på jobbet skriver du idéen med dine egne ord. Du afprøver den på et opdigtet møde i sandkassen. Det eneste, du foreslår at dele, er den tomme skabelon nedenfor.',
-   sources:[['pen','Min nye idé','Spørg alle før mødet'],['file','Fiktivt eksempel','En øveklub vælger lokale'],['lock','Rigtige dokumenter','Ingen forbindelse',false]],
-   env:['cloud','Sandkasse','Testmiljø på jobbet','Godkendt cloud-model'],device:laptop,
-   result:['Tom skabelon til gennemsyn','Inden vi mødes','Hvad er stadig åbent? Hvad foreslår du? Skriv dit bud, før du ser de andres. Hvad har vi aftalt, og hvor står det?','Kun disse spørgsmål deles'],
-   test:['Prøv at vedhæfte referatet','Stoppet. Sandkassen har ikke adgang til teammappen. Skabelonen indeholder kun de generelle spørgsmål.'],
-   action:'Del den tomme skabelon',
-   tech:['Personlig sandkasse','Her må medarbejderen selv eksperimentere med godkendte cloud-modeller på åbent eller opdigtet materiale. Ingen forbindelse til driftens dokumenter.','Den tilladte overgang','Kun en gennemset skabelon med faste tekstfelter må udgives til teamet. Hverken testhistorik, noter, bilag eller adgangsrettigheder følger med.']
- },
- {
-   short:'Teamet',title:'En kollega gør metoden til sin egen.',
-   text:'En kollega låner dine spørgsmål til et helt andet møde og tilføjer et om tilgængelighed. Nu kan I begge ændre metoden. På opfølgningen ser I, om flere kom til orde, og om I fik mere tid til selve beslutningen.',
-   sources:[['team','Fælles skabelon','Kun spørgsmål'],['folder','Kollegaens mappe','Arrangementer'],['pen','Kollegaens regel','Spørg til adgangsforhold']],
-   env:['lock','Arbejde','Kollegaens konto','Lokal model'],device:['pc','Kollegaens pc'],
-   result:['Kollegaens oplæg','Hvor holder vi læseklub?','Foreslå et lokale inden onsdag. Hvordan kommer en kørestolsbruger fra indgangen til sin plads?','Nye kilder · Ny arbejdsregel'],
-   action:'Start forfra',
-   tech:['Genbrug metoden','Kollegaen får en tom skabelon i det fælles område og tilpasser en kopi i sin egen arbejdsprofil. Kilder slås op med kollegaens egne rettigheder.','Det tester vi bagefter','Kan kollegaen gennemføre en ny opgave uden vores hjælp? Kan vi tilbagekalde adgangen til en kilde, uden at dens indhold fortsat dukker op i nye svar?']
- }
-];
-const progress=document.querySelector('.progress');
-const jumps=scenes.map((item,index)=>{
- const b=document.createElement('button');
- b.setAttribute('aria-label','Scene '+(index+1)+' - '+item.short);
- b.title=item.short;
- b.addEventListener('click',()=>show(index,true));
- progress.append(b);return b;
-});
-let sceneIndex=0,ruleFirst='question';
-function setRule(choice){
- ruleFirst=choice;
- const q=choice==='question';
- rule[2]=q?'Åbne spørgsmål først':'Aftaler først';
- scenes[1].excerpt=q?'“Vis det åbne spørgsmål først. Skriv derefter, hvad vi allerede har aftalt, og hvor det står.”':'“Begynd med det, vi har aftalt, og angiv kilden. Slut med ét spørgsmål, der stadig er åbent.”';
- scenes[2].title=q?'Nu har I et spørgsmål at mødes om.':'Nu lægger I ud med det, I er enige om.';
- scenes[2].result[1]=scenes[3].result[1]=q?question:'Torsdagsåbent til kl. 19 i august';
- scenes[2].result[2]=scenes[3].result[2]=q?'Aftalen er, at biblioteket holder åbent til kl. 19 om torsdagen i august.':question;
+const sectors=$('industries');
+function openSection(){
+ const id=location.hash.slice(1);
+ if(id==='brancher'||id==='cases')sectors.open=true;
+ if(id==='cases')goTo($('brancher'));
+ if(id==='eksempler'||id==='demo')goTo($('arbejdsrum'));
 }
-setRule('question');
-function show(n,scroll=false){
- const step=scenes[n]; sceneIndex=n;
- $('inputs').dataset.link=step.sources.filter(row=>row[3]!==false).length;
- $('demo').dataset.area=['job','job','job','job','private','trial','team'][n];
- $('step-label').textContent='0'+(n+1)+' / 07';
- jumps.forEach((b,i)=>{b.setAttribute('aria-pressed',String(n===i));b.classList.toggle('seen',i<n)});
- $('scene-title').textContent=step.title;
- $('scene-copy').textContent=step.text;
- $('inputs').innerHTML=step.sources.map(([symbol,name,detail,on=true],i)=>{
-   document.querySelectorAll('.cables path')[i].classList.toggle('off',!on);
-   return '<div class="source'+(on?'':' off')+'">'+icon(symbol)+'<div><strong>'+name+'</strong><span>'+detail+'</span></div>'+(on?icon('check'):'')+'</div>';
- }).join('');
- const [badge,room,account,model]=step.env;
- $('environment').innerHTML='<div class="hub">'+icon(badge)+'<strong>'+room+'</strong><span>'+account+'</span><span>'+model+'</span></div>';
- const [label,title,body,foot]=step.result;
- $('screen').innerHTML='<div class="device">'+icon(step.device[0])+step.device[1]+'</div><div class="record"><span class="tag">'+label+'</span><h4>'+title+'</h4><p>'+body+'</p><small>'+foot+'</small></div>';
- if(step.test){
-   const el=document.createElement('button');
-   el.type='button';el.className='probe';el.innerHTML=icon('lock')+step.test[0];
-   el.addEventListener('click',()=>{
-     const response=document.createElement('p');response.className='blocked';response.setAttribute('role','status');
-     el.replaceWith(response);response.textContent=step.test[1];
-     if(response.getBoundingClientRect().bottom>window.innerHeight)response.scrollIntoView({block:'nearest'});
-   });
-   $('screen').append(el);
- }
- if(step.excerpt){
-   $('screen').insertAdjacentHTML('beforeend','<label class="rule-select">Mit oplæg skal begynde med<select id="rule-chooser"><option value="question">Det åbne spørgsmål</option><option value="agreement">Den fælles aftale</option></select></label><p class="excerpt" id="rule-example">'+step.excerpt+'</p>');
-   $('rule-chooser').value=ruleFirst;
-   $('rule-chooser').addEventListener('change',e=>{setRule(e.target.value);$('rule-example').textContent=step.excerpt});
- }
- $('advance').innerHTML='<span>'+step.action+'</span>'+icon(n===6?'replay':'arrow');
- $('previous').disabled=n===0;
- const t=step.tech;
- $('technical').innerHTML='<div><h4>'+t[0]+'</h4><p>'+t[1]+'</p></div><div><h4>'+t[2]+'</h4><p>'+t[3]+'</p></div>';
- if(scroll){
-   $('scene-title').focus({preventScroll:true});
-   const box=$('demo').getBoundingClientRect();
-   if(box.top<0||box.bottom>window.innerHeight)goTo($('demo'));
- }
-}
-$('advance').addEventListener('click',()=>{if(sceneIndex===6)setRule('question');show((sceneIndex+1)%scenes.length,true)});
-$('previous').addEventListener('click',()=>show(Math.max(0,sceneIndex-1),true));
-$('restart').addEventListener('click',()=>{ $('backend').open=false;setRule('question');show(0,true) });
-show(0);
+document.querySelector('#menu a[href="#brancher"]').addEventListener('click',()=>{sectors.open=true});
+window.addEventListener('hashchange',openSection);
+openSection();
 const nav=$('menu'), burger=$('burger');
 function menu(on){
   nav.classList.toggle('open',on);
